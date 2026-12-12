@@ -1,0 +1,25 @@
+---
+/** Hình đại diện cho từng loại puzzle (trang danh sách hướng dẫn). */
+import { CubeModel } from '../cube';
+import { isoDiagram } from '../lib/cube-diagram';
+
+interface Props {
+  puzzle: string;
+}
+const { puzzle } = Astro.props;
+const n = /^(\d)x\d$/.exec(puzzle)?.[1];
+const size = n ? Number(n) : puzzle === 'notation' ? 3 : 0;
+const svg = size ? isoDiagram(new CubeModel(size)) : '';
+const shapes: Record<string, string> = {
+  pyraminx:
+    '<polygon points="75,22 130,118 20,118" fill="var(--cube-red)" stroke="var(--cube-core)" stroke-width="5" stroke-linejoin="round"/><polyline points="47,70 103,70 75,118 47,70" fill="none" stroke="var(--cube-core)" stroke-width="4"/>',
+  megaminx:
+    '<polygon points="75,22 126,59 107,118 43,118 24,59" fill="var(--cube-core)"/><polygon points="75,46 101,65 91,96 59,96 49,65" fill="var(--cube-green)" stroke="var(--cube-core)" stroke-width="3"/>',
+  skewb:
+    '<rect x="30" y="30" width="90" height="90" rx="8" fill="var(--cube-blue)" stroke="var(--cube-core)" stroke-width="5"/><polygon points="75,30 120,75 75,120 30,75" fill="var(--cube-yellow)" stroke="var(--cube-core)" stroke-width="4"/>',
+  'square-1':
+    '<polygon points="75,24 120,50 120,100 75,126 30,100 30,50" fill="var(--cube-orange)" stroke="var(--cube-core)" stroke-width="5" stroke-linejoin="round"/><line x1="75" y1="24" x2="75" y2="126" stroke="var(--cube-core)" stroke-width="4"/>',
+};
+---
+
+{size ? <Fragment set:html={svg} /> : <svg viewBox="0 0 150 150" aria-hidden="true" set:html={shapes[puzzle] ?? ''} />}

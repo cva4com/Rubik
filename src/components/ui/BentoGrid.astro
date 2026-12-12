@@ -1,0 +1,12 @@
+---
+/** Lưới bento 4 cột (2 cột trên mobile). Kiểu nằm trong styles/base.css (.bento). */
+interface Props {
+  class?: string;
+  'aria-label'?: string;
+}
+const { class: className, ...rest } = Astro.props;
+---
+
+<div class:list={['bento', className]} {...rest}>
+  <slot />
+</div>

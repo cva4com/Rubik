@@ -1,6 +1,14 @@
 ---
-/** Trang chủ tạm cho từng ngôn ngữ (T2). Trang chủ thật theo mockup M1b làm ở T10. */
+/** Trang chủ theo mockup M1b (T10). Các khối Video / Bài viết / Mua sắm thêm khi có dữ liệu (T24, T25, T28). */
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BentoGrid from '../../components/ui/BentoGrid.astro';
+import Tile from '../../components/ui/Tile.astro';
+import Button from '../../components/ui/Button.astro';
+import Chip from '../../components/ui/Chip.astro';
+import HeroCube from '../../components/HeroCube.astro';
+import { getCollection, getEntry } from 'astro:content';
+import { resolveLocalized } from '../../i18n/fallback';
+import { getPosts } from '../../lib/posts';
 import { LOCALES, localizePath, t, type Locale } from '../../i18n';
 
 export function getStaticPaths() {
@@ -8,62 +16,353 @@ export function getStaticPaths() {
 }
 
 const locale = Astro.params.lang as Locale;
+const l = (p: string) => localizePath(locale, p);
+const record = (await getEntry('records', '333-single'))?.data;
+const videos = resolveLocalized(await getCollection('videos'), locale)
+  .sort((a, b) => a.entry.data.order - b.entry.data.order)
+  .slice(0, 3);
+const reads = [
+  ...(await getPosts('articles', locale)).map((p) => ({ ...p, kind: 'articles' as const })),
+  ...(await getPosts('blog', locale)).map((p) => ({ ...p, kind: 'blog' as const })),
+]
+  .sort((a, b) => b.entry.data.pubDate.getTime() - a.entry.data.pubDate.getTime())
+  .slice(0, 3);
+const ticker = ['3x3', 'CFOP', 'F2L', 'OLL', 'PLL', '2x2', 'Megaminx', 'Pyraminx', 'Sub-10', 'Speedcubing'];
+const stats: [string, string][] = [
+  ['9', 'home.stat.puzzles'],
+  ['200+', 'home.stat.algs'],
+  ['18', 'home.stat.langs'],
+  ['0đ', 'home.stat.free'],
+];
+const levels = [
+  ['2×2', 'guides/2x2/'],
+  ['3×3 LBL', 'guides/3x3/'],
+  ['CFOP', 'guides/cfop/'],
+  ['Big cubes', 'guides/big-cubes/'],
+];
+const tools = [
+  ['home.tools.solver', 'tools/solver/'],
+  ['home.tools.scramble', 'tools/scramble/'],
+  ['home.tools.algs', 'algorithms/'],
+  ['home.tools.trainer', 'algorithms/oll/'],
+] as const;
 ---
 
 <BaseLayout locale={locale}>
-  <main class="placeholder">
-    <h1>{t(locale, 'placeholder.title')}</h1>
-    <p>{t(locale, 'placeholder.body')}</p>
-    <nav aria-label={t(locale, 'lang.choose')}>
-      <h2>{t(locale, 'lang.label')}</h2>
-      <ul>
-        {LOCALES.map((l) => (
-          <li>
-            <a
-              href={localizePath(l.code)}
-              hreflang={l.htmlLang}
-              lang={l.htmlLang}
-              data-locale-link={l.code}
-              aria-current={l.code === locale ? 'page' : undefined}
-            >
-              {l.name}
-            </a>
-          </li>
+  <main class="container home">
+    <section class="hero">
+      <div class="hero__text">
+        <p class="hero__badge">
+          <b>{t(locale, 'home.badge')}</b> {t(locale, 'home.badgeText')}
+        </p>
+        <h1>
+          {t(locale, 'home.title1')}
+          <br />
+          <mark>{t(locale, 'home.title2')}</mark>
+        </h1>
+        <p class="hero__lead">{t(locale, 'home.lead')}</p>
+        <div class="hero__cta">
+          <Button href={l('play/')} size="lg">
+            ⚡ {t(locale, 'home.cta.play')}
+          </Button>
+          <Button href={l('guides/3x3/')} variant="secondary" size="lg">
+            🎓 {t(locale, 'home.cta.learn')}
+          </Button>
+        </div>
+        <dl class="stats">
+          {stats.map(([n, k]) => (
+            <div>
+              <dt>{n}</dt>
+              <dd>{t(locale, k as 'home.stat.puzzles')}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div class="hero__visual">
+        <HeroCube />
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        {[...ticker, ...ticker].map((w) => (
+          <span>
+            {w} <i>✦</i>
+          </span>
         ))}
-      </ul>
-    </nav>
+      </div>
+    </div>
+
+    <BentoGrid>
+      <Tile
+        tone="neon"
+        span={2}
+        rows={2}
+        href={l('play/')}
+        label={t(locale, 'home.play.label')}
+        title={t(locale, 'home.play.title')}
+      >
+        <p>{t(locale, 'home.play.body')}</p>
+        <div class="chips">
+          {['2×2', '3×3', '4×4', '5×5', '6×6', '7×7'].map((s) => (
+            <Chip>{s}</Chip>
+          ))}
+        </div>
+      </Tile>
+      <Tile
+        tone="accent"
+        href={l('timer/')}
+        label={t(locale, 'home.timer.label')}
+        title={t(locale, 'home.timer.title')}
+      >
+        <p class="small">{t(locale, 'home.timer.body')}</p>
+        <p class="big mono">13.92</p>
+      </Tile>
+      <Tile href={l('about/')} label={t(locale, 'home.record.label')}>
+        {record && (
+          <p class="big">
+            {record.result} <small>s</small>
+          </p>
+        )}
+        {record && <p class="small muted">{record.holder}</p>}
+        <p class="small">{t(locale, 'home.record.link')} →</p>
+      </Tile>
+      <Tile span={2} label={t(locale, 'home.learn.label')} title={t(locale, 'home.learn.title')}>
+        <div class="levels">
+          {levels.map(([n, p]) => (
+            <a href={l(p)}>{n}</a>
+          ))}
+        </div>
+      </Tile>
+      <Tile span={2} label={t(locale, 'home.tools.label')} title={t(locale, 'home.tools.title')}>
+        <div class="levels levels--2">
+          {tools.map(([k, p]) => (
+            <a href={l(p)}>{t(locale, k)}</a>
+          ))}
+        </div>
+      </Tile>
+      <Tile
+        span={2}
+        href={l('community/')}
+        label={t(locale, 'home.community.label')}
+        title={t(locale, 'home.community.title')}
+      >
+        <p class="small muted">{t(locale, 'home.community.body')}</p>
+        <p class="small">
+          <b>{t(locale, 'home.community.link')} →</b>
+        </p>
+      </Tile>
+      <Tile span={2} href={l('videos/')} label={t(locale, 'home.video.label')} title={t(locale, 'home.video.title')}>
+        <p class="small muted">{t(locale, 'home.video.body')}</p>
+        <div class="vids">
+          {videos.map(({ entry }) => (
+            <img
+              src={`https://i.ytimg.com/vi/${entry.data.youtubeId}/mqdefault.jpg`}
+              alt={entry.data.title}
+              loading="lazy"
+              width="320"
+              height="180"
+              referrerpolicy="no-referrer"
+            />
+          ))}
+        </div>
+      </Tile>
+      <Tile span={2} label={t(locale, 'home.read.label')}>
+        <ul class="reads">
+          {reads.map((r) => (
+            <li>
+              <a href={l(`${r.kind}/${r.slug}/`)}>
+                <span class="kind">{t(locale, r.kind === 'articles' ? 'posts.articles' : 'posts.blog')}</span>
+                {r.entry.data.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Tile>
+      <Tile span={4} href={l('about/')} label={t(locale, 'home.about.label')} title={t(locale, 'home.about.title')}>
+        <p class="small">
+          <b>{t(locale, 'home.about.link')} →</b>
+        </p>
+      </Tile>
+    </BentoGrid>
   </main>
 </BaseLayout>
 
-<script>
-  import { LOCALE_STORAGE_KEY } from '../../i18n/locales';
-
-  // Ghi nhớ ngôn ngữ người xem chủ động chọn (AC-7).
-  document.querySelectorAll<HTMLAnchorElement>('[data-locale-link]').forEach((a) => {
-    a.addEventListener('click', () => {
-      try {
-        localStorage.setItem(LOCALE_STORAGE_KEY, a.dataset.localeLink ?? '');
-      } catch {
-        // bỏ qua khi localStorage bị chặn
-      }
-    });
-  });
-</script>
-
 <style>
-  .placeholder {
-    max-width: 720px;
-    margin: 10vh auto;
-    padding: 0 20px;
+  .home {
+    padding-block: var(--space-6) 0;
   }
-  ul {
+  .hero {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: var(--space-8);
+    align-items: center;
+    padding-block: var(--space-8);
+  }
+  .hero__badge {
+    font-size: var(--text-xs);
+    font-weight: 800;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+  .hero__badge b {
+    background: var(--color-pink);
+    color: var(--color-on-pink);
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    margin-inline-end: 6px;
+  }
+  h1 {
+    font-size: var(--text-display);
+    line-height: var(--leading-tight);
+    margin-block: var(--space-4);
+  }
+  h1 mark {
+    background: linear-gradient(transparent 70%, var(--color-accent) 70%);
+    color: inherit;
+  }
+  .hero__lead {
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+    max-width: 52ch;
+  }
+  .hero__cta {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 16px;
-    padding: 0;
-    list-style: none;
+    gap: var(--space-3);
+    margin-block: var(--space-6);
   }
-  a[aria-current='page'] {
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+    margin: 0;
+  }
+  .stats dt {
+    font-size: var(--text-2xl);
+    font-weight: 900;
+  }
+  .stats dd {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+  .hero__visual {
+    border: var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-hard);
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--color-violet) 22%, var(--color-surface)),
+      color-mix(in srgb, var(--color-pink) 18%, var(--color-surface))
+    );
+    padding: var(--space-8);
+  }
+  .ticker {
+    overflow: hidden;
+    border-block: var(--border);
+    margin-block: var(--space-4) var(--space-8);
+  }
+  .ticker__track {
+    display: flex;
+    gap: var(--space-8);
+    width: max-content;
+    padding-block: var(--space-3);
+    font-size: var(--text-xl);
+    font-weight: 900;
+    animation: slide 40s linear infinite;
+  }
+  .ticker i {
+    color: var(--color-pink);
+    font-style: normal;
+  }
+  @keyframes slide {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: auto;
+  }
+  .big {
+    font-size: var(--text-3xl);
+    font-weight: 900;
+  }
+  .small {
+    font-size: var(--text-sm);
+  }
+  .muted {
+    color: var(--color-text-muted);
+  }
+  .levels {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-2);
+  }
+  .levels--2 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .levels a {
+    padding: var(--space-3);
+    border: var(--border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-2);
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: 800;
+    text-align: center;
+  }
+  .vids {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+    margin-top: auto;
+  }
+  .vids img {
+    width: 100%;
+    height: auto;
+    min-width: 0;
+    background: var(--cube-core);
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    border: var(--border);
+  }
+  .reads {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+  .reads a {
+    display: block;
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--color-surface-2);
+    color: var(--color-text);
     font-weight: 700;
+    text-decoration: none;
+  }
+  .reads .kind {
+    font-size: var(--text-xs);
+    font-weight: 800;
+    margin-inline-end: 6px;
+    padding: 1px 6px;
+    border-radius: var(--radius-pill);
+    background: var(--color-pink);
+    color: var(--color-on-pink);
+  }
+  @media (max-width: 860px) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
+    .levels {
+      grid-template-columns: 1fr 1fr;
+    }
   }
 </style>

@@ -1,0 +1,33 @@
+---
+title: Hoán vị cả hai tầng (PBL)
+description: Sửa vị trí các góc tầng trên và tầng dưới cùng lúc.
+puzzle: 2x2
+level: intermediate
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: fa2d9ec98f366713
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-12'
+  model: claude-opus-5-5
+---
+
+
+Giờ cả hai mặt đã xong. Nhìn từng tầng: có mặt bên nào có hai màu giống nhau ("thanh") không, hay không có ("chéo")?
+
+### Chỉ tầng trên cần sửa
+
+<AlgPlayer alg="R U2 R' U' R U2 L' U R' U' L" size={2} expect="top-oriented" title="Trên: đổi hai góc kề nhau" />
+<AlgPlayer alg="F R U' R' U' R U R' F' R U R' U' R' F R F'" size={2} expect="top-oriented" title="Trên: đổi hai góc chéo nhau" />
+
+Nếu chỉ tầng dưới cần sửa, lật cube (`x2`) và dùng cùng các công thức trên.
+
+### Cả hai tầng cần sửa
+
+<AlgPlayer alg="R2 F2 R2" size={2} title="Chéo + chéo" />
+<AlgPlayer alg="R2 U' B2 U2 R2 U' R2" size={2} title="Thanh + thanh" />
+<AlgPlayer alg="R U' R F2 R' U R'" size={2} title="Thanh ở trên + chéo ở dưới" />
+
+Kết thúc bằng một lần xoay tầng trên hoặc tầng dưới. Khi đã quen, Ortega giúp bạn giải dưới 10 giây.

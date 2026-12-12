@@ -1,0 +1,22 @@
+{
+  "site.name": "Rubik A4",
+  "site.tagline": "Belajar · Main · Teroka",
+  "site.description": "Belajar menyelesaikan kiub Rubik langkah demi langkah, main kiub 3D dalam pelayar, ukur masa penyelesaian anda dan teroka dunia speedcubing. Percuma, tanpa pendaftaran.",
+  "nav.home": "Utama",
+  "nav.guides": "Belajar menyelesaikan",
+  "nav.play": "Main 3D",
+  "nav.timer": "Pemasa",
+  "nav.explore": "Teroka",
+  "nav.shop": "Kedai",
+  "lang.label": "Bahasa",
+  "lang.choose": "Pilih bahasa anda",
+  "theme.toggle": "Tukar tema cerah / gelap",
+  "content.untranslated": "Halaman ini belum diterjemahkan ke dalam bahasa anda. Anda sedang membaca versi bahasa Inggeris.",
+  "content.machineTranslated": "Halaman ini diterjemahkan oleh AI dan mungkin mengandungi kesilapan.",
+  "content.outdated": "Halaman asal telah dikemas kini; terjemahan ini mungkin sudah lapuk.",
+  "placeholder.title": "Rubik A4 akan dilancarkan tidak lama lagi",
+  "placeholder.body": "Panduan langkah demi langkah, kiub 3D dalam pelayar dan pemasa gaya WCA sedang disediakan.",
+  "notFound.title": "Halaman tidak ditemui",
+  "notFound.body": "Halaman yang anda cari tidak wujud atau telah dipindahkan.",
+  "notFound.back": "Kembali ke halaman utama"
+}

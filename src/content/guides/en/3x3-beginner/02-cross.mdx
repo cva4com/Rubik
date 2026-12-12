@@ -1,0 +1,31 @@
+---
+title: 'White cross'
+description: 'Put the four white edges around the white centre, matching the side centres.'
+puzzle: 3x3
+level: beginner
+order: 2
+updatedDate: 2026-12-12
+---
+
+
+Goal: a white cross on the **bottom** face, and the other colour of each white edge matches the centre next to it.
+Hold the cube with **yellow on top** and white on the bottom.
+
+## Case: the white edge is in the top layer
+
+Turn the top (`U`) until the edge's side colour is above the centre of the same colour.
+Then turn that face twice:
+
+<AlgPlayer alg="F2" setup="F2" expect="solved" />
+
+## Case: the white edge is in the middle layer
+
+Turn the side face once so the edge goes to the top layer (without breaking edges you placed), then do the case above.
+
+<AlgPlayer alg="F'" setup="F" expect="solved" />
+
+## Case: the white edge is on the bottom but wrong
+
+Turn that face twice (`F2`) to bring it up, then use the first case.
+
+> Tip: don't memorise this step. Watch where the white edge goes. After a few cubes you will do it on instinct.

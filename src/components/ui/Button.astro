@@ -1,0 +1,81 @@
+---
+/**
+ * Nút / link dạng nút (T6).
+ * - variant: primary (xanh chanh, nút chính), secondary (nền thẻ), ghost (chỉ viền)
+ * - href có giá trị → render <a>, không có → <button>
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = {
+  variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'md' | 'lg';
+  href?: string;
+} & (HTMLAttributes<'a'> & HTMLAttributes<'button'>);
+
+const { variant = 'primary', size = 'md', href, class: className, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag
+  class:list={['btn', `btn--${variant}`, `btn--${size}`, className]}
+  href={href}
+  type={href ? undefined : ((rest as { type?: 'button' | 'submit' | 'reset' }).type ?? 'button')}
+  {...rest}
+>
+  <slot />
+</Tag>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    border: var(--border);
+    border-radius: var(--radius-md);
+    font: inherit;
+    font-weight: 800;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      transform 0.12s ease,
+      box-shadow 0.12s ease;
+  }
+  .btn--md {
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--text-sm);
+  }
+  .btn--lg {
+    padding: 14px var(--space-5);
+    font-size: var(--text-base);
+  }
+  .btn--primary {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    border-color: light-dark(var(--color-border), var(--color-accent));
+    box-shadow: var(--shadow-hard), var(--shadow-glow);
+  }
+  .btn--secondary {
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-hard);
+  }
+  .btn--ghost {
+    background: transparent;
+    color: var(--color-text);
+  }
+  .btn:hover {
+    transform: translate(-1px, -1px);
+  }
+  .btn:active {
+    transform: translate(1px, 1px);
+    box-shadow: none;
+  }
+  .btn:disabled,
+  .btn[aria-disabled='true'] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+</style>

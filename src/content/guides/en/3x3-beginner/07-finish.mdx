@@ -1,0 +1,29 @@
+---
+title: 'Finish the cube'
+description: 'Put the last corners and edges in place — two algorithms.'
+puzzle: 3x3
+level: beginner
+order: 7
+updatedDate: 2026-12-12
+---
+
+
+## Corners
+
+Look at the sides of the top layer for **two corners of the same colour** next to each other ("headlights").
+Hold the headlights at the **back** and do:
+
+<AlgPlayer alg="R' F R' B2 R F' R' B2 R2" expect="top-oriented" />
+
+No headlights anywhere? Do the algorithm once from any side, then you will have headlights.
+
+## Edges
+
+Turn the top until the corners match their sides. If one side is completely solved, hold it at the **back**.
+Then do this algorithm once or twice:
+
+<AlgPlayer alg="R U' R U R U R U' R' U' R2" expect="top-oriented" />
+
+No solved side? Do it once from any side first.
+
+🎉 **You solved the Rubik's Cube!** Time a few solves with the [timer](../../../timer/), then try [CFOP](../../3x3-cfop/).

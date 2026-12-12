@@ -1,0 +1,24 @@
+---
+title: 'Middle layer'
+description: 'Insert the four middle-layer edges with two mirror algorithms.'
+puzzle: 3x3
+level: beginner
+order: 4
+updatedDate: 2026-12-12
+---
+
+
+White is still on the bottom. Find an edge in the top layer **without yellow** on it.
+
+Turn the top until the front colour of that edge matches the front centre. Look at its top colour:
+
+## The edge must go to the right
+
+<AlgPlayer alg="U R U' R' U' F' U F" setup="F' U' F U R U R' U'" expect="solved" />
+
+## The edge must go to the left
+
+<AlgPlayer alg="U' L' U L U F U' F'" setup="F U F' U' L' U' L U" expect="solved" />
+
+If an edge is stuck in the middle layer in the wrong place or flipped, insert any top edge into that place to push it out,
+then insert it correctly.

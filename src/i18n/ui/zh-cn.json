@@ -1,0 +1,22 @@
+{
+  "site.name": "Rubik A4",
+  "site.tagline": "学习 · 游戏 · 探索",
+  "site.description": "一步步学会还原魔方，在浏览器中玩 3D 魔方，为还原计时，探索速拧的世界。免费，无需注册。",
+  "nav.home": "首页",
+  "nav.guides": "学习还原",
+  "nav.play": "3D 魔方",
+  "nav.timer": "计时器",
+  "nav.explore": "探索",
+  "nav.shop": "商店",
+  "lang.label": "语言",
+  "lang.choose": "选择你的语言",
+  "theme.toggle": "切换浅色 / 深色主题",
+  "content.untranslated": "此页面尚未翻译成你的语言，你正在阅读英文版。",
+  "content.machineTranslated": "此页面由 AI 翻译，可能有错误。",
+  "content.outdated": "原文已更新，此译文可能不是最新的。",
+  "placeholder.title": "Rubik A4 即将上线",
+  "placeholder.body": "分步教程、浏览器 3D 魔方和 WCA 标准计时器正在制作中。",
+  "notFound.title": "找不到页面",
+  "notFound.body": "你要找的页面不存在或已被移动。",
+  "notFound.back": "返回首页"
+}

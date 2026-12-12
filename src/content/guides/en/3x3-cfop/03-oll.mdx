@@ -1,0 +1,29 @@
+---
+title: 'OLL (two-look)'
+description: 'Make the top yellow in two steps: edges, then corners.'
+puzzle: 3x3
+level: advanced
+order: 3
+updatedDate: 2026-12-12
+---
+
+
+Full OLL has 57 algorithms. Start with **two-look OLL**: 3 algorithms for the yellow cross, then 7 for the corners.
+
+## 1. Yellow cross
+
+<AlgPlayer alg="F R U R' U' F'" expect="f2l" title="Line" />
+<AlgPlayer alg="f R U R' U' f'" expect="f2l" title="L shape" />
+<AlgPlayer alg="F R U R' U' F' f R U R' U' f'" expect="f2l" title="Dot" />
+
+## 2. Yellow corners
+
+<AlgPlayer alg="R U R' U R U2 R'" expect="f2l" title="Sune" />
+<AlgPlayer alg="R U2 R' U' R U' R'" expect="f2l" title="Anti-Sune" />
+<AlgPlayer alg="R U2 R' U' R U R' U' R U' R'" expect="f2l" title="H" />
+<AlgPlayer alg="R U2 R2 U' R2 U' R2 U2 R" expect="f2l" title="Pi" />
+<AlgPlayer alg="R2 D' R U2 R' D R U2 R" expect="f2l" title="Headlights" />
+<AlgPlayer alg="r U R' U' r' F R F'" expect="f2l" title="T" />
+<AlgPlayer alg="F' r U R' U' r' F R" expect="f2l" title="Bowtie" />
+
+All 57 cases are in the [OLL library](../../../algorithms/oll/).

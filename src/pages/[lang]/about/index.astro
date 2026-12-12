@@ -1,0 +1,364 @@
+---
+/** Trang Giới thiệu về Rubik theo mockup M8 (T23). Kỷ lục đọc từ src/data/records.json (có nguồn, ngày kiểm tra). */
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PuzzleIcon from '../../../components/PuzzleIcon.astro';
+import HeroCube from '../../../components/HeroCube.astro';
+import { LOCALES, getLocaleInfo, localizePath, t, type Locale, type UiKey } from '../../../i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((l) => ({ params: { lang: l.code } }));
+}
+const locale = Astro.params.lang as Locale;
+const records = (await getCollection('records')).map((r) => r.data);
+const checked = records.map((r) => r.checkedAt).sort((a, b) => b.getTime() - a.getTime())[0];
+const dateFmt = new Intl.DateTimeFormat(getLocaleInfo(locale).htmlLang, { dateStyle: 'medium' });
+const regionName = new Intl.DisplayNames([getLocaleInfo(locale).htmlLang], { type: 'region' });
+const timeline = [
+  ['1974', 'about.t1974'],
+  ['1977', 'about.t1977'],
+  ['1980', 'about.t1980'],
+  ['1982', 'about.t1982'],
+  ['2004', 'about.t2004'],
+  [t(locale, 'about.now'), 'about.tnow'],
+] as const;
+const types: [string, string][] = [
+  ['2x2', '2×2'],
+  ['3x3', '3×3'],
+  ['5x5', t(locale, 'about.types.big')],
+  ['pyraminx', 'Pyraminx'],
+  ['megaminx', 'Megaminx'],
+  ['skewb', 'Skewb'],
+  ['square-1', 'Square-1'],
+];
+const sources = [
+  ["Wikipedia — Rubik's Cube", 'https://en.wikipedia.org/wiki/Rubik%27s_Cube'],
+  ["God's Number is 20 (cube20.org)", 'https://www.cube20.org/'],
+  ['World Cube Association', 'https://www.worldcubeassociation.org/'],
+  ...[...new Set(records.map((r) => r.source))].map((u) => [
+    decodeURIComponent(new URL(u).hostname + new URL(u).pathname),
+    u,
+  ]),
+];
+---
+
+<BaseLayout locale={locale} title={t(locale, 'about.label')} path="about/">
+  <main class="container page">
+    <section class="hero">
+      <div>
+        <p class="label">{t(locale, 'about.label').toUpperCase()}</p>
+        <h1>
+          {t(locale, 'about.title1')}
+          <br />
+          {t(locale, 'about.title2')}
+        </h1>
+        <p class="lead">{t(locale, 'about.lead')}</p>
+        <p class="muted small">{t(locale, 'about.states')}</p>
+      </div>
+      <div class="cube">
+        <HeroCube />
+      </div>
+    </section>
+
+    <p class="label">{t(locale, 'about.timeline').toUpperCase()}</p>
+    <ol class="timeline">
+      {timeline.map(([year, key]) => (
+        <li>
+          <b>{year}</b>
+          <span>{t(locale, key)}</span>
+        </li>
+      ))}
+    </ol>
+
+    <div class="two">
+      <section class="card">
+        <p class="label">{t(locale, 'about.creator').toUpperCase()}</p>
+        <h2>Ernő Rubik</h2>
+        <p class="muted">{t(locale, 'about.creator.body')}</p>
+      </section>
+      <section class="card neon">
+        <p class="label light">{t(locale, 'about.fact').toUpperCase()}</p>
+        <h2>{t(locale, 'about.fact.title')}</h2>
+        <p>{t(locale, 'about.fact.body')}</p>
+      </section>
+    </div>
+
+    <p class="label">{t(locale, 'about.types').toUpperCase()}</p>
+    <ul class="types">
+      {types.map(([p, name]) => (
+        <li class="card">
+          <div class="ic">
+            <PuzzleIcon puzzle={p} />
+          </div>
+          <b>{name}</b>
+        </li>
+      ))}
+    </ul>
+
+    <div class="rec-head">
+      <div>
+        <p class="label">{t(locale, 'about.records').toUpperCase()}</p>
+        <h2>{t(locale, 'about.records.title')}</h2>
+      </div>
+      {checked && (
+        <p class="muted small">
+          WCA · {t(locale, 'about.records.checked')} {dateFmt.format(checked)}
+        </p>
+      )}
+    </div>
+    <section class="card table-card">
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>{t(locale, 'about.col.event')}</th>
+              <th>{t(locale, 'about.col.type')}</th>
+              <th>{t(locale, 'about.col.result')}</th>
+              <th>{t(locale, 'about.col.holder')}</th>
+              <th>{t(locale, 'about.col.country')}</th>
+              <th>{t(locale, 'about.col.competition')}</th>
+              <th>{t(locale, 'about.col.source')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {records.map((r) => (
+              <tr data-record={`${r.event}-${r.type}`}>
+                <td>{t(locale, `about.event.${r.event}` as UiKey)}</td>
+                <td>{t(locale, r.type === 'single' ? 'about.single' : 'about.average')}</td>
+                <td class="mono">
+                  <b>{r.result}</b>
+                </td>
+                <td>{r.holder}</td>
+                <td>{regionName.of(r.country)}</td>
+                <td>
+                  {r.competition ?? '—'}
+                  {r.date ? ` · ${dateFmt.format(r.date)}` : ` · ${r.year}`}
+                </td>
+                <td>
+                  <a href={r.source} rel="noopener" target="_blank">
+                    ↗
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small">
+        {t(locale, 'about.records.note')}{' '}
+        <a href="https://www.worldcubeassociation.org/results/records" rel="noopener" target="_blank">
+          {t(locale, 'about.records.wca')} ↗
+        </a>
+      </p>
+    </section>
+
+    <div class="two">
+      <section class="card">
+        <p class="label">{t(locale, 'about.speed.label').toUpperCase()}</p>
+        <h2>{t(locale, 'about.speed.title')}</h2>
+        <p class="muted">{t(locale, 'about.speed.body')}</p>
+        <a href={localizePath(locale, 'timer/')}>{t(locale, 'about.speed.link')} →</a>
+      </section>
+      <section class="card accent">
+        <p class="label">{t(locale, 'about.comp.label').toUpperCase()}</p>
+        <h2>{t(locale, 'about.comp.title')}</h2>
+        <p>{t(locale, 'about.comp.body')}</p>
+        <a class="pill" href="https://www.worldcubeassociation.org/competitions" rel="noopener" target="_blank">
+          worldcubeassociation.org ↗
+        </a>
+      </section>
+    </div>
+
+    <section class="sources">
+      <h2 class="small-h">{t(locale, 'about.sources')}</h2>
+      <ul>
+        {sources.map(([label, url]) => (
+          <li>
+            <a href={url} rel="noopener" target="_blank">
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--space-8);
+    display: grid;
+    gap: var(--space-5);
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: var(--space-8);
+    align-items: center;
+  }
+  .cube {
+    max-width: 320px;
+    justify-self: center;
+  }
+  .label {
+    font-size: var(--text-xs);
+    font-weight: 800;
+    letter-spacing: var(--tracking-label);
+    color: var(--color-text-muted);
+  }
+  .label.light {
+    color: inherit;
+    opacity: 0.85;
+  }
+  h1 {
+    font-size: var(--text-display);
+    line-height: var(--leading-tight);
+    margin-block: var(--space-3);
+  }
+  .lead {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    max-width: 52ch;
+  }
+  .muted {
+    color: var(--color-text-muted);
+  }
+  .small {
+    font-size: var(--text-sm);
+    margin-top: var(--space-2);
+  }
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+  .timeline li,
+  .card {
+    border: var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-hard);
+    background: var(--color-surface);
+    padding: var(--space-4) var(--space-5);
+  }
+  .timeline li {
+    display: grid;
+    gap: 4px;
+    font-size: var(--text-sm);
+  }
+  .timeline b {
+    font-size: var(--text-2xl);
+    font-weight: 900;
+  }
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+  }
+  .card h2 {
+    font-size: var(--text-2xl);
+    margin-block: var(--space-2);
+  }
+  .card a {
+    font-weight: 800;
+    color: var(--color-link);
+  }
+  .neon {
+    background: var(--gradient-neon);
+    color: var(--color-on-neon);
+    border-color: light-dark(var(--color-border), transparent);
+  }
+  .accent {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+  .accent .label {
+    color: inherit;
+  }
+  .card .pill {
+    display: inline-block;
+    margin-top: var(--space-3);
+    padding: 8px 16px;
+    border: var(--border);
+    border-color: var(--color-on-accent);
+    border-radius: var(--radius-md);
+    background: #fff;
+    color: #111;
+    text-decoration: none;
+  }
+  .types {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--space-3);
+  }
+  .types li {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-2);
+  }
+  .ic {
+    height: 70px;
+  }
+  .ic :global(svg) {
+    height: 100%;
+    width: auto;
+  }
+  .rec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .rec-head h2 {
+    font-size: var(--text-3xl);
+  }
+  .scroll {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+  th {
+    text-align: start;
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-label);
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--color-surface-2);
+  }
+  td {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--color-surface-2);
+    white-space: nowrap;
+  }
+  .sources ul {
+    margin: 0;
+    padding-inline-start: 1.2em;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+  .sources a {
+    color: inherit;
+  }
+  .small-h {
+    font-size: var(--text-base);
+  }
+  @media (max-width: 900px) {
+    .hero,
+    .two {
+      grid-template-columns: 1fr;
+    }
+    .timeline {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

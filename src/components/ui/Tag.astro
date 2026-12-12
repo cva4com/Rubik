@@ -1,0 +1,40 @@
+---
+/** Nhãn loại nội dung: BÀI BÁO (hồng), BLOG (tím), ẢNH / VIDEO (xanh lơ). */
+interface Props {
+  tone?: 'pink' | 'violet' | 'cyan' | 'accent';
+}
+const { tone = 'pink' } = Astro.props;
+---
+
+<span class:list={['tag', `tag--${tone}`]}>
+  <slot />
+</span>
+
+<style>
+  .tag {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.5;
+  }
+  .tag--pink {
+    background: var(--color-pink);
+    color: var(--color-on-pink);
+  }
+  .tag--violet {
+    background: var(--color-violet);
+    color: var(--color-on-violet);
+  }
+  .tag--cyan {
+    background: var(--color-cyan);
+    color: var(--color-on-cyan);
+  }
+  .tag--accent {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+</style>

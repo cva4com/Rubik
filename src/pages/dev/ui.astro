@@ -1,0 +1,196 @@
+---
+/**
+ * Trang xem nhanh design system (T6): mọi component ở theme tối và sáng cạnh nhau.
+ * Nội bộ: noindex, không nằm trong sitemap, không có bản dịch.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Badge from '../../components/ui/Badge.astro';
+import BentoGrid from '../../components/ui/BentoGrid.astro';
+import Button from '../../components/ui/Button.astro';
+import Chip from '../../components/ui/Chip.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import Tag from '../../components/ui/Tag.astro';
+import Tile from '../../components/ui/Tile.astro';
+
+const themes = ['dark', 'light'] as const;
+const swatches = [
+  'bg',
+  'surface',
+  'surface-2',
+  'border',
+  'text',
+  'text-muted',
+  'link',
+  'accent',
+  'pink',
+  'violet',
+  'cyan',
+  'success',
+  'warning',
+  'danger',
+];
+const scripts = [
+  ['vi', 'Tiếng Việt: Học giải Rubik từng bước — dấu cộng, tầng 1, tầng 2.'],
+  ['zh-CN', '简体中文：一步步学会还原魔方'],
+  ['zh-TW', '繁體中文：一步步學會解魔術方塊'],
+  ['ja', '日本語：ルービックキューブの解き方'],
+  ['ko', '한국어: 큐브 맞추는 법을 배워요'],
+  ['ru', 'Русский: собираем кубик Рубика'],
+  ['hi', 'हिन्दी: रूबिक क्यूब हल करना सीखें'],
+  ['ta', 'தமிழ்: ரூபிக் கியூபைத் தீர்க்கக் கற்க'],
+  ['th', 'ไทย: เรียนวิธีแก้รูบิคทีละขั้นตอน'],
+];
+---
+
+<BaseLayout locale="en" title="Design system" noindex chrome={false}>
+  <main class="dev">
+    {themes.map((theme) => (
+      <section class="panel" data-theme={theme}>
+        <h1 class="panel__title">Rubik A4 · {theme}</h1>
+
+        <h2 class="h">Colors</h2>
+        <div class="swatches">
+          {swatches.map((s) => (
+            <div class="swatch">
+              <span style={`background: var(--color-${s})`} />
+              <code>--color-{s}</code>
+            </div>
+          ))}
+        </div>
+
+        <h2 class="h">Buttons</h2>
+        <div class="row">
+          <Button variant="primary" size="lg">
+            ⚡ Chơi ngay
+          </Button>
+          <Button variant="secondary" size="lg">
+            🎓 Học giải 3x3
+          </Button>
+          <Button variant="ghost">Hủy</Button>
+          <Button disabled>Disabled</Button>
+        </div>
+
+        <h2 class="h">Chips · Tags · Badges</h2>
+        <div class="row">
+          <Chip selected>3x3</Chip>
+          <Chip>2x2</Chip>
+          <Chip>4x4</Chip>
+          <Tag tone="pink">Bài báo</Tag>
+          <Tag tone="violet">Blog</Tag>
+          <Tag tone="cyan">Ảnh</Tag>
+          <Tag tone="accent">Mới</Tag>
+          <Badge tone="beginner">Người mới</Badge>
+          <Badge tone="intermediate">Trung bình</Badge>
+          <Badge tone="advanced">Nâng cao</Badge>
+        </div>
+
+        <h2 class="h">Section header</h2>
+        <SectionHeader label="Học giải" title="Chọn level của bạn" moreHref="#" moreText="Xem tất cả" />
+
+        <h2 class="h">Bento</h2>
+        <BentoGrid>
+          <Tile tone="neon" span={2} rows={2} href="#" label="Chơi online 3D" title="Cube trong trình duyệt">
+            <p>2x2 → 7x7 · chuột, cảm ứng, bàn phím</p>
+          </Tile>
+          <Tile tone="accent" href="#" label="Timer" title="Bấm giờ chuẩn WCA">
+            <p class="big mono">13.92</p>
+          </Tile>
+          <Tile label="Kỷ lục 3x3" title="3.05 giây">
+            <p class="text-muted">Số liệu mẫu</p>
+          </Tile>
+          <Tile span={2} label="Đọc gì hôm nay" title="Bài báo mới">
+            <p>
+              <Tag tone="pink">Bài báo</Tag> Lịch sử Rubik: từ lớp học đến hiện tượng toàn cầu
+            </p>
+          </Tile>
+        </BentoGrid>
+
+        <h2 class="h">Typography</h2>
+        <p class="display">
+          Xoay. Giải. <span class="hl">Phá kỷ lục.</span>
+        </p>
+        <p>
+          Đoạn văn thường với <a href="#">một đường link</a> và <code>R U R' U'</code>.
+        </p>
+        <p class="text-muted">Chữ phụ (muted) cho mô tả ngắn.</p>
+        <div class="scripts">
+          {scripts.map(([lang, text]) => (
+            <p lang={lang}>{text}</p>
+          ))}
+        </div>
+      </section>
+    ))}
+  </main>
+</BaseLayout>
+
+<style>
+  .dev {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+  }
+  @media (max-width: 1100px) {
+    .dev {
+      grid-template-columns: 1fr;
+    }
+  }
+  .panel {
+    padding: var(--space-8);
+    background: var(--color-bg);
+    color: var(--color-text);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .panel__title {
+    font-size: var(--text-2xl);
+  }
+  .h {
+    margin-top: var(--space-4);
+    font-size: var(--text-sm);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+  }
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: var(--space-2);
+  }
+  .swatch {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+  }
+  .swatch span {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: var(--border);
+    flex: none;
+  }
+  .display {
+    font-size: var(--text-display);
+    font-weight: var(--weight-black);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+  .hl {
+    box-shadow: inset 0 -0.32em 0 var(--color-accent);
+  }
+  .big {
+    margin-top: auto;
+    font-size: var(--text-3xl);
+    font-weight: 900;
+  }
+  .scripts p {
+    font-size: var(--text-lg);
+  }
+</style>

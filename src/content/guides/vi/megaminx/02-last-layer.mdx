@@ -1,0 +1,32 @@
+---
+title: Tầng cuối
+description: Định hướng và hoán vị mặt cuối bằng các công thức quen thuộc của 3×3.
+puzzle: megaminx
+level: advanced
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 801c0554f80b215b
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-12'
+  model: claude-opus-5-5
+---
+
+
+Mặt cuối có năm cạnh và năm góc.
+
+## Cạnh: làm ngôi sao
+
+Dùng cùng công thức với dấu cộng vàng của 3×3. Lặp lại cho tới khi năm cạnh ở trên đều vàng:
+
+<AlgPlayer alg="F R U R' U' F'" puzzle="megaminx" title="Định hướng cạnh" />
+
+## Góc
+
+Xoay mặt trên để một góc sai nằm ở vị trí trước-phải, rồi lặp lại `R' D' R D` (mẹo xoay góc của cách cho người mới)
+cho tới khi màu vàng của nó quay lên trên. Chỉ xoay mặt trên để đưa góc sai tiếp theo vào đó, và lặp lại. Phần còn
+lại của câu đố tự trở về khi mọi góc đã xong.
+
+Hoán vị tầng cuối bằng ý tưởng của 3×3: đèn pha và đổi chỗ vòng quanh các cạnh, lặp lại khi cần.

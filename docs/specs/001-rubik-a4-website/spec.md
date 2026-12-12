@@ -1,7 +1,7 @@
 # Spec: 001 — Trang web Rubik A4
 
 - Trạng thái: Đang lập (chờ người dùng review)
-- Cập nhật gần nhất: CR-2 · 2026-12-12 12:41 · Model: Opus 5.5
+- Cập nhật gần nhất: CR-2 · 2026-12-12 14:20 (thêm mockup M2–M12) · Model: Opus 5.5
 
 ## Mục tiêu
 
@@ -152,7 +152,7 @@ Xây trang web tĩnh **Rubik A4** chạy trên GitHub Pages, nơi mọi người
 
 ## Mockup
 
-- Trạng thái: ✅ Đã duyệt M1b 2026-12-12 12:41 (người dùng chọn "Chỉ dùng M1b"); M2–M12 chưa vẽ
+- Trạng thái: ✅ Đã duyệt M1b 2026-12-12 12:41 (người dùng chọn "Chỉ dùng M1b") · ✅ Đã duyệt M2–M12 2026-12-12 14:25
 - Thư mục: `docs/mockups/`
 - Tham khảo: `mockup/Rubik World Homepage Showcase.png`, `mockup/Gemini_Generated_Image_jp9mp8jp9mp8jp9m.png`
 
@@ -171,20 +171,30 @@ Mobile: [Tối](../../mockups/001-rubik-a4-website-mockup-01b-trang-chu-gioi-tre
 - M1 — Chuẩn: [HTML](../../mockups/001-rubik-a4-website-mockup-01-trang-chu.html) · [Tối](../../mockups/001-rubik-a4-website-mockup-01-trang-chu-toi.png) · [Sáng](../../mockups/001-rubik-a4-website-mockup-01-trang-chu-sang.png)
 - M1c — Trẻ em: [HTML](../../mockups/001-rubik-a4-website-mockup-01c-trang-chu-tre-em.html) · [Tối](../../mockups/001-rubik-a4-website-mockup-01c-trang-chu-tre-em-toi.png) · [Sáng](../../mockups/001-rubik-a4-website-mockup-01c-trang-chu-tre-em-sang.png)
 
-### M2 – M12. Các màn hình còn lại (chưa vẽ)
+### M2 – M12. Các màn hình còn lại (mới, ✅ đã duyệt 2026-12-12 14:25)
 
-Được vẽ ở việc T4, T5 trong `plan.md`, theo phong cách M1b:
+Vẽ ở T4, T5 (2026-12-12, Opus 5.5) theo phong cách M1b, dùng cùng token màu / chữ với `src/styles/tokens.css` (T6). Mỗi file HTML có nút đổi theme và chọn trạng thái ở góc dưới phải. Ảnh PNG nén 256 màu.
 
-| Mã | Màn hình |
+| Mã | Màn hình | Tối | Sáng | Mobile | Trạng thái khác | HTML |
+|---|---|---|---|---|---|---|
+| M2 | Danh sách hướng dẫn | [Tối](../../mockups/001-rubik-a4-website-mockup-02-huong-dan-toi.png) | [Sáng](../../mockups/001-rubik-a4-website-mockup-02-huong-dan-sang.png) | [Tối](../../mockups/001-rubik-a4-website-mockup-02-huong-dan-toi-mobile.png) · [Sáng](../../mockups/001-rubik-a4-website-mockup-02-huong-dan-sang-mobile.png) | [Không có kết quả](../../mockups/001-rubik-a4-website-mockup-02-huong-dan-rong-toi.png) | [HTML](../../mockups/001-rubik-a4-website-mockup-02-huong-dan.html) |
+| M3 | Hướng dẫn chi tiết (bước, minh họa 3D, đánh dấu đã học, bình luận) | [Tối](../../mockups/001-rubik-a4-website-mockup-03-huong-dan-chi-tiet-toi.png) | [Sáng](../../mockups/001-rubik-a4-website-mockup-03-huong-dan-chi-tiet-sang.png) | [Tối](../../mockups/001-rubik-a4-website-mockup-03-huong-dan-chi-tiet-toi-mobile.png) · [Sáng](../../mockups/001-rubik-a4-website-mockup-03-huong-dan-chi-tiet-sang-mobile.png) | [Bản dịch máy](../../mockups/001-rubik-a4-website-mockup-03-huong-dan-chi-tiet-ban-dich-may-toi.png) · [Chưa dịch](../../mockups/001-rubik-a4-website-mockup-03-huong-dan-chi-tiet-chua-dich-toi.png) | [HTML](../../mockups/001-rubik-a4-website-mockup-03-huong-dan-chi-tiet.html) |
+| M4 | Chơi online 3D | [Tối](../../mockups/001-rubik-a4-website-mockup-04-choi-3d-toi.png) | [Sáng](../../mockups/001-rubik-a4-website-mockup-04-choi-3d-sang.png) | [Tối](../../mockups/001-rubik-a4-website-mockup-04-choi-3d-toi-mobile.png) · [Sáng](../../mockups/001-rubik-a4-website-mockup-04-choi-3d-sang-mobile.png) | [Đã giải](../../mockups/001-rubik-a4-website-mockup-04-choi-3d-da-giai-toi.png) · [Đã chia sẻ](../../mockups/001-rubik-a4-website-mockup-04-choi-3d-chia-se-toi.png) · [Không có WebGL](../../mockups/001-rubik-a4-website-mockup-04-choi-3d-khong-webgl-toi.png) | [HTML](../../mockups/001-rubik-a4-website-mockup-04-choi-3d.html) |
+| M5 | Speed Timer | [Tối](../../mockups/001-rubik-a4-website-mockup-05-timer-toi.png) | [Sáng](../../mockups/001-rubik-a4-website-mockup-05-timer-sang.png) | [Tối](../../mockups/001-rubik-a4-website-mockup-05-timer-toi-mobile.png) · [Sáng](../../mockups/001-rubik-a4-website-mockup-05-timer-sang-mobile.png) | [Quan sát 15 giây](../../mockups/001-rubik-a4-website-mockup-05-timer-quan-sat-toi.png) · [Đang chạy](../../mockups/001-rubik-a4-website-mockup-05-timer-dang-chay-toi.png) · [Chưa có lượt](../../mockups/001-rubik-a4-website-mockup-05-timer-rong-toi.png) | [HTML](../../mockups/001-rubik-a4-website-mockup-05-timer.html) |
+| M6 | Solver 3x3 | [Tối](../../mockups/001-rubik-a4-website-mockup-06-solver-toi.png) | [Sáng](../../mockups/001-rubik-a4-website-mockup-06-solver-sang.png) | [Tối](../../mockups/001-rubik-a4-website-mockup-06-solver-toi-mobile.png) · [Sáng](../../mockups/001-rubik-a4-website-mockup-06-solver-sang-mobile.png) | [Lỗi trạng thái](../../mockups/001-rubik-a4-website-mockup-06-solver-loi-toi.png) · [Đang giải](../../mockups/001-rubik-a4-website-mockup-06-solver-dang-giai-toi.png) · [Có lời giải](../../mockups/001-rubik-a4-website-mockup-06-solver-co-loi-giai-toi.png) | [HTML](../../mockups/001-rubik-a4-website-mockup-06-solver.html) |
+| M7 | Thư viện thuật toán và trainer | [Tối](../../mockups/001-rubik-a4-website-mockup-07-thuat-toan-toi.png) | [Sáng](../../mockups/001-rubik-a4-website-mockup-07-thuat-toan-sang.png) | [Tối](../../mockups/001-rubik-a4-website-mockup-07-thuat-toan-toi-mobile.png) · [Sáng](../../mockups/001-rubik-a4-website-mockup-07-thuat-toan-sang-mobile.png) | [Trainer](../../mockups/001-rubik-a4-website-mockup-07-thuat-toan-trainer-toi.png) | [HTML](../../mockups/001-rubik-a4-website-mockup-07-thuat-toan.html) |
+| M8 | Giới thiệu về Rubik | [Tối](../../mockups/001-rubik-a4-website-mockup-08-gioi-thieu-toi.png) | [Sáng](../../mockups/001-rubik-a4-website-mockup-08-gioi-thieu-sang.png) | [Tối](../../mockups/001-rubik-a4-website-mockup-08-gioi-thieu-toi-mobile.png) · [Sáng](../../mockups/001-rubik-a4-website-mockup-08-gioi-thieu-sang-mobile.png) | — | [HTML](../../mockups/001-rubik-a4-website-mockup-08-gioi-thieu.html) |
+| M9 | Bài báo / Blog | [Tối](../../mockups/001-rubik-a4-website-mockup-09-bai-viet-toi.png) | [Sáng](../../mockups/001-rubik-a4-website-mockup-09-bai-viet-sang.png) | [Tối](../../mockups/001-rubik-a4-website-mockup-09-bai-viet-toi-mobile.png) · [Sáng](../../mockups/001-rubik-a4-website-mockup-09-bai-viet-sang-mobile.png) | [Chi tiết bài](../../mockups/001-rubik-a4-website-mockup-09-bai-viet-chi-tiet-toi.png) | [HTML](../../mockups/001-rubik-a4-website-mockup-09-bai-viet.html) |
+| M10 | Video và Thư viện ảnh | [Tối](../../mockups/001-rubik-a4-website-mockup-10-video-anh-toi.png) | [Sáng](../../mockups/001-rubik-a4-website-mockup-10-video-anh-sang.png) | [Tối](../../mockups/001-rubik-a4-website-mockup-10-video-anh-toi-mobile.png) · [Sáng](../../mockups/001-rubik-a4-website-mockup-10-video-anh-sang-mobile.png) | [Ảnh](../../mockups/001-rubik-a4-website-mockup-10-video-anh-anh-toi.png) · [Xem ảnh (lightbox)](../../mockups/001-rubik-a4-website-mockup-10-video-anh-xem-anh-toi.png) | [HTML](../../mockups/001-rubik-a4-website-mockup-10-video-anh.html) |
+| M11 | Mua sắm | [Tối](../../mockups/001-rubik-a4-website-mockup-11-mua-sam-toi.png) | [Sáng](../../mockups/001-rubik-a4-website-mockup-11-mua-sam-sang.png) | [Tối](../../mockups/001-rubik-a4-website-mockup-11-mua-sam-toi-mobile.png) · [Sáng](../../mockups/001-rubik-a4-website-mockup-11-mua-sam-sang-mobile.png) | [Tất cả nơi bán](../../mockups/001-rubik-a4-website-mockup-11-mua-sam-noi-ban-toi.png) · [Không có kết quả](../../mockups/001-rubik-a4-website-mockup-11-mua-sam-rong-toi.png) | [HTML](../../mockups/001-rubik-a4-website-mockup-11-mua-sam.html) |
+| M12 | 404, Liên hệ, Chính sách riêng tư | [Tối](../../mockups/001-rubik-a4-website-mockup-12-404-lien-he-phap-ly-toi.png) | [Sáng](../../mockups/001-rubik-a4-website-mockup-12-404-lien-he-phap-ly-sang.png) | [Tối](../../mockups/001-rubik-a4-website-mockup-12-404-lien-he-phap-ly-toi-mobile.png) · [Sáng](../../mockups/001-rubik-a4-website-mockup-12-404-lien-he-phap-ly-sang-mobile.png) | [Liên hệ](../../mockups/001-rubik-a4-website-mockup-12-404-lien-he-phap-ly-lien-he-toi.png) · [Riêng tư](../../mockups/001-rubik-a4-website-mockup-12-404-lien-he-phap-ly-rieng-tu-toi.png) | [HTML](../../mockups/001-rubik-a4-website-mockup-12-404-lien-he-phap-ly.html) |
+
+Xem nhanh:
+
+| M4 Chơi 3D | M5 Timer |
 |---|---|
-| M2 | Danh sách hướng dẫn |
-| M3 | Trang hướng dẫn chi tiết (bước + minh họa 3D + đánh dấu đã học) |
-| M4 | Chơi online 3D (trạng thái: đang chơi, đã giải xong, không có WebGL) |
-| M5 | Speed Timer (inspection, đang chạy, danh sách lượt giải) |
-| M6 | Solver 3x3 (nhập màu, lỗi trạng thái, đang tìm, phát lời giải) |
-| M7 | Thư viện thuật toán và trainer |
-| M8 | Giới thiệu về Rubik |
-| M9 | Danh sách và chi tiết Bài báo / Blog |
-| M10 | Video và Thư viện ảnh |
-| M11 | Mua sắm |
-| M12 | 404, Liên hệ, trang pháp lý |
+| ![M4](../../mockups/001-rubik-a4-website-mockup-04-choi-3d-toi.png) | ![M5](../../mockups/001-rubik-a4-website-mockup-05-timer-toi.png) |
+
+| M2 Hướng dẫn | M11 Mua sắm |
+|---|---|
+| ![M2](../../mockups/001-rubik-a4-website-mockup-02-huong-dan-sang.png) | ![M11](../../mockups/001-rubik-a4-website-mockup-11-mua-sam-sang.png) |

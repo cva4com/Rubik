@@ -1,0 +1,19 @@
+---
+title: 'Yellow cross'
+description: 'Make a yellow cross on top with one algorithm.'
+puzzle: 3x3
+level: beginner
+order: 5
+updatedDate: 2026-12-12
+---
+
+
+Look at the yellow stickers on top — just the edges and the centre. You will see a dot, an L, a line or a cross.
+
+Use this algorithm. It keeps the first two layers solved:
+
+<AlgPlayer alg="F R U R' U' F'" expect="f2l" />
+
+- **Line:** hold it horizontally, do the algorithm — you get the cross.
+- **L:** hold the L at the back-left (like clock hands showing 9:00), do the algorithm — now you have a line.
+- **Dot:** do the algorithm, then you get an L or a line.

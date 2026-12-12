@@ -1,0 +1,21 @@
+---
+title: 'Edge pairing'
+description: 'Pair the 24 edge pieces into 12 edge pairs.'
+puzzle: 4x4
+level: intermediate
+order: 2
+updatedDate: 2026-12-12
+---
+
+
+Each 3×3 edge is now two pieces on the 4×4. Pair them up while keeping the centres solved.
+
+The idea: put two matching edge pieces in the left and right of the front layer, join them with a wide move (`Uw`),
+replace the pair with an unpaired edge, then undo the wide move.
+
+<AlgPlayer alg="Uw' R U R' F R' F' R Uw" size={4} title="Pair and replace (3-2-3 style)" />
+
+When only two edges are left unpaired, hold them at the front-left and front-right and use the same idea.
+If one pair is **flipped** at the end, use the flip algorithm:
+
+<AlgPlayer alg="Dw R F' U R' F Dw'" size={4} title="Last two edges" />

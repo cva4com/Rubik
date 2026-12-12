@@ -1,0 +1,22 @@
+{
+  "site.name": "Rubik A4",
+  "site.tagline": "學習 · 遊戲 · 探索",
+  "site.description": "一步步學會解魔術方塊，在瀏覽器中玩 3D 方塊，為復原計時，探索速解的世界。免費，無需註冊。",
+  "nav.home": "首頁",
+  "nav.guides": "學習解法",
+  "nav.play": "3D 方塊",
+  "nav.timer": "計時器",
+  "nav.explore": "探索",
+  "nav.shop": "商店",
+  "lang.label": "語言",
+  "lang.choose": "選擇你的語言",
+  "theme.toggle": "切換淺色 / 深色主題",
+  "content.untranslated": "此頁面尚未翻譯成你的語言，你正在閱讀英文版。",
+  "content.machineTranslated": "此頁面由 AI 翻譯，可能有錯誤。",
+  "content.outdated": "原文已更新，此譯文可能不是最新的。",
+  "placeholder.title": "Rubik A4 即將上線",
+  "placeholder.body": "分步教學、瀏覽器 3D 方塊和 WCA 標準計時器正在製作中。",
+  "notFound.title": "找不到頁面",
+  "notFound.body": "你要找的頁面不存在或已被移動。",
+  "notFound.back": "返回首頁"
+}

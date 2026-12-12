@@ -1,0 +1,307 @@
+---
+/**
+ * Bài báo và Blog theo mockup M9 (T24): danh sách có phân trang, lọc theo thẻ, trang chi tiết, bài liên quan.
+ * Đường dẫn: /{lang}/{kind}/, /{lang}/{kind}/page/2/, /{lang}/{kind}/tag/{thẻ}/, /{lang}/{kind}/{slug}/
+ */
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostCard from '../../../components/posts/PostCard.astro';
+import { LOCALES, localizePath, t, type Locale } from '../../../i18n';
+import { KINDS, PAGE_SIZE, getPosts, readingMinutes, tagSlug, type Kind } from '../../../lib/posts';
+
+type Posts = Awaited<ReturnType<typeof getPosts>>;
+type Props =
+  | { mode: 'list'; kind: Kind; items: Posts; page: number; pages: number; tags: string[]; tag?: string }
+  | { mode: 'post'; kind: Kind; post: Posts[number]; related: Posts };
+
+export async function getStaticPaths() {
+  const out = [];
+  for (const l of LOCALES)
+    for (const kind of KINDS) {
+      const posts = await getPosts(kind, l.code);
+      const tags = [...new Set(posts.flatMap((p) => p.entry.data.tags))].sort();
+      const pages = Math.max(1, Math.ceil(posts.length / PAGE_SIZE));
+      for (let page = 1; page <= pages; page++)
+        out.push({
+          params: { lang: l.code, kind, rest: page === 1 ? undefined : `page/${page}` },
+          props: {
+            mode: 'list',
+            kind,
+            items: posts.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE),
+            page,
+            pages,
+            tags,
+          },
+        });
+      for (const tag of tags)
+        out.push({
+          params: { lang: l.code, kind, rest: `tag/${tagSlug(tag)}` },
+          props: {
+            mode: 'list',
+            kind,
+            items: posts.filter((p) => p.entry.data.tags.includes(tag)),
+            page: 1,
+            pages: 1,
+            tags,
+            tag,
+          },
+        });
+      for (const post of posts) {
+        const related = posts
+          .filter((p) => p !== post)
+          .map((p) => ({ p, score: p.entry.data.tags.filter((tg) => post.entry.data.tags.includes(tg)).length }))
+          .filter((x) => x.score > 0)
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 3)
+          .map((x) => x.p);
+        out.push({ params: { lang: l.code, kind, rest: post.slug }, props: { mode: 'post', kind, post, related } });
+      }
+    }
+  return out;
+}
+
+const locale = Astro.params.lang as Locale;
+const props = Astro.props as Props;
+const kind = props.kind;
+const title =
+  props.mode === 'post'
+    ? props.post.entry.data.title
+    : props.tag
+      ? `${t(locale, `posts.${kind}`)} · ${props.tag}`
+      : t(locale, `posts.${kind}`);
+const rendered = props.mode === 'post' ? await render(props.post.entry) : null;
+const Content = rendered?.Content;
+const pagePath =
+  props.mode === 'post'
+    ? `${kind}/${props.post.slug}/`
+    : props.tag
+      ? `${kind}/tag/${tagSlug(props.tag)}/`
+      : props.page > 1
+        ? `${kind}/page/${props.page}/`
+        : `${kind}/`;
+const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'long' });
+---
+
+<BaseLayout
+  locale={locale}
+  title={title}
+  description={props.mode === 'post' ? props.post.entry.data.description : undefined}
+  path={pagePath}
+>
+  <link
+    slot="head"
+    rel="alternate"
+    type="application/rss+xml"
+    title={t(locale, `posts.${kind}`)}
+    href={localizePath(locale, `${kind}/rss.xml`)}
+  />
+  <main class="container page">
+    {props.mode === 'list' && (
+      <>
+        <div class="head">
+          <div>
+            <h1>{title}</h1>
+            <p class="lead">{t(locale, `posts.${kind}.lead`)}</p>
+          </div>
+          <a class="rss" href={localizePath(locale, `${kind}/rss.xml`)}>
+            ◉ {t(locale, 'posts.rss')}
+          </a>
+        </div>
+        <nav class="tags" aria-label={t(locale, 'posts.tag')}>
+          <a href={localizePath(locale, `${kind}/`)} aria-current={!props.tag ? 'page' : undefined}>
+            {t(locale, 'posts.all')}
+          </a>
+          {props.tags.map((tg) => (
+            <a
+              href={localizePath(locale, `${kind}/tag/${tagSlug(tg)}/`)}
+              aria-current={props.tag === tg ? 'page' : undefined}
+            >
+              {tg}
+            </a>
+          ))}
+        </nav>
+        <ul class="grid">
+          {props.items.map((p) => (
+            <PostCard locale={locale} kind={kind} slug={p.slug} entry={p.entry} />
+          ))}
+        </ul>
+        {props.pages > 1 && (
+          <nav class="pager" aria-label={t(locale, 'posts.page')}>
+            {props.page > 1 ? (
+              <a href={localizePath(locale, props.page === 2 ? `${kind}/` : `${kind}/page/${props.page - 1}/`)}>
+                ← {t(locale, 'posts.prev')}
+              </a>
+            ) : (
+              <span />
+            )}
+            <span>
+              {t(locale, 'posts.page')} {props.page}/{props.pages}
+            </span>
+            {props.page < props.pages ? (
+              <a href={localizePath(locale, `${kind}/page/${props.page + 1}/`)}>{t(locale, 'posts.next')} →</a>
+            ) : (
+              <span />
+            )}
+          </nav>
+        )}
+      </>
+    )}
+    {props.mode === 'post' && (
+      <article class="article">
+        <nav class="crumbs">
+          <a href={localizePath(locale, `${kind}/`)}>{t(locale, `posts.${kind}`)}</a>
+        </nav>
+        <h1>{props.post.entry.data.title}</h1>
+        <p class="meta">
+          {t(locale, 'posts.by')} {props.post.entry.data.author} ·{' '}
+          <time datetime={props.post.entry.data.pubDate.toISOString()}>
+            {fmt.format(props.post.entry.data.pubDate)}
+          </time>{' '}
+          · {readingMinutes(props.post.entry.body ?? '')} {t(locale, 'posts.minRead')}
+        </p>
+        <p class="tagline">
+          {props.post.entry.data.tags.map((tg) => (
+            <a href={localizePath(locale, `${kind}/tag/${tagSlug(tg)}/`)}>#{tg}</a>
+          ))}
+        </p>
+        {props.post.isFallback && <p class="notice">{t(locale, 'content.untranslated')}</p>}
+        {props.post.isMachine && <p class="notice">{t(locale, 'content.machineTranslated')}</p>}
+        {props.post.entry.data.cover && (
+          <Image
+            src={props.post.entry.data.cover}
+            alt={props.post.entry.data.coverAlt ?? ''}
+            width={960}
+            height={540}
+            class="hero"
+          />
+        )}
+        <div class="prose" lang={props.post.contentLocale}>
+          {Content && <Content />}
+        </div>
+        {props.related.length > 0 && (
+          <section>
+            <h2 class="rel">{t(locale, 'posts.related')}</h2>
+            <ul class="grid">
+              {props.related.map((p) => (
+                <PostCard locale={locale} kind={kind} slug={p.slug} entry={p.entry} />
+              ))}
+            </ul>
+          </section>
+        )}
+        <p>
+          <a href={localizePath(locale, `${kind}/`)}>← {t(locale, 'posts.back')}</a>
+        </p>
+      </article>
+    )}
+  </main>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--space-8);
+    display: grid;
+    gap: var(--space-5);
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+  }
+  .lead {
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+    margin-top: var(--space-2);
+  }
+  .rss,
+  .tags a {
+    font-weight: 800;
+    font-size: var(--text-sm);
+    padding: 6px 14px;
+    border: var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .tags a[aria-current='page'] {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-4);
+  }
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+  }
+  .article {
+    max-width: 780px;
+    display: grid;
+    gap: var(--space-3);
+  }
+  .crumbs a,
+  .tagline a {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+  .tagline {
+    display: flex;
+    gap: var(--space-3);
+  }
+  .meta {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+  .notice {
+    border-inline-start: 4px solid var(--color-warning);
+    background: var(--color-surface);
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--text-sm);
+  }
+  .hero {
+    width: 100%;
+    height: auto;
+    border: var(--border);
+    border-radius: var(--radius-lg);
+  }
+  .prose {
+    line-height: 1.75;
+    font-size: var(--text-lg);
+  }
+  .prose :global(h2) {
+    font-size: var(--text-2xl);
+    margin: var(--space-6) 0 var(--space-2);
+  }
+  .prose :global(p),
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin-block: var(--space-3);
+  }
+  .prose :global(blockquote) {
+    margin: var(--space-4) 0;
+    padding: var(--space-3) var(--space-5);
+    border-inline-start: 5px solid var(--color-accent);
+    background: var(--color-surface);
+  }
+  .rel {
+    font-size: var(--text-2xl);
+    margin: var(--space-6) 0 var(--space-3);
+  }
+</style>

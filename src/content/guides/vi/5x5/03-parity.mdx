@@ -1,0 +1,23 @@
+---
+title: Giải như 3×3 và sửa parity
+description: Hoàn thành 5×5 đã thu gọn như 3×3 và sửa edge parity.
+puzzle: 5x5
+level: intermediate
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: ec00f727e623b438
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-12'
+  model: claude-opus-5-5
+---
+
+
+Giải cube bằng nước xoay mặt ngoài như 3×3. Vì tâm cố định nên 5×5 không có PLL parity, nhưng
+**cạnh cuối cùng** có thể bị đổi chỗ hai cánh (edge parity). Cầm cạnh đó ở vị trí trước-trái và dùng:
+
+<AlgPlayer alg="Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'" size={5} title="Edge parity" />
+
+Sau đó ghép lại cạnh và hoàn thành như 3×3.

@@ -1,0 +1,22 @@
+{
+  "site.name": "Rubik A4",
+  "site.tagline": "Lernen · Spielen · Entdecken",
+  "site.description": "Lerne Schritt für Schritt, den Zauberwürfel zu lösen, spiele mit einem 3D-Würfel im Browser, stoppe deine Lösezeiten und entdecke die Welt des Speedcubings. Kostenlos, ohne Anmeldung.",
+  "nav.home": "Start",
+  "nav.guides": "Lösen lernen",
+  "nav.play": "3D spielen",
+  "nav.timer": "Timer",
+  "nav.explore": "Entdecken",
+  "nav.shop": "Shop",
+  "lang.label": "Sprache",
+  "lang.choose": "Wähle deine Sprache",
+  "theme.toggle": "Helles / dunkles Design umschalten",
+  "content.untranslated": "Diese Seite wurde noch nicht in deine Sprache übersetzt. Du liest die englische Version.",
+  "content.machineTranslated": "Diese Seite wurde von einer KI übersetzt und kann Fehler enthalten.",
+  "content.outdated": "Die Originalseite wurde aktualisiert; diese Übersetzung ist möglicherweise veraltet.",
+  "placeholder.title": "Rubik A4 kommt bald",
+  "placeholder.body": "Schritt-für-Schritt-Anleitungen, ein 3D-Würfel im Browser und ein Timer nach WCA-Art sind in Arbeit.",
+  "notFound.title": "Seite nicht gefunden",
+  "notFound.body": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
+  "notFound.back": "Zur Startseite"
+}

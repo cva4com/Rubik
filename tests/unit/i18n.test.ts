@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { LOCALES, alternates, localizePath, stripLocale, t } from '../../src/i18n';
+import { LOCALES, alternates, localizePath, stripLocale, t, type Locale } from '../../src/i18n';
 import en from '../../src/i18n/ui/en.json';
-import vi from '../../src/i18n/ui/vi.json';
 
 describe('locales', () => {
   it('có đúng 18 ngôn ngữ, mã không trùng (AC-6)', () => {
@@ -37,10 +36,17 @@ describe('localizePath', () => {
 describe('t()', () => {
   it('dùng bản dịch nếu có, không có thì dùng tiếng Anh (AC-9)', () => {
     expect(t('vi', 'nav.home')).toBe('Trang chủ');
-    expect(t('pl', 'nav.home')).toBe(en['nav.home']);
+    expect(t('pl', 'nav.home')).toBe('Strona główna');
+    // Ngôn ngữ chưa có file chuỗi → tiếng Anh
+    expect(t('xx' as Locale, 'nav.home')).toBe(en['nav.home']);
   });
 
-  it('vi.json có đủ khóa như en.json', () => {
-    expect(Object.keys(vi).sort()).toEqual(Object.keys(en).sort());
-  });
+  it.each(LOCALES.map((l) => l.code))(
+    'ui/%s.json không có khóa thừa so với en.json (khóa thiếu dùng bản en, AC-9; T34 dịch bù)',
+    async (code) => {
+      const dict = (await import(`../../src/i18n/ui/${code}.json`)).default;
+      const extra = Object.keys(dict).filter((k) => !(k in en));
+      expect(extra).toEqual([]);
+    },
+  );
 });

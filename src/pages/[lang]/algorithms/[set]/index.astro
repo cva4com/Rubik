@@ -1,0 +1,419 @@
+---
+/** Một bộ thuật toán theo mockup M7 (T17): lọc theo nhóm, đánh dấu đã thuộc, Trainer. */
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { LOCALES, localizePath, t, type Locale, type UiKey } from '../../../../i18n';
+import { diagramFor, getSets, slugOf } from '../../../../lib/algorithms';
+
+export async function getStaticPaths() {
+  const sets = await getSets();
+  return LOCALES.flatMap((l) =>
+    sets.map((s) => ({ params: { lang: l.code, set: slugOf(s.set) }, props: { setName: s.set } })),
+  );
+}
+const locale = Astro.params.lang as Locale;
+const { setName } = Astro.props;
+const sets = await getSets();
+const data = sets.find((s) => s.set === setName)!;
+const groups = [...new Set(data.cases.map((c) => c.group))];
+const cases = data.cases.map((c) => ({
+  ...c,
+  key: `${slugOf(data.set)}:${c.id}`,
+  diagram: diagramFor(data.verify, data.puzzle, c.algs[0].alg),
+}));
+const msgs = {
+  learned: t(locale, 'algs.learned'),
+  notLearned: t(locale, 'algs.notLearned'),
+};
+---
+
+<BaseLayout locale={locale} title={`${data.set} · ${t(locale, 'algs.title')}`} path={`algorithms/${slugOf(data.set)}/`}>
+  <main class="container page">
+    <nav class="crumbs" aria-label="breadcrumb">
+      <a href={localizePath(locale, 'algorithms/')}>{t(locale, 'algs.title')}</a> / {data.set}
+    </nav>
+    <h1>{t(locale, `algs.set.${data.set}` as UiKey)}</h1>
+    <p class="lead">{t(locale, 'algs.lead')}</p>
+
+    <div class="row">
+      {sets.map((s) => (
+        <a
+          class="pill"
+          href={localizePath(locale, `algorithms/${slugOf(s.set)}/`)}
+          aria-current={s.set === data.set ? 'page' : undefined}
+        >
+          {s.puzzle === '2x2' ? '2×2 ' : ''}
+          {s.set} · {s.cases.length}
+        </a>
+      ))}
+    </div>
+
+    <div class="row between">
+      <div class="row" role="group" aria-label="groups">
+        <button type="button" class="pill" data-group="" aria-pressed="true">
+          {t(locale, 'algs.allGroups')}
+        </button>
+        {groups.map((g) => (
+          <button type="button" class="pill" data-group={g} aria-pressed="false">
+            {g}
+          </button>
+        ))}
+      </div>
+      <div class="row">
+        <button type="button" class="pill" id="onlyUnlearned" aria-pressed="false">
+          ☐ {t(locale, 'algs.onlyUnlearned')}
+        </button>
+        <button type="button" class="pill primary" id="openTrainer">
+          🎯 {t(locale, 'algs.trainer')}
+        </button>
+      </div>
+    </div>
+
+    <p class="progress">
+      {t(locale, 'algs.learnedCount')} <b id="learnedCount">0</b>/{cases.length}
+      <span class="bar">
+        <span id="learnedBar"></span>
+      </span>
+    </p>
+
+    <ul class="cards" id="cards">
+      {cases.map((c) => (
+        <li class="card" data-key={c.key} data-group={c.group} id={c.id}>
+          <div class="pic" set:html={c.diagram} />
+          <h2>
+            {c.name} <span class="muted">· {c.group}</span>
+          </h2>
+          <p class="alg mono">{c.algs[0].alg}</p>
+          <div class="foot">
+            <span class="muted">{c.algs.length > 1 ? `+${c.algs.length - 1} ${t(locale, 'algs.more')}` : ''}</span>
+            <button type="button" class="learn" aria-pressed="false">
+              {msgs.notLearned}
+            </button>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="muted note">{t(locale, 'algs.note')}</p>
+
+    <dialog id="trainer" aria-labelledby="trainerTitle">
+      <div class="trainer">
+        <div class="row between">
+          <h2 id="trainerTitle">
+            {t(locale, 'trainer.title')} · {data.set}
+          </h2>
+          <button type="button" class="pill" id="closeTrainer">
+            ✕ {t(locale, 'trainer.close')}
+          </button>
+        </div>
+        <p class="muted">
+          {t(locale, 'trainer.pool')}: <b id="poolSize">0</b>
+        </p>
+        <div class="tcase">
+          <div class="pic big" id="tPic"></div>
+          <div>
+            <p class="tname" id="tName"></p>
+            <p class="ttime mono" id="tTime">
+              0.00
+            </p>
+            <p class="muted">{t(locale, 'trainer.hint')}</p>
+            <p class="alg mono" id="tAlg" hidden></p>
+          </div>
+        </div>
+        <p class="muted" id="tEmpty" hidden>
+          {t(locale, 'trainer.empty')}
+        </p>
+        <div class="row">
+          <button type="button" class="pill" id="tReveal">
+            👀 {t(locale, 'trainer.reveal')}
+          </button>
+          <button type="button" class="pill" id="tLearn">
+            ✓ {t(locale, 'trainer.markLearned')}
+          </button>
+          <button type="button" class="pill primary" id="tNext">
+            → {t(locale, 'trainer.next')}
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <script type="application/json" id="msgs" set:html={JSON.stringify(msgs)} />
+  </main>
+</BaseLayout>
+
+<script>
+  import { isLearned, learnedCount, setLearned } from '../../../../lib/learned';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const msgs = JSON.parse($('msgs').textContent ?? '{}') as Record<string, string>;
+  const cards = [...document.querySelectorAll<HTMLLIElement>('#cards .card')];
+  const keys = cards.map((c) => c.dataset.key!);
+  let group = '';
+  let onlyUnlearned = false;
+
+  function refresh() {
+    for (const card of cards) {
+      const on = isLearned(card.dataset.key!);
+      const b = card.querySelector<HTMLButtonElement>('.learn')!;
+      b.setAttribute('aria-pressed', String(on));
+      b.textContent = on ? `✓ ${msgs.learned}` : msgs.notLearned;
+      card.hidden = (group !== '' && card.dataset.group !== group) || (onlyUnlearned && on);
+    }
+    const n = learnedCount(keys);
+    $('learnedCount').textContent = String(n);
+    $('learnedBar').style.width = `${(n / keys.length) * 100}%`;
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('button[data-group]').forEach((b) =>
+    b.addEventListener('click', () => {
+      group = b.dataset.group ?? '';
+      document.querySelectorAll('button[data-group]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      refresh();
+    }),
+  );
+  $('onlyUnlearned').addEventListener('click', () => {
+    onlyUnlearned = !onlyUnlearned;
+    $('onlyUnlearned').setAttribute('aria-pressed', String(onlyUnlearned));
+    $('onlyUnlearned').textContent = `${onlyUnlearned ? '☑' : '☐'} ${$('onlyUnlearned').textContent!.slice(2)}`;
+    refresh();
+  });
+  $('cards').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('.learn');
+    const card = (e.target as HTMLElement).closest<HTMLElement>('.card');
+    if (!b || !card) return;
+    setLearned(card.dataset.key!, !isLearned(card.dataset.key!));
+    refresh();
+  });
+
+  // ---------- Trainer ----------
+  const dialog = $<HTMLDialogElement>('trainer');
+  let current: HTMLElement | null = null;
+  let timerStart = 0;
+  let raf = 0;
+  let running = false;
+  const pool = () => cards.filter((c) => !c.hidden);
+
+  function next() {
+    stopTimer(false);
+    const list = pool();
+    $('poolSize').textContent = String(list.length);
+    $('tEmpty').hidden = list.length > 0;
+    if (!list.length) return;
+    let pick = list[Math.floor(Math.random() * list.length)];
+    if (list.length > 1) while (pick === current) pick = list[Math.floor(Math.random() * list.length)];
+    current = pick;
+    $('tPic').innerHTML = pick.querySelector('.pic')!.innerHTML;
+    $('tName').textContent = pick.querySelector('h2')!.textContent;
+    $('tAlg').textContent = pick.querySelector('.alg')!.textContent;
+    $('tAlg').hidden = true;
+    $('tTime').textContent = '0.00';
+  }
+  function tick() {
+    $('tTime').textContent = ((performance.now() - timerStart) / 1000).toFixed(2);
+    raf = requestAnimationFrame(tick);
+  }
+  function stopTimer(reveal: boolean) {
+    if (!running) return;
+    running = false;
+    cancelAnimationFrame(raf);
+    if (reveal) $('tAlg').hidden = false;
+  }
+  $('openTrainer').addEventListener('click', () => {
+    dialog.showModal();
+    next();
+  });
+  $('closeTrainer').addEventListener('click', () => {
+    stopTimer(false);
+    dialog.close();
+  });
+  $('tNext').addEventListener('click', next);
+  $('tReveal').addEventListener('click', () => ($('tAlg').hidden = false));
+  $('tLearn').addEventListener('click', () => {
+    if (current) setLearned(current.dataset.key!, true);
+    refresh();
+    next();
+  });
+  dialog.addEventListener('keydown', (e) => {
+    if (e.code !== 'Space' || (e.target as HTMLElement).tagName === 'BUTTON') return;
+    e.preventDefault();
+    if (e.repeat) return;
+    if (running) stopTimer(true);
+    else {
+      running = true;
+      timerStart = performance.now();
+      raf = requestAnimationFrame(tick);
+    }
+  });
+
+  refresh();
+</script>
+
+<style>
+  .page {
+    padding-block: var(--space-8);
+    display: grid;
+    gap: var(--space-4);
+  }
+  .crumbs {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+  .crumbs a {
+    color: inherit;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+  }
+  .lead {
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+    max-width: 62ch;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+  }
+  .between {
+    justify-content: space-between;
+  }
+  .pill {
+    font: inherit;
+    font-weight: 800;
+    font-size: var(--text-sm);
+    padding: 8px 16px;
+    border: var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-text);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .pill[aria-pressed='true'],
+  .pill[aria-current='page'] {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+  .pill.primary {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    box-shadow: var(--shadow-hard);
+  }
+  .progress {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+  .bar {
+    width: 160px;
+    height: 6px;
+    border-radius: 6px;
+    background: var(--color-surface-2);
+    overflow: hidden;
+  }
+  .bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--color-accent);
+  }
+  .cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: var(--space-4);
+  }
+  .card {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border: var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-hard);
+    background: var(--color-surface);
+    align-content: start;
+  }
+  .card[hidden] {
+    display: none;
+  }
+  .pic {
+    width: 96px;
+    margin-inline: auto;
+  }
+  .pic.big {
+    width: 180px;
+  }
+  .card h2 {
+    font-size: var(--text-base);
+  }
+  .muted {
+    color: var(--color-text-muted);
+    font-weight: 500;
+    font-size: var(--text-sm);
+  }
+  .alg {
+    border: var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-2) var(--space-3);
+    font-weight: 700;
+    word-spacing: 0.2em;
+    background: var(--color-surface-2);
+  }
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .learn {
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    border: none;
+    background: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+  }
+  .learn[aria-pressed='true'] {
+    color: var(--color-success);
+  }
+  .note {
+    margin-top: var(--space-2);
+  }
+  dialog {
+    border: var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-hard);
+    background: var(--color-surface);
+    color: var(--color-text);
+    width: min(640px, 94vw);
+    padding: var(--space-6);
+  }
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.5);
+  }
+  .trainer {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .tcase {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-6);
+    align-items: center;
+  }
+  .tname {
+    font-weight: 900;
+    font-size: var(--text-xl);
+  }
+  .ttime {
+    font-size: var(--text-3xl);
+    font-weight: 800;
+  }
+  @media (max-width: 560px) {
+    .tcase {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

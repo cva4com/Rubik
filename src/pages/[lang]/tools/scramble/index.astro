@@ -1,0 +1,186 @@
+---
+/** Trang tạo scramble chuẩn WCA (T15). */
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Button from '../../../../components/ui/Button.astro';
+import { LOCALES, t, type Locale } from '../../../../i18n';
+import { SCRAMBLE_EVENTS } from '../../../../lib/scramble';
+
+export function getStaticPaths() {
+  return LOCALES.map((l) => ({ params: { lang: l.code } }));
+}
+const locale = Astro.params.lang as Locale;
+---
+
+<BaseLayout locale={locale} title={t(locale, 'scramble.title')} path="tools/scramble/">
+  <main class="container page">
+    <h1>{t(locale, 'scramble.title')}</h1>
+    <p class="muted">{t(locale, 'scramble.lead')}</p>
+
+    <div class="events" role="group" aria-label={t(locale, 'scramble.puzzle')}>
+      {SCRAMBLE_EVENTS.map((e) => (
+        <button type="button" class="ev" data-event={e.id} aria-pressed={e.id === '333' ? 'true' : 'false'}>
+          {e.label}
+        </button>
+      ))}
+    </div>
+
+    <section class="box">
+      <p id="text" class="scramble mono" aria-live="polite">
+        …
+      </p>
+      <div class="row">
+        <Button id="new" type="button">
+          {t(locale, 'scramble.new')}
+        </Button>
+        <Button id="copy" type="button" variant="secondary">
+          {t(locale, 'scramble.copy')}
+        </Button>
+        <span id="msg" class="muted" role="status"></span>
+      </div>
+    </section>
+
+    <section class="box">
+      <h2>{t(locale, 'scramble.diagram')}</h2>
+      <div id="diagram" class="diagram"></div>
+      <p id="nodiagram" class="muted" hidden>
+        {t(locale, 'scramble.nodiagram')}
+      </p>
+    </section>
+    <p
+      hidden
+      id="i18n"
+      data-loading={t(locale, 'scramble.loading')}
+      data-error={t(locale, 'scramble.error')}
+      data-copied={t(locale, 'scramble.copied')}
+    ></p>
+  </main>
+</BaseLayout>
+
+<script>
+  import { CubeModel, parseMoves } from '../../../../cube';
+  import { cubeNetSvg } from '../../../../lib/cube-net';
+  import { SCRAMBLE_EVENTS, generateScramble, type ScrambleEventId } from '../../../../lib/scramble';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const msgs = $('i18n').dataset as Record<string, string>;
+  let event: ScrambleEventId = '333';
+  let busy = false;
+
+  async function draw(text: string) {
+    const info = SCRAMBLE_EVENTS.find((e) => e.id === event)!;
+    const box = $('diagram');
+    box.replaceChildren();
+    $('nodiagram').hidden = true;
+    if (info.size) {
+      box.innerHTML = cubeNetSvg(new CubeModel(info.size).apply(parseMoves(text, info.size)));
+      return;
+    }
+    try {
+      await import('cubing/twisty');
+      const player = document.createElement('twisty-player');
+      const puzzles: Record<string, string> = { pyram: 'pyraminx', minx: 'megaminx', skewb: 'skewb', sq1: 'square1' };
+      player.setAttribute('puzzle', puzzles[event]);
+      player.setAttribute('visualization', '2D');
+      player.setAttribute('control-panel', 'none');
+      player.setAttribute('background', 'none');
+      player.setAttribute('experimental-setup-alg', text);
+      player.setAttribute('alg', '');
+      box.append(player);
+    } catch {
+      $('nodiagram').hidden = false;
+    }
+  }
+
+  async function next() {
+    if (busy) return;
+    busy = true;
+    $('text').textContent = msgs.loading;
+    $('msg').textContent = '';
+    try {
+      const text = await generateScramble(event);
+      $('text').textContent = text;
+      await draw(text);
+    } catch {
+      $('text').textContent = msgs.error;
+    } finally {
+      busy = false;
+    }
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('.ev').forEach((b) =>
+    b.addEventListener('click', () => {
+      event = b.dataset.event as ScrambleEventId;
+      document.querySelectorAll('.ev').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      void next();
+    }),
+  );
+  $('new').addEventListener('click', () => void next());
+  $('copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('text').textContent ?? '');
+      $('msg').textContent = msgs.copied;
+    } catch {
+      // trình duyệt chặn clipboard: người dùng tự bôi đen và chép
+    }
+  });
+  void next();
+</script>
+
+<style>
+  .page {
+    padding-block: var(--space-8);
+    display: grid;
+    gap: var(--space-5);
+  }
+  .muted {
+    color: var(--color-text-muted);
+  }
+  .events {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .ev {
+    font: inherit;
+    font-weight: 800;
+    padding: 8px 16px;
+    border: var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+  .ev[aria-pressed='true'] {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+  .box {
+    border: var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-hard);
+    background: var(--color-surface);
+    padding: var(--space-6);
+    display: grid;
+    gap: var(--space-4);
+  }
+  .scramble {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    line-height: 1.7;
+    word-spacing: 0.3em;
+    overflow-wrap: anywhere;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+  }
+  .diagram {
+    max-width: 560px;
+  }
+  .diagram :global(twisty-player) {
+    width: 100%;
+    height: 280px;
+  }
+</style>

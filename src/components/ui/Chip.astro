@@ -1,0 +1,40 @@
+---
+/** Chip: nhãn bo tròn, dùng cho bộ lọc hoặc thông tin ngắn. `selected` → nền đậm. */
+interface Props {
+  selected?: boolean;
+  href?: string;
+  class?: string;
+}
+const { selected = false, href, class: className } = Astro.props;
+const Tag = href ? 'a' : 'span';
+---
+
+<Tag
+  class:list={['chip', { 'chip--on': selected }, className]}
+  href={href}
+  aria-current={selected ? 'true' : undefined}
+>
+  <slot />
+</Tag>
+
+<style>
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .chip--on {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+</style>

@@ -1,0 +1,26 @@
+---
+title: 'Solve as 3×3 and fix parity'
+description: 'Solve the reduced cube with 3×3 moves and fix the two 4×4 parities.'
+puzzle: 4x4
+level: intermediate
+order: 3
+updatedDate: 2026-12-12
+---
+
+
+Now use only outer moves (`R U F L D B`) and solve the cube like a 3×3. Two situations cannot happen on a 3×3 — these
+are the **parities**.
+
+## OLL parity: one edge flipped
+
+When you make the yellow cross you may see an odd number of edges flipped. Hold the flipped pair at the front and do:
+
+<AlgPlayer alg="Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'" size={4} expect="f2l" title="OLL parity" />
+
+## PLL parity: two edges swapped
+
+At the end, two opposite edges may be swapped. Hold them at the front and back and do:
+
+<AlgPlayer alg="2R2 U2 2R2 Uw2 2R2 Uw2" size={4} title="PLL parity" />
+
+Then finish the cube as a 3×3.

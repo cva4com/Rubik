@@ -1,0 +1,182 @@
+---
+/** Thư viện ảnh theo mockup M10 (T25): lưới + lightbox; ảnh AVIF / WebP; mỗi ảnh ghi tác giả và giấy phép. */
+import { getCollection } from 'astro:content';
+import { getImage, Picture } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { resolveLocalized } from '../../../i18n/fallback';
+import { LOCALES, t, type Locale } from '../../../i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((l) => ({ params: { lang: l.code } }));
+}
+const locale = Astro.params.lang as Locale;
+const items = resolveLocalized(await getCollection('gallery'), locale).sort((a, b) => a.slug.localeCompare(b.slug));
+const large = await Promise.all(
+  items.map(({ entry }) => getImage({ src: entry.data.image, width: 1200, format: 'webp' })),
+);
+const LICENSES: Record<string, string> = {
+  own: t(locale, 'gallery.own'),
+  'CC0-1.0': 'CC0 1.0',
+  'CC-BY-4.0': 'CC BY 4.0',
+  'CC-BY-SA-4.0': 'CC BY-SA 4.0',
+  Unsplash: 'Unsplash License',
+  Pexels: 'Pexels License',
+};
+---
+
+<BaseLayout locale={locale} title={t(locale, 'gallery.title')} path="gallery/">
+  <main class="container page">
+    <h1>{t(locale, 'gallery.title')}</h1>
+    <p class="lead">{t(locale, 'gallery.lead')}</p>
+    <ul class="grid">
+      {items.map(({ entry }, i) => (
+        <li>
+          <button
+            type="button"
+            class="thumb"
+            data-i={i}
+            data-full={large[i].src}
+            data-title={entry.data.title}
+            data-credit={entry.data.credit}
+            data-license={LICENSES[entry.data.license]}
+            data-alt={entry.data.alt}
+          >
+            <Picture
+              src={entry.data.image}
+              alt={entry.data.alt}
+              widths={[240, 480]}
+              sizes="(max-width: 600px) 50vw, 240px"
+              formats={['avif', 'webp']}
+              loading="lazy"
+            />
+          </button>
+          <p class="cap">
+            <b>{entry.data.title}</b>
+            <span>
+              {t(locale, 'gallery.credit')}: {entry.data.credit} · {LICENSES[entry.data.license]}
+            </span>
+          </p>
+        </li>
+      ))}
+    </ul>
+    <dialog id="lightbox" aria-label={t(locale, 'gallery.title')}>
+      <img id="lbImg" alt="" />
+      <p id="lbCap" class="cap"></p>
+      <div class="lb-nav">
+        <button type="button" id="lbPrev">
+          ← {t(locale, 'gallery.prev')}
+        </button>
+        <button type="button" id="lbClose">
+          ✕ {t(locale, 'gallery.close')}
+        </button>
+        <button type="button" id="lbNext">
+          {t(locale, 'gallery.next')} →
+        </button>
+      </div>
+    </dialog>
+  </main>
+</BaseLayout>
+
+<script>
+  const thumbs = [...document.querySelectorAll<HTMLButtonElement>('.thumb')];
+  const dlg = document.getElementById('lightbox') as HTMLDialogElement;
+  const img = document.getElementById('lbImg') as HTMLImageElement;
+  const cap = document.getElementById('lbCap')!;
+  let cur = 0;
+  function show(i: number) {
+    cur = (i + thumbs.length) % thumbs.length;
+    const d = thumbs[cur].dataset;
+    img.src = d.full!;
+    img.alt = d.alt ?? '';
+    cap.textContent = `${d.title} — ${d.credit} · ${d.license}`;
+    if (!dlg.open) dlg.showModal();
+  }
+  thumbs.forEach((b, i) => b.addEventListener('click', () => show(i)));
+  document.getElementById('lbPrev')!.addEventListener('click', () => show(cur - 1));
+  document.getElementById('lbNext')!.addEventListener('click', () => show(cur + 1));
+  document.getElementById('lbClose')!.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+</script>
+
+<style>
+  .page {
+    padding-block: var(--space-8);
+    display: grid;
+    gap: var(--space-4);
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+  }
+  .lead {
+    color: var(--color-text-muted);
+  }
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--space-4);
+  }
+  .thumb {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-hard);
+    overflow: hidden;
+    background: var(--color-surface-2);
+    cursor: zoom-in;
+  }
+  .thumb :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+  }
+  .cap {
+    display: grid;
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+  }
+  .cap span {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+  }
+  dialog {
+    border: var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    color: var(--color-text);
+    padding: var(--space-4);
+    max-width: min(92vw, 900px);
+  }
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.75);
+  }
+  dialog img {
+    max-width: 100%;
+    max-height: 70vh;
+    margin-inline: auto;
+  }
+  .lb-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+  .lb-nav button {
+    font: inherit;
+    font-weight: 800;
+    padding: 8px 14px;
+    border: var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+</style>

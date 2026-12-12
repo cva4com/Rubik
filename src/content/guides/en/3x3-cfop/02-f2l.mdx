@@ -1,0 +1,21 @@
+---
+title: 'F2L'
+description: 'Pair a corner with its edge and insert them together into a slot.'
+puzzle: 3x3
+level: advanced
+order: 2
+updatedDate: 2026-12-12
+---
+
+
+F2L replaces steps 2 and 3 of the beginner method: you insert a **corner and its edge together** as a pair.
+There are 41 cases, but most are solved intuitively with three basic inserts.
+
+## Three basic inserts
+
+<AlgPlayer alg="R U R'" setup="R U' R'" expect="solved" title="Pair ready, edge at the back" />
+<AlgPlayer alg="U R U' R'" setup="R U R' U'" expect="solved" title="Pair split, corner on top" />
+<AlgPlayer alg="F' U' F" setup="F' U F" expect="solved" title="Mirror insert at the front" />
+
+Every other case is about **making a pair** (corner and edge next to each other with matching colours), then
+using one of these inserts. When you are ready, see all [41 F2L cases](../../../algorithms/f2l/) in the library.

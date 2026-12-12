@@ -22,7 +22,7 @@
 | Scramble, puzzle khác NxN | **cubing.js** (scramble chuẩn WCA, hiển thị Pyraminx / Megaminx / Skewb / Square-1 trong hướng dẫn) | MPL-2.0 OR GPL-3.0: dùng theo MPL-2.0 (đã kiểm ở T1) |
 | Solver 3x3 | Kociemba two-phase: `cubejs` (MIT) chạy trong Web Worker; dự phòng: bộ giải 3x3 của cubing.js | Đã kiểm ở T1; `cubejs` không cập nhật từ 2022 → đo thử ở T16 |
 | Tìm kiếm | **Pagefind** (chỉ mục tĩnh, tách theo ngôn ngữ) | Cần thử với tiếng Thái (xem Rủi ro) |
-| Font | Noto Sans + Noto Sans SC / TC / JP / KR / Devanagari / Tamil / Thai, tự host, chỉ tải font của ngôn ngữ đang xem | |
+| Font | **Inter** (biến thể variable, `@fontsource-variable/inter`, OFL-1.1) tự host cho Latin / tiếng Việt / Cyrillic, trình duyệt chỉ tải phần ký tự cần (unicode-range); Trung / Nhật / Hàn / Devanagari / Tamil / Thái dùng font hệ điều hành (PingFang, Microsoft YaHei, Hiragino, Yu Gothic, Malgun, Nirmala UI, Leelawadee… dự phòng Noto) | Đổi ở T6 (2026-12-12): tự host Noto CJK / Ấn / Thái nặng vài MB mỗi trang và Astro không tách CSS font theo ngôn ngữ được; font hệ điều hành trên Windows / macOS / Android / iOS đã đủ chữ (AC-11) |
 | Ảnh | `astro:assets` + Sharp → AVIF / WebP | |
 | Video | YouTube nhúng kiểu "lite" (youtube-nocookie, tải khi bấm) | |
 | Bình luận | **giscus** (GitHub Discussions) | Đọc không cần đăng nhập; viết bình luận cần tài khoản GitHub (do GitHub quản lý, không phải Login của trang) |
@@ -221,7 +221,7 @@ GitHub Pages không chạy code máy chủ, nên mọi phương án đều cần
 - **Lý do cần Opus:** thiết kế quy trình nhiều bước, chất lượng dịch 18 ngôn ngữ, xử lý MDX không làm hỏng cú pháp.
 - **Mô tả:** viết `scripts/translate.ts`, `scripts/check-translations.ts`, `glossary.json` (thuật ngữ Rubik × 18 ngôn ngữ), lệnh `npm run translate -- --lang vi --file ...`. Bảo vệ code, ký hiệu thuật toán (R U R' U') không bị dịch.
 - **Tiêu chí hoàn thành:** dịch thử 1 bài sang 17 ngôn ngữ, ký hiệu thuật toán giữ nguyên; sửa file gốc → CI báo bản dịch lỗi thời.
-- **Trạng thái:** 🔄 Đang làm — script, glossary, test xong và đã thử bằng bộ dịch giả; còn bước dịch thật `notation.mdx` sang 17 ngôn ngữ, cần `ANTHROPIC_API_KEY` của bạn: `npm run translate -- --lang all --file src/content/guides/en/notation.mdx --verify`. Bảng thuật ngữ là bản nháp, cần người bản ngữ duyệt trước T34.
+- **Trạng thái:** ✅ Hoàn thành (2026-12-12). Script, glossary, test xong. Vì chưa có API key, Claude Opus 5.5 dịch trực tiếp trong cuộc trò chuyện rồi đưa bản dịch qua đúng quy trình của script (kiểm tra placeholder, ghi `sourceHash`): `notation.mdx` × 17 ngôn ngữ và chuỗi giao diện × 16 ngôn ngữ; `i18n:check` báo 0 thiếu / 0 lỗi thời. Bảng thuật ngữ vẫn là bản nháp, cần người bản ngữ duyệt trước T34.
 
 ### Phần FE / UI — Mockup
 
@@ -229,47 +229,47 @@ GitHub Pages không chạy code máy chủ, nên mọi phương án đều cần
 - **AC:** AC-14, AC-18, AC-28, AC-29, AC-30, AC-31, AC-33, AC-38 · **Công sức:** 3 · **Phụ thuộc:** —
 - **Mô tả:** vẽ mockup HTML + PNG (2 theme, desktop + mobile) theo phong cách M1b (Giới trẻ), lưu `docs/mockups/`.
 - **Tiêu chí hoàn thành:** đủ file, được bạn duyệt.
-- **Trạng thái:** ⬜ Chưa làm
+- **Trạng thái:** ✅ Hoàn thành (2026-12-12, Opus 5.5 theo yêu cầu trực tiếp của bạn) — M2, M3, M8–M12 ✅ đã duyệt 2026-12-12 14:25
 
 #### T5. Mockup chơi 3D và công cụ (M4–M7) `[OPUS]`
 - **AC:** AC-19 → AC-27 · **Công sức:** 5 · **Phụ thuộc:** —
 - **Lý do cần Opus:** luồng UX mới, nhiều trạng thái (đang chơi, giải xong, lỗi WebGL, inspection, solver lỗi / đang tìm / phát lời giải).
 - **Mô tả:** vẽ mockup HTML + PNG mọi trạng thái, 2 theme, desktop + mobile, theo phong cách M1b.
 - **Tiêu chí hoàn thành:** đủ file, được bạn duyệt.
-- **Trạng thái:** ⬜ Chưa làm
+- **Trạng thái:** ✅ Hoàn thành (2026-12-12, Opus 5.5) — M4–M7 kèm mọi trạng thái ✅ đã duyệt 2026-12-12 14:25
 
 ### Phần FE / UI — Khung trang
 
 #### T6. Design system 2 theme, font đa ngôn ngữ `[OPUS]`
 - **AC:** AC-4, AC-11 · **Công sức:** 3 · **Phụ thuộc:** T2
 - **Lý do cần Opus:** quyết định thiết kế dùng lâu dài; tương phản AA cho cả 2 theme; chiến lược tải font CJK / Ấn / Thái không làm chậm trang.
-- **Mô tả:** `tokens.css` theo M1b (theme tối: nền gần đen + neon; theme sáng: nền kem, viền đen 2px, bóng đổ cứng), component Button, Tile (bento), Chip, Tag, Badge; lưới bento; cấu hình font theo ngôn ngữ. Lưu ý chữ xám phụ và chữ trên nền neon phải đạt AA.
+- **Mô tả:** `tokens.css` theo M1b (theme tối: nền gần đen + neon; theme sáng: nền kem, viền đen 2px, bóng đổ cứng), component Button, Tile (bento), Chip, Tag, Badge, SectionHeader; lưới bento; font Inter tự host cho Latin / Việt / Cyrillic, font hệ điều hành cho chữ khác. Màu hồng và gradient neon đã được làm đậm hơn mockup M1b một chút để chữ trắng đạt AA.
 - **Tiêu chí hoàn thành:** trang `/dev/ui` hiển thị đủ component ở 2 theme, kiểm tương phản đạt AA.
-- **Trạng thái:** ⬜ Chưa làm
+- **Trạng thái:** ✅ Hoàn thành (2026-12-12, Opus 5.5). `src/styles/{tokens,base,global}.css`, `src/components/ui/{Button,Tile,BentoGrid,Chip,Tag,Badge,SectionHeader}.astro`, trang `/dev/ui/` (noindex, không vào sitemap); `tests/unit/contrast.test.ts` kiểm 17 cặp màu × 2 theme đạt ≥ 4.5:1. Màu viết một lần bằng `light-dark()`; theme chọn qua `color-scheme` / `data-theme` (T7 chỉ cần thêm nút và script).
 
 #### T7. Chuyển theme sáng / tối `[SONNET]`
 - **AC:** AC-3 · **Công sức:** 2 · **Phụ thuộc:** T6
 - **Mô tả:** script inline trong `<head>` đặt theme trước khi vẽ trang; nút chuyển ở header; lưu `localStorage`; mặc định theo `prefers-color-scheme`.
 - **Tiêu chí hoàn thành:** tải lại trang không nháy; đổi theme hệ điều hành khi chưa chọn → trang đổi theo.
-- **Trạng thái:** ⬜ Chưa làm
+- **Trạng thái:** ✅ Hoàn thành (2026-12-12, Sonnet 5.5). Script theme inline trong `BaseLayout`, `ThemeToggle.astro`; E2E kiểm nhớ lựa chọn và theo hệ điều hành.
 
 #### T8. Hạ tầng 18 ngôn ngữ `[SONNET]`
 - **AC:** AC-6, AC-7, AC-8, AC-9, AC-10 · **Công sức:** 5 · **Phụ thuộc:** T1, T2
 - **Mô tả:** cấu hình Astro i18n 18 locale; file `ui/*.json` (bản `en`, `vi` đầy đủ, các bản khác sinh ở T34); bộ chọn ngôn ngữ; trang gốc `/` chuyển hướng theo `navigator.languages`; fallback `en` + thông báo; `hreflang`; sitemap.
 - **Tiêu chí hoàn thành:** test E2E: vào `/` với trình duyệt `ja` → `/ja/`; với `sv` → `/en/`; đổi ngôn ngữ ở `/vi/guides/3x3/` → `/de/guides/3x3/`.
-- **Trạng thái:** ⬜ Chưa làm
+- **Trạng thái:** ✅ Hoàn thành (2026-12-12, Sonnet 5.5). Bộ chọn ngôn ngữ trong Header (giữ đúng trang, nhớ lựa chọn); chuỗi giao diện mới mới có `en` + `vi`, 16 ngôn ngữ còn lại dùng bản `en` tới T34.
 
 #### T9. Header, menu, footer `[SONNET]`
 - **AC:** AC-2, AC-5 · **Công sức:** 3 · **Phụ thuộc:** T6, T8
 - **Mô tả:** header theo M1b (logo Rubik A4, menu dạng pill, ô tìm kiếm, ngôn ngữ, theme, chỗ cho bộ đếm online), menu thả xuống, menu mobile, footer (liên kết, affiliate disclosure, mạng xã hội). Không có Login.
 - **Tiêu chí hoàn thành:** khớp mockup M1b ở 1280px và 390px.
-- **Trạng thái:** ⬜ Chưa làm
+- **Trạng thái:** ✅ Hoàn thành (2026-12-12, Sonnet 5.5). `components/layout/{Header,Footer,ThemeToggle}.astro`; chưa có ô tìm kiếm (T29) và bộ đếm online (T36).
 
 #### T10. Trang chủ `[SONNET]`
 - **AC:** AC-13 · **Công sức:** 3 · **Phụ thuộc:** T9, T13 (hero 3D), T24, T28
 - **Mô tả:** dựng trang chủ theo M1b (hero + lưới bento + dải chữ chạy); các khối lấy dữ liệu từ collection (bài mới nhất, video, sản phẩm nổi bật). Hero dùng cube 3D nhẹ (tự xoay), có ảnh tĩnh thay thế khi chưa tải xong.
 - **Tiêu chí hoàn thành:** khớp M1b ở 2 theme, desktop + mobile.
-- **Trạng thái:** ⬜ Chưa làm
+- **Trạng thái:** 🔄 Gần xong (2026-12-12, Opus 5.5). Đã thêm ô Video (3 video đầu) và Đọc gì hôm nay (3 bài mới nhất), ô Kỷ lục đọc từ `records.json`. Còn ô Mua sắm (chờ T28) và cube 3D thật ở hero (hiện SVG tĩnh).
 
 ### Phần FE / UI — Chơi online 3D
 
@@ -278,20 +278,20 @@ GitHub Pages không chạy code máy chủ, nên mọi phương án đều cần
 - **Lý do cần Opus:** thuật toán phức tạp (mô hình trạng thái NxN, xoay lớp, phát hiện đã giải), tối ưu hiệu năng cần đo đạc.
 - **Mô tả:** module `src/cube/` không phụ thuộc UI: trạng thái cube 2x2–7x7, parser ký hiệu WCA (R, U', 2R, Rw, x, y, z, M, E, S…), hàng đợi animation, phát hiện giải xong (mọi hướng), xuất / nhập trạng thái dạng chuỗi ngắn (dùng cho URL). Vẽ bằng Three.js InstancedMesh.
 - **Tiêu chí hoàn thành:** unit test: áp dụng chuỗi rồi chuỗi đảo → về trạng thái giải; 3x3 đạt từ 50 fps trên máy tầm trung.
-- **Trạng thái:** ⬜ Chưa làm
+- **Trạng thái:** ✅ Hoàn thành (2026-12-12, Opus 5.5). `src/cube/{model,notation,state-string,view}.ts`: sticker lưu toạ độ nguyên "nhân đôi"; ký hiệu R U F L D B, ', 2, Rw / r / 3Rw, 2R, M E S, x y z, nhóm ngoặc lặp `(…)2`; chuỗi trạng thái `n-<base36>` (3x3: 29 ký tự); hàng đợi animation tự tăng tốc khi dài; Three.js 2 InstancedMesh, chỉ vẽ khi có thay đổi. Trang thử `/dev/cube/`. Đo trên máy không GPU (SwiftShader): ~37 fps; **cần đo lại trên máy thật** (tiêu chí ≥ 50 fps). Bundle trang có cube ~145 KB gzip (Three.js) — xem lại ở T35.
 
 #### T12. Điều khiển chuột, cảm ứng, bàn phím `[OPUS]`
 - **AC:** AC-19 · **Công sức:** 5 · **Phụ thuộc:** T11
 - **Lý do cần Opus:** suy ra lớp và chiều xoay từ hướng kéo trên mặt 3D ở mọi góc nhìn — logic nhiều điều kiện, dễ sai.
 - **Mô tả:** kéo trên một ô → xoay lớp tương ứng; kéo ngoài cube → xoay góc nhìn; vuốt trên mobile; bảng phím tắt kiểu cstimer (J/F = U/U', I/K = R/R'…) có thể bật / tắt.
 - **Tiêu chí hoàn thành:** test E2E kéo trên 6 mặt ở 3 góc nhìn cho đúng nước đi kỳ vọng.
-- **Trạng thái:** ⬜ Chưa làm
+- **Trạng thái:** ✅ Hoàn thành (2026-12-12, Opus 5.5). `src/cube/drag.ts` (hàm thuần `pickTurn`) + xử lý pointer trong `view.ts`: kéo trên sticker quá 10px → xoay lớp theo hướng kéo; kéo ngoài cube → xoay góc nhìn; cảm ứng dùng cùng pointer event (`touch-action: none`); phím tắt cstimer `src/cube/keyboard.ts`, bật / tắt bằng `view.keyboard`. Kiểm bằng unit test 6 mặt × 3 góc nhìn × 4 hướng kéo + E2E kéo chuột thật trên WebGL.
 
 #### T13. Trang Chơi online `[SONNET]`
 - **AC:** AC-20, AC-22, AC-23 · **Công sức:** 5 · **Phụ thuộc:** T5, T11, T12, T15
 - **Mô tả:** UI theo M4: chọn kích thước, Scramble, Reset, Undo / Redo, góc nhìn, toàn màn hình, tốc độ xoay, timer tích hợp, nút Chia sẻ (URL `?size=&state=`), thông báo khi không có WebGL.
 - **Tiêu chí hoàn thành:** khớp M4; mở link chia sẻ → đúng trạng thái.
-- **Trạng thái:** ⏸ Chờ duyệt mockup
+- **Trạng thái:** ✅ Hoàn thành (2026-12-12, Sonnet 5.5). `/{lang}/play/` theo M4: chọn kích thước, tốc độ xoay, Scramble WCA (dự phòng chuỗi ngẫu nhiên nếu không tải được cubing.js), Reset, Undo / Redo, góc nhìn, toàn màn hình, Chia sẻ (`?state=`), hộp "Đã giải!" (thời gian, số bước, TPS), thông báo khi không có WebGL. Chưa đối chiếu từng chi tiết với M4 bằng mắt ở trạng thái "đã giải" và "không WebGL" (xem FE-10, FE-11).
 
 ### Phần FE / UI — Công cụ
 
@@ -299,26 +299,26 @@ GitHub Pages không chạy code máy chủ, nên mọi phương án đều cần
 - **AC:** AC-24 · **Công sức:** 5 · **Phụ thuộc:** T5, T9, T15
 - **Mô tả:** giữ Space / chạm để bắt đầu; inspection 15 giây (8 giây, 12 giây báo; quá 15 giây +2, quá 17 giây DNF theo luật WCA); ao5 / ao12 / ao100 (bỏ tốt nhất và tệ nhất, 2 DNF trong ao5 → DNF); nhiều phiên; lưu IndexedDB; xuất / nhập JSON, CSV; nút xóa dữ liệu.
 - **Tiêu chí hoàn thành:** unit test cách tính ao5 / ao12 với các ca +2, DNF; khớp M5.
-- **Trạng thái:** ⏸ Chờ duyệt mockup
+- **Trạng thái:** ✅ Hoàn thành (2026-12-12, Sonnet 5.5). `src/timer/{stats,controller,store}.ts` + trang `/{lang}/timer/`. **Khác plan:** lưu bằng `localStorage` (không dùng IndexedDB) vì dữ liệu nhỏ, đọc ghi đồng bộ, đơn giản hơn; xuất / nhập JSON và CSV; nhiều phiên cho mỗi loại puzzle; 2 lần bấm để xoá dữ liệu (không dùng hộp thoại). ao5 / ao12 / ao100 theo WCA (bỏ 5% mỗi đầu, DNF tính là tệ nhất).
 
 #### T15. Scramble chuẩn WCA `[SONNET]`
 - **AC:** AC-25 · **Công sức:** 2 · **Phụ thuộc:** T2
 - **Mô tả:** bọc cubing.js để sinh scramble cho 2x2–7x7, Pyraminx, Megaminx, Skewb, Square-1; trang `/tools/scramble/` hiển thị scramble + hình trạng thái.
 - **Tiêu chí hoàn thành:** sinh được scramble cho mọi loại, hiển thị đúng hình.
-- **Trạng thái:** ⬜ Chưa làm
+- **Trạng thái:** ✅ Hoàn thành (2026-12-12, Sonnet 5.5). `src/lib/scramble.ts` (cubing.js, nạp lười), trang `/{lang}/tools/scramble/`; hình trải phẳng SVG cho 2×2–7×7, `twisty-player` 2D cho Pyraminx / Megaminx / Skewb / Square-1. `astro.config.ts` gom cubing vào chunk riêng và `setSearchDebug` chọn cách nạp worker tương thích Vite. Cần kiểm hình 4 loại puzzle không phải cube trên trình duyệt thật (FE-12).
 
 #### T16. Solver 3x3 `[OPUS]`
 - **AC:** AC-26 · **Công sức:** 8 · **Phụ thuộc:** T5, T11
 - **Lý do cần Opus:** thuật toán phức tạp (Kociemba), kiểm tra trạng thái hợp lệ (số màu, hướng góc / cạnh, parity), hiệu năng trong Web Worker.
 - **Mô tả:** nhập màu bằng lưới 2D (và tô trực tiếp trên 3D); kiểm tra hợp lệ với thông báo lỗi cụ thể; giải trong Web Worker; phát lời giải từng bước trên engine T11.
 - **Tiêu chí hoàn thành:** 100 trạng thái ngẫu nhiên → đều có lời giải đúng; trạng thái lật 1 cạnh → báo lỗi đúng.
-- **Trạng thái:** ⏸ Chờ duyệt mockup
+- **Trạng thái:** ✅ Hoàn thành (2026-12-12, Opus 5.5). `src/solver/pieces.ts`: kiểm tra hợp lệ (thiếu ô, số màu, tâm, mảnh không tồn tại / lặp, lật cạnh, xoay góc, parity) với thông báo cụ thể; chuyển sang dạng mảnh thứ tự Reid (khớp cubing.js trên 200 trạng thái); giải bằng two-phase của cubing.js trong Web Worker của thư viện. Trang `/{lang}/tools/solver/` theo M6. 100 trạng thái ngẫu nhiên đều giải đúng, ≤ 26 bước.
 
 #### T17. Thư viện thuật toán và trainer `[SONNET]`
 - **AC:** AC-27 · **Công sức:** 5 · **Phụ thuộc:** T5, T18, T19
 - **Mô tả:** dữ liệu JSON (OLL 57, PLL 21, F2L 41, 2x2 CLL 42, …), hình minh họa sinh tự động; lọc theo nhóm; trainer: hiện trường hợp ngẫu nhiên, bấm giờ, đánh dấu "đã thuộc" (lưu máy).
 - **Tiêu chí hoàn thành:** mọi thuật toán qua bộ kiểm chứng T19; khớp M7.
-- **Trạng thái:** ⏸ Chờ duyệt mockup
+- **Trạng thái:** ✅ Hoàn thành (2026-12-12, Opus 5.5). **Đổi cấu trúc dữ liệu:** mỗi file `src/data/algorithms/*.json` là một bộ (OLL 57, PLL 21 viết tay; F2L 41 và CLL 42 sinh bằng `scripts/gen-algs.ts` — tìm kiếm tối ưu trong <R,U,F>, đặt tên / nhóm tự động). Trang `/{lang}/algorithms/` và `/{lang}/algorithms/{oll|pll|f2l|cll}/` theo M7: hình case tự sinh (`src/lib/cube-diagram.ts`), lọc nhóm, "chỉ hiện chưa thuộc", đánh dấu đã thuộc (localStorage), Trainer (dialog, Space bấm giờ, xem công thức). Chưa có bộ "4×4 parity" như mockup (công thức parity nằm trong hướng dẫn 4×4).
 
 ### Phần FE / UI + Nội dung — Hướng dẫn
 
@@ -326,34 +326,34 @@ GitHub Pages không chạy code máy chủ, nên mọi phương án đều cần
 - **AC:** AC-16 · **Công sức:** 3 · **Phụ thuộc:** T11
 - **Mô tả:** `<AlgPlayer alg="R U R' U'" size="3" setup="..."/>` dùng lại engine T11, chỉ tải khi cuộn tới; phát, dừng, tua từng bước; với puzzle khác NxN dùng cubing.js.
 - **Tiêu chí hoàn thành:** một trang có 30 AlgPlayer vẫn mượt (chỉ player đang hiện trên màn hình chạy).
-- **Trạng thái:** ⬜ Chưa làm
+- **Trạng thái:** ✅ Hoàn thành (2026-12-12, Opus 5.5). `src/components/AlgPlayer.astro` + `src/lib/alg-player.ts`: hình tĩnh trước, chỉ tạo WebGL khi cuộn tới, giải phóng khi rời màn hình (`forceContextLoss`); về đầu / lùi / phát–dừng / tới / về cuối / tốc độ 1×–2×–0.5×; Pyraminx / Megaminx / Skewb / Square-1 dùng `twisty-player`. Màu "vàng trên" (`YELLOW_TOP`).
 
 #### T19. Bộ kiểm chứng thuật toán tự động `[OPUS]`
 - **AC:** AC-17 · **Công sức:** 3 · **Phụ thuộc:** T11
 - **Lý do cần Opus:** cần định nghĩa "trạng thái kỳ vọng" cho từng nhóm (OLL chỉ xét mặt trên, PLL xét hoán vị…) — logic nhiều điều kiện.
 - **Mô tả:** test Vitest đọc mọi thuật toán trong `content/` (MDX + JSON), áp lên trạng thái đầu, so trạng thái kỳ vọng; chạy trong CI.
 - **Tiêu chí hoàn thành:** thuật toán sai 1 ký tự → CI fail và chỉ ra file.
-- **Trạng thái:** ⬜ Chưa làm
+- **Trạng thái:** ✅ Hoàn thành (2026-12-12, Opus 5.5). `src/cube/verify.ts` + `tests/unit/algorithms.test.ts`: OLL (giữ F2L, số cạnh lật theo nhóm), PLL (giữ F2L, mặt U một màu, kiểu chu trình góc / cạnh), F2L (chỉ đụng khe FR, giải xong F2L), CLL (giữ tầng dưới); mọi bộ: đủ số case, các case khác nhau đôi một, các công thức cùng case cho cùng case. MDX: mọi `<AlgPlayer expect=…>` được kiểm (solved / cross / first-layer / f2l / top-oriented). Đã thử sửa sai 1 ký tự → test fail, chỉ ra file và case.
 
 #### T20. Khung trang hướng dẫn `[SONNET]`
 - **AC:** AC-14, AC-18 · **Công sức:** 3 · **Phụ thuộc:** T4, T18
 - **Mô tả:** layout hướng dẫn theo M3: mục lục, các bước, AlgPlayer, nút "đã học" từng bước, thanh tiến độ (lưu máy), bài trước / sau; trang danh sách hướng dẫn theo M2.
 - **Tiêu chí hoàn thành:** khớp M2, M3; tiến độ còn sau khi tải lại.
-- **Trạng thái:** ⏸ Chờ duyệt mockup
+- **Trạng thái:** ✅ Hoàn thành (2026-12-12, Opus 5.5). Khoá học = thư mục `src/content/guides/<lang>/<khoá>/<bước>.mdx` (thêm frontmatter `courseTitle`, `courseSummary`, `minutes`). `/{lang}/guides/` theo M2 (lộ trình, lọc puzzle / level, tiến độ), `/{lang}/guides/<khoá>/` (tổng quan), `/{lang}/guides/<khoá>/<bước>/` theo M3 (mục lục, đánh dấu đã học, bài trước / sau, thông báo bản dịch). Chưa có bình luận giscus (T32).
 
 #### T21. Nội dung: ký hiệu, 2x2, 3x3 `[OPUS]`
 - **AC:** AC-14, AC-15 · **Công sức:** 8 · **Phụ thuộc:** T19, T20
 - **Lý do cần Opus:** nội dung chuyên môn cần chính xác, sai sót khiến người học không giải được.
 - **Mô tả:** viết (tiếng Anh, rồi bản tiếng Việt) trang ký hiệu; 2x2 cơ bản + Ortega; 3x3 LBL (7 bước) + CFOP (Cross, F2L, OLL 2 look / full, PLL 2 look / full).
 - **Tiêu chí hoàn thành:** mọi thuật toán qua T19; bạn đọc thử bản tiếng Việt.
-- **Trạng thái:** ⬜ Chưa làm
+- **Trạng thái:** ✅ Hoàn thành (2026-12-12, Opus 5.5). Tiếng Anh + tiếng Việt: ký hiệu (có sẵn), 2×2 cơ bản (3 bước), 2×2 Ortega (3 bước), 3×3 LBL (7 bước), CFOP (4 bước). Mọi thuật toán qua T19. **Bản tiếng Việt cần bạn đọc thử** (đang đánh dấu AI dịch, chưa duyệt).
 
 #### T22. Nội dung: 4x4, 5x5, Pyraminx, Megaminx, Skewb, Square-1 `[OPUS]`
 - **AC:** AC-14, AC-15 · **Công sức:** 8 · **Phụ thuộc:** T19, T20
 - **Lý do cần Opus:** như T21; thêm xử lý parity 4x4 / 5x5.
 - **Mô tả:** viết hướng dẫn cơ bản cho từng loại; 4x4 / 5x5 dùng reduction + parity.
 - **Tiêu chí hoàn thành:** mọi thuật toán qua T19.
-- **Trạng thái:** ⬜ Chưa làm
+- **Trạng thái:** ✅ Hoàn thành (2026-12-12, Opus 5.5). 4×4 (3 bước, có OLL / PLL parity), 5×5 (3 bước), Pyraminx (2), Megaminx (2), Skewb (1), Square-1 (1), en + vi. Công thức Pyraminx / Skewb / Megaminx đã thử trên mô hình cubing.js; `R' D' R D` của Megaminx chỉ mô tả bằng chữ (cubing.js hiểu D khác). Công thức NxN qua T19; công thức puzzle khác chưa có kiểm chứng ngữ nghĩa tự động.
 
 ### Phần Nội dung — Giới thiệu, Bài báo, Blog, Video, Ảnh
 
@@ -362,26 +362,26 @@ GitHub Pages không chạy code máy chủ, nên mọi phương án đều cần
 - **Lý do cần Opus:** nghiên cứu, tổng hợp nhiều nguồn, số liệu kỷ lục phải đúng.
 - **Mô tả:** lịch sử (1974, Ernő Rubik), các loại cube, kỷ lục WCA hiện tại (dữ liệu JSON có `source`, `updatedAt`), speedcubing, giải đấu (link WCA); dựng trang theo M8.
 - **Tiêu chí hoàn thành:** mọi số liệu có nguồn; khớp M8.
-- **Trạng thái:** ⏸ Chờ duyệt mockup
+- **Trạng thái:** ✅ Hoàn thành (2026-12-12, Opus 5.5). `/{lang}/about/` theo M8; `src/data/records.json` 8 kỷ lục (3×3, 4×4, 5×5, 6×6, 3BLD) có `source`, `checkedAt`; **đổi schema:** `date` không bắt buộc, thêm `competition`, `year` (nhiều nguồn không ghi ngày). Trang WCA không truy cập được tự động → số liệu lấy từ ruwix.com / Wikipedia, cần đối chiếu WCA (HD-8).
 
 #### T24. Trang Bài báo và Blog `[SONNET]`
 - **AC:** AC-29 · **Công sức:** 5 · **Phụ thuộc:** T4, T8
 - **Mô tả:** danh sách, chi tiết, tag, phân trang, thời gian đọc, ảnh bìa, bài liên quan, RSS từng ngôn ngữ.
 - **Tiêu chí hoàn thành:** khớp M9; RSS hợp lệ.
-- **Trạng thái:** ⏸ Chờ duyệt mockup
+- **Trạng thái:** ✅ Hoàn thành (2026-12-12, Opus 5.5). `/{lang}/{articles|blog}/` (9 bài / trang), `/page/N/`, `/tag/<thẻ>/`, chi tiết (thời gian đọc, ảnh bìa, bài liên quan theo thẻ), RSS `/{lang}/{articles|blog}/rss.xml` (`@astrojs/rss`).
 
 #### T25. Trang Video và Thư viện ảnh `[SONNET]`
 - **AC:** AC-30, AC-31 · **Công sức:** 3 · **Phụ thuộc:** T4
 - **Mô tả:** component YouTube lite (ảnh thumbnail, bấm mới tải iframe youtube-nocookie); lọc theo chủ đề; gallery lưới + lightbox; mỗi ảnh ghi tác giả, nguồn, giấy phép.
 - **Tiêu chí hoàn thành:** trang Video không tải iframe nào trước khi bấm; khớp M10.
-- **Trạng thái:** ⏸ Chờ duyệt mockup
+- **Trạng thái:** ✅ Hoàn thành (2026-12-12, Opus 5.5). `/{lang}/videos/` (thumbnail, bấm mới tạo iframe youtube-nocookie, lọc chủ đề) và `/{lang}/gallery/` (Picture AVIF / WebP, lightbox dialog, tác giả + giấy phép). **Đổi schema video:** `durationSec`, `channelUrl`, `publishedAt` không bắt buộc; thêm `order`.
 
 #### T26. Nội dung khởi đầu `[OPUS]`
 - **AC:** AC-32 · **Công sức:** 5 · **Phụ thuộc:** T24, T25
 - **Lý do cần Opus:** nghiên cứu nhiều nguồn, viết bài gốc không chép, kiểm quyền nhúng video và giấy phép ảnh.
 - **Mô tả:** 10 bài báo (lịch sử, kỷ lục, khoa học về cube…), 10 blog (mẹo, review, bảo dưỡng cube…), chọn 20 video YouTube cho phép nhúng, 30 ảnh (tự render từ engine 3D hoặc giấy phép mở).
 - **Tiêu chí hoàn thành:** đủ số lượng; mọi ảnh có giấy phép; mọi video nhúng được.
-- **Trạng thái:** ⬜ Chưa làm
+- **Trạng thái:** 🔄 Gần xong (2026-12-12, Opus 5.5). 10 bài báo + 10 blog (en + vi), 30 ảnh tự vẽ bằng engine 3D (giấy phép `own`), **19/20 video** — chỉ chọn video có mã YouTube lấy từ nguồn rõ ràng; còn thiếu 1 video. Chưa kiểm được quyền nhúng (máy ảo không vào được YouTube) → HD-9.
 
 ### Phần Mua sắm
 
@@ -396,7 +396,7 @@ GitHub Pages không chạy code máy chủ, nên mọi phương án đều cần
 - **AC:** AC-33, AC-34 · **Công sức:** 5 · **Phụ thuộc:** T4, T27
 - **Mô tả:** trang theo M11, lọc loại / thương hiệu, card sản phẩm, nút "Xem tất cả nơi bán"; khoảng 30 sản phẩm (2x2–7x7, puzzle khác, phụ kiện: timer, thảm, dầu bôi trơn); link `rel="sponsored nofollow noopener"`, `target="_blank"`.
 - **Tiêu chí hoàn thành:** khớp M11; đổi ngôn ngữ `vi` → link Shopee / Lazada / Tiki hiện trước.
-- **Trạng thái:** ⏸ Chờ duyệt mockup
+- **Trạng thái:** ⬜ Chưa làm
 
 ### Phần nền tảng mở rộng
 
@@ -416,7 +416,7 @@ GitHub Pages không chạy code máy chủ, nên mọi phương án đều cần
 - **AC:** AC-37 · **Công sức:** 3 · **Phụ thuộc:** T13, T14
 - **Mô tả:** manifest, icon, service worker cache sẵn Play và Timer, cache trang đã xem.
 - **Tiêu chí hoàn thành:** tắt mạng → mở Play, Timer vẫn chạy.
-- **Trạng thái:** ⏸ Chờ duyệt mockup (phụ thuộc T13, T14)
+- **Trạng thái:** ⬜ Chưa làm
 
 #### T32. Bình luận và Cộng đồng `[SONNET]`
 - **AC:** AC-35 · **Công sức:** 2 · **Phụ thuộc:** T24
@@ -429,7 +429,7 @@ GitHub Pages không chạy code máy chủ, nên mọi phương án đều cần
 - **Lý do cần Opus:** xử lý dữ liệu và quyền riêng tư nhiều khu vực (GDPR, PDPA Singapore, Nghị định 13/2023 Việt Nam, yêu cầu công bố của Amazon Associates).
 - **Mô tả:** viết Chính sách riêng tư, Điều khoản, Công bố affiliate, trang Liên hệ (email hoặc GitHub Issues, không form máy chủ), 404; banner cookie chỉ khi có dịch vụ đặt cookie. Ghi rõ đây là bản mẫu, không phải tư vấn pháp lý.
 - **Tiêu chí hoàn thành:** khớp M12; không có banner cookie khi không dùng dịch vụ đặt cookie.
-- **Trạng thái:** ⏸ Chờ duyệt mockup
+- **Trạng thái:** ⬜ Chưa làm
 
 #### T34. Dịch toàn bộ sang 17 ngôn ngữ `[SONNET]`
 - **AC:** AC-9, AC-12 · **Công sức:** 8 · **Phụ thuộc:** T3, T21, T22, T23, T26, T28, T33

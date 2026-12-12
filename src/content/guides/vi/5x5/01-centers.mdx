@@ -1,0 +1,32 @@
+---
+title: Tâm
+description: Xếp sáu tâm 3×3 của 5×5.
+puzzle: 5x5
+method: reduction
+level: intermediate
+order: 1
+courseTitle: 5×5 (reduction)
+courseSummary: 'Tâm, ghép bộ ba cạnh, rồi giải như 3×3 — chỉ có một loại parity cần sửa.'
+minutes: 120
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 68c674933b77b057
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-12'
+  model: claude-opus-5-5
+---
+
+
+5×5 dùng cùng ý tưởng reduction như [4×4](../../4x4/). Khác với 4×4, 5×5 có mảnh tâm cố định, nên cách xếp màu
+được quyết định bởi ô chính giữa của mỗi mặt.
+
+## Xếp các tâm
+
+Xếp mỗi tâm 3×3 từ các thanh dài ba ô. Bắt đầu với trắng, rồi vàng, rồi bốn mặt bên:
+
+<AlgPlayer alg="Rw U Rw'" size={5} title="Đưa một thanh tâm lên" />
+<AlgPlayer alg="Rw U2 Rw'" size={5} title="Đưa một thanh tâm sang mặt đối diện" />
+
+> Mẹo: hai tâm cuối khó nhất — chỉ dùng nước xoay không làm hỏng các tâm đã xong (kiểu `Rw U2 Rw'`).

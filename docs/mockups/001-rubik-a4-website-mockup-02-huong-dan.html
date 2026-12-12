@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup M2 — Danh sách hướng dẫn · Rubik A4</title>
+<style>
+/* Token: bản sao từ src/styles/tokens.css (T6) */
+:root {
+  color-scheme: light dark;
+
+  /* ---------- Màu nền và chữ ---------- */
+  --color-bg: light-dark(#f4f1ea, #07070b);
+  --color-surface: light-dark(#ffffff, #121219);
+  --color-surface-2: light-dark(#f7f4ee, #1a1a24);
+  --color-border: light-dark(#111111, #272735);
+  --color-text: light-dark(#111111, #f4f4f8);
+  --color-text-muted: light-dark(#55534d, #9a9ab0);
+  --color-link: light-dark(#4a2bd6, #c6ff3d);
+  --color-focus: light-dark(#4a2bd6, #c6ff3d);
+
+  /* ---------- Màu nhấn (nền) và màu chữ đặt trên chúng ---------- */
+  --color-accent: light-dark(#b8f400, #c6ff3d); /* xanh chanh: nút chính, tile Timer */
+  --color-on-accent: #07070b;
+  --color-pink: light-dark(#d6237a, #d6237a);
+  --color-on-pink: #ffffff;
+  --color-violet: light-dark(#5b3df5, #6448f7);
+  --color-on-violet: #ffffff;
+  --color-cyan: light-dark(#00b8d9, #22d3ee);
+  --color-on-cyan: #07070b;
+  --color-success: light-dark(#1d7a3a, #4ade80);
+  --color-warning: light-dark(#8a5300, #fbbf24);
+  --color-danger: light-dark(#c1121f, #ff6b6b);
+
+  /* Gradient tile "neon" (Chơi 3D...). Chữ trắng phải đạt AA với cả hai đầu. */
+  --color-neon-start: light-dark(#5b3df5, #5b3df5);
+  --color-neon-end: light-dark(#c71f70, #c71f70);
+  --color-on-neon: #ffffff;
+  --gradient-neon: linear-gradient(135deg, var(--color-neon-start), var(--color-neon-end));
+
+  /* Màu ô của khối Rubik (chỉ để vẽ, không dùng cho chữ) */
+  --cube-white: #f5f7fa;
+  --cube-yellow: #ffd500;
+  --cube-red: #e8222e;
+  --cube-orange: #ff7f11;
+  --cube-blue: #1565ff;
+  --cube-green: #16b84a;
+  --cube-core: #0b0f17;
+
+  /* ---------- Viền, bóng, bo góc ---------- */
+  --border-width: 2px;
+  --border: var(--border-width) solid var(--color-border);
+  --shadow-hard: 4px 4px 0 light-dark(#111111, transparent);
+  --shadow-glow: 0 0 30px light-dark(transparent, color-mix(in srgb, #c6ff3d 40%, transparent));
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* ---------- Khoảng cách (bội số 4px) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ---------- Chữ ---------- */
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Consolas, 'Roboto Mono', monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-display: clamp(2.75rem, 7vw, 4.75rem);
+  --leading-tight: 1.05;
+  --leading-normal: 1.55;
+  --weight-normal: 450;
+  --weight-semibold: 650;
+  --weight-black: 900;
+  --tracking-tight: -0.03em;
+  --tracking-label: 0.09em;
+
+  /* ---------- Bố cục ---------- */
+  --container: 1240px;
+  --header-height: 64px;
+  --bento-gap: var(--space-4);
+}
+
+
+
+/* Ép theme (nút chuyển theme ở T7 đặt data-theme trên <html>) */
+[data-theme='light'] {
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* Theme tối dùng viền mảnh 1px */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --border-width: 1px;
+  }
+}
+[data-theme='dark'] {
+  --border-width: 1px;
+}
+
+/*
+ * Font theo hệ chữ (AC-11). Inter (tự host, chỉ tải phần ký tự dùng tới) cho Latin, tiếng Việt, Cyrillic.
+ * Trung / Nhật / Hàn / Devanagari / Tamil / Thái dùng font có sẵn của hệ điều hành, tránh tải thêm vài MB.
+ */
+:lang(zh-CN) {
+  --font-sans: 'Inter Variable', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Source Han Sans SC', sans-serif;
+}
+:lang(zh-TW) {
+  --font-sans: 'Inter Variable', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', 'Source Han Sans TC', sans-serif;
+}
+:lang(ja) {
+  --font-sans: 'Inter Variable', 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', 'Noto Sans JP', sans-serif;
+}
+:lang(ko) {
+  --font-sans: 'Inter Variable', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+}
+:lang(hi) {
+  --font-sans: 'Inter Variable', 'Nirmala UI', 'Kohinoor Devanagari', 'Noto Sans Devanagari', sans-serif;
+  --leading-normal: 1.75;
+}
+:lang(ta) {
+  --font-sans: 'Inter Variable', 'Nirmala UI', 'Tamil Sangam MN', 'Noto Sans Tamil', sans-serif;
+  --leading-normal: 1.75;
+}
+:lang(th) {
+  --font-sans: 'Inter Variable', 'Leelawadee UI', 'Thonburi', 'Noto Sans Thai', sans-serif;
+  --leading-normal: 1.75;
+}
+:lang(zh-CN),
+:lang(zh-TW),
+:lang(ja),
+:lang(ko) {
+  --tracking-tight: 0;
+}
+
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{overflow-x:clip}
+body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:var(--font-sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;font-weight:900;letter-spacing:var(--tracking-tight);line-height:1.15}
+p{margin:0}
+a{color:var(--color-link);text-underline-offset:.18em}
+button{font:inherit;cursor:pointer}
+code,.mono{font-family:var(--font-mono)}
+.container{max-width:var(--container);margin-inline:auto;padding-inline:20px}
+.muted{color:var(--color-text-muted)}
+/* header */
+.top{position:sticky;top:0;z-index:20;padding:12px 0;background:color-mix(in srgb,var(--color-bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid color-mix(in srgb,var(--color-border) 35%,transparent)}
+.top .container{display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:20px;letter-spacing:-.5px;color:var(--color-text);text-decoration:none}
+.logo b{background:var(--color-accent);color:var(--color-on-accent);padding:0 6px;border-radius:6px}
+.pills{display:flex;gap:4px;background:var(--color-surface);border:var(--border);border-radius:999px;padding:4px;margin-left:14px}
+.pills a{padding:7px 14px;border-radius:999px;font-size:14px;color:var(--color-text-muted);font-weight:650;white-space:nowrap;text-decoration:none}
+.pills a.on{background:var(--color-text);color:var(--color-bg)}
+.sp{flex:1}
+.chipbtn{display:inline-flex;align-items:center;gap:6px;background:var(--color-surface);border:var(--border);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:650;white-space:nowrap;color:var(--color-text);text-decoration:none}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--color-accent);box-shadow:0 0 10px var(--color-accent)}
+.mark{outline:2px dashed var(--color-violet);outline-offset:3px;position:relative}
+.mark::after{content:attr(data-mark);position:absolute;top:-11px;right:-4px;background:var(--color-violet);color:#fff;font-size:9px;font-weight:800;padding:1px 4px;border-radius:4px}
+.burger{display:none}
+/* components (khớp src/components/ui) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:var(--border);border-radius:var(--radius-md);padding:9px 16px;font-size:14px;font-weight:800;line-height:1.2;text-decoration:none;color:var(--color-text);background:var(--color-surface);box-shadow:var(--shadow-hard);white-space:nowrap}
+.btn.lg{padding:14px 20px;font-size:15px}
+.btn.p{background:var(--color-accent);color:var(--color-on-accent);border-color:light-dark(var(--color-border),var(--color-accent));box-shadow:var(--shadow-hard),var(--shadow-glow)}
+.btn.g{background:transparent;box-shadow:none}
+.btn.sm{padding:6px 10px;font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:var(--border);border-radius:999px;background:var(--color-surface);font-size:13px;font-weight:700;white-space:nowrap;color:var(--color-text);text-decoration:none}
+.chip.on{background:var(--color-text);color:var(--color-bg)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.tag{display:inline-block;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;line-height:1.5}
+.tag.pink{background:var(--color-pink);color:var(--color-on-pink)}.tag.violet{background:var(--color-violet);color:var(--color-on-violet)}.tag.cyan{background:var(--color-cyan);color:var(--color-on-cyan)}.tag.acc{background:var(--color-accent);color:var(--color-on-accent)}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;border:1.5px solid currentColor;font-size:12px;font-weight:800;line-height:1.5}
+.badge.b{color:var(--color-success)}.badge.i{color:var(--color-warning)}.badge.a{color:var(--color-danger)}
+.tile{position:relative;display:flex;flex-direction:column;gap:8px;padding:20px;background:var(--color-surface);color:var(--color-text);border:var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-hard);overflow:hidden;text-decoration:none}
+.tile.neon{background:var(--gradient-neon);color:var(--color-on-neon);border-color:light-dark(var(--color-border),transparent)}
+.tile.acc{background:var(--color-accent);color:var(--color-on-accent);border-color:light-dark(var(--color-border),var(--color-accent))}
+.tile .go{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;background:var(--color-text);color:var(--color-bg);display:flex;align-items:center;justify-content:center;font-weight:900}
+.tile.neon .go{background:#fff;color:#111}
+.lbl{font-size:11px;font-weight:800;letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--color-text-muted)}
+.tile.neon .lbl,.tile.acc .lbl{color:inherit;opacity:.85}
+.prog{height:6px;width:100%;border-radius:9px;background:color-mix(in srgb,var(--color-text-muted) 30%,transparent);overflow:hidden}.prog i{display:block;height:100%;background:var(--color-accent)}
+.surface2{background:var(--color-surface-2);border:var(--border);border-radius:var(--radius-md)}
+.page-head{padding:34px 0 22px}
+.page-head h1{font-size:clamp(34px,5vw,56px);letter-spacing:-2px;line-height:1}
+.page-head .lead{font-size:17px;color:var(--color-text-muted);max-width:640px;margin-top:12px}
+.crumb{font-size:13px;color:var(--color-text-muted);margin-bottom:10px}.crumb a{color:inherit}
+.notice{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:var(--radius-md);border:var(--border);background:var(--color-surface-2);font-size:14px}
+.notice.warn{border-color:var(--color-warning)}.notice.err{border-color:var(--color-danger)}
+.input{display:flex;align-items:center;gap:8px;border:var(--border);background:var(--color-surface);border-radius:var(--radius-md);padding:10px 14px;color:var(--color-text-muted);font-size:14px}
+kbd{display:inline-block;min-width:24px;text-align:center;padding:2px 6px;border:var(--border);border-bottom-width:3px;border-radius:6px;background:var(--color-surface-2);font-size:12px;font-weight:700}
+.overlay{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{background:var(--color-surface);border:var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-hard);padding:28px;max-width:440px;width:100%;text-align:center}
+.cube{display:inline-flex;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+.cube svg{display:block}
+section.blk{padding:10px 0 24px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+footer.ft{border-top:var(--border);margin-top:30px;padding:24px 0;color:var(--color-text-muted);font-size:13px}
+footer.ft .container{display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between}
+footer.ft a{margin-right:14px;color:inherit}
+/* thanh trạng thái của mockup (không phải giao diện thật) */
+.mock-bar{position:fixed;right:12px;bottom:12px;z-index:60;display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:#111;color:#fff;border-radius:12px;padding:8px 10px;font:12px system-ui;max-width:calc(100% - 24px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.mock-bar button{border:1px solid #555;background:#222;color:#fff;border-radius:8px;padding:4px 8px;font-size:12px}
+.mock-bar button.on{background:#c6ff3d;color:#111;border-color:#c6ff3d}
+.shot .mock-bar{display:none}
+@media (max-width:860px){
+  .pills,.hide-m{display:none}.burger{display:inline-flex}
+  .top .container{gap:6px;padding:0 12px}.logo{font-size:17px}.chipbtn{padding:6px 9px}
+  .g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}
+  .g4.keep2,.g3.keep2{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+
+.gcard{gap:10px}
+.gcard .art{height:110px;display:flex;align-items:center;justify-content:center;background:var(--color-surface-2);border:var(--border);border-radius:var(--radius-md)}
+.gcard h3{font-size:18px}
+.gcard .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--color-text-muted)}
+.path{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.path .step{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:10px 14px;font-weight:800}
+.empty{padding:60px 20px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+
+</style>
+</head>
+<body data-state="default">
+<header class="top"><div class="container">
+  <button class="chipbtn burger" aria-label="Menu">☰</button>
+  <a class="logo" href="#"><span class="cube" data-n="3" data-s="30" data-c="wbr"></span>Rubik<b>A4</b></a>
+  <nav class="pills"><a href="#">Home</a><a href="#" class=on>Học giải</a><a href="#">Chơi 3D</a><a href="#">Timer</a><a href="#">Khám phá</a><a href="#">Shop</a></nav>
+  <div class="sp"></div>
+  <div class="chipbtn live mark" data-mark="CHỜ CHỐT"><i></i>128<span class="hide-m">&nbsp;đang online</span></div>
+  <div class="chipbtn hide-m">🔍</div>
+  <div class="chipbtn">🌐 VI</div>
+  <button class="chipbtn" id="themeBtn" onclick="toggleTheme()">🌙</button>
+</div></header>
+
+<main class="container">
+  <div class="page-head"><span class="lbl">Học giải</span><h1>Chọn câu đố.<br>Chọn level.</h1><p class="lead">Hướng dẫn từng bước, có hình 3D động cho mọi công thức. Tiến độ được lưu trên máy bạn.</p></div>
+  <a class="tile neon" href="#" style="margin-bottom:20px"><span class="go">↗</span><span class="lbl">Mới bắt đầu? Đi theo lộ trình này</span><h3 style="font-size:24px">Từ số 0 đến giải được 3x3</h3><div class="path"><span class="step">1 · Ký hiệu</span>→<span class="step">2 · 3x3 LBL</span>→<span class="step">3 · Luyện với Timer</span>→<span class="step">4 · CFOP</span></div></a>
+  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+    <div class="chips"><span class="chip on">Tất cả</span><span class="chip">2x2</span><span class="chip">3x3</span><span class="chip">4x4</span><span class="chip">5x5</span><span class="chip">Pyraminx</span><span class="chip">Megaminx</span><span class="chip">Skewb</span><span class="chip">Square-1</span></div>
+    <div class="chips"><span class="chip">Người mới</span><span class="chip">Trung bình</span><span class="chip">Nâng cao</span></div>
+  </div>
+  <div class="grid g4 keep2" data-except="empty"><a class="tile gcard" href="#"><div class="art"><span class="cube" data-n="3" data-s="80" data-c="wgo"></span></div><h3>Ký hiệu R, U, F</h3><p class="muted" style="font-size:13px">Đọc mọi công thức</p><div class="meta"><span class="badge b">Người mới</span><span>⏱ 5 phút</span></div><div class="prog"><i style="width:100%"></i></div><span class="muted" style="font-size:12px">Đã học 100%</span></a><a class="tile gcard" href="#"><div class="art"><span class="cube" data-n="2" data-s="80" data-c="wgo"></span></div><h3>2x2 cho người mới</h3><p class="muted" style="font-size:13px">Cơ bản · 3 bước</p><div class="meta"><span class="badge b">Người mới</span><span>⏱ 20 phút</span></div><div class="prog"><i style="width:60%"></i></div><span class="muted" style="font-size:12px">Đã học 60%</span></a><a class="tile gcard" href="#"><div class="art"><span class="cube" data-n="2" data-s="80" data-c="mix"></span></div><h3>2x2 Ortega</h3><p class="muted" style="font-size:13px">Nhanh hơn · 3 bước</p><div class="meta"><span class="badge i">Trung bình</span><span>⏱ 40 phút</span></div><div class="prog"><i style="width:0%"></i></div><span class="muted" style="font-size:12px">Chưa bắt đầu</span></a><a class="tile gcard" href="#"><div class="art"><span class="cube" data-n="3" data-s="80" data-c="ybr"></span></div><h3>3x3 cho người mới (LBL)</h3><p class="muted" style="font-size:13px">Từng tầng · 7 bước</p><div class="meta"><span class="badge b">Người mới</span><span>⏱ 30 phút</span></div><div class="prog"><i style="width:28%"></i></div><span class="muted" style="font-size:12px">Đã học 28%</span></a><a class="tile gcard" href="#"><div class="art"><span class="cube" data-n="3" data-s="80" data-c="mix"></span></div><h3>3x3 CFOP</h3><p class="muted" style="font-size:13px">Cross · F2L · OLL · PLL</p><div class="meta"><span class="badge a">Nâng cao</span><span>⏱ nhiều tuần</span></div><div class="prog"><i style="width:0%"></i></div><span class="muted" style="font-size:12px">Chưa bắt đầu</span></a><a class="tile gcard" href="#"><div class="art"><span class="cube" data-n="5" data-s="80" data-c="bwr"></span></div><h3>4x4 & 5x5</h3><p class="muted" style="font-size:13px">Reduction · parity</p><div class="meta"><span class="badge i">Trung bình</span><span>⏱ 1 giờ</span></div><div class="prog"><i style="width:0%"></i></div><span class="muted" style="font-size:12px">Chưa bắt đầu</span></a><a class="tile gcard" href="#"><div class="art"><span style="font-size:56px">🔺</span></div><h3>Pyraminx</h3><p class="muted" style="font-size:13px">Đỉnh · cạnh · tâm</p><div class="meta"><span class="badge b">Người mới</span><span>⏱ 20 phút</span></div><div class="prog"><i style="width:0%"></i></div><span class="muted" style="font-size:12px">Chưa bắt đầu</span></a><a class="tile gcard" href="#"><div class="art"><span style="font-size:56px">⬟</span></div><h3>Megaminx</h3><p class="muted" style="font-size:13px">12 mặt · từng tầng</p><div class="meta"><span class="badge a">Nâng cao</span><span>⏱ 2 giờ</span></div><div class="prog"><i style="width:0%"></i></div><span class="muted" style="font-size:12px">Chưa bắt đầu</span></a></div>
+  <div class="tile empty" data-only="empty"><div style="font-size:44px">🔍</div><h3>Chưa có hướng dẫn phù hợp</h3><p class="muted">Không có hướng dẫn "Nâng cao" cho Skewb. Thử bỏ bớt bộ lọc.</p><span class="btn">Xoá bộ lọc</span></div>
+</main>
+
+<footer class="ft"><div class="container">
+  <div><a class="logo" href="#">Rubik<b>A4</b></a><p>Học · Chơi · Phá kỷ lục. 18 ngôn ngữ. Không cần đăng nhập.</p></div>
+  <div><a href="#">Giới thiệu Rubik</a><a href="#">Bài báo</a><a href="#">Blog</a><a href="#">Ảnh</a><a href="#">Video</a></div>
+  <div><a href="#">Riêng tư</a><a href="#">Điều khoản</a><a href="#">Affiliate</a><a href="#">Liên hệ</a></div>
+</div></footer>
+<div class="mock-bar"><b>Mockup M2</b> · Theme: <button onclick="toggleTheme()">sáng / tối</button> · Trạng thái: <button data-s="default" onclick="setState('default')">Danh sách</button><button data-s="empty" onclick="setState('empty')">Không có kết quả</button></div>
+<script>
+
+
+const COLORS={w:'#f5f7fa',y:'#ffd500',r:'#e8222e',o:'#ff7f11',b:'#1565ff',g:'#16b84a'};
+function face(n,c,mix,seed){const a=[];for(let i=0;i<n*n;i++){if(mix){seed=(seed*9301+49297)%233280;a.push('wyrobg'[seed%6]);}else a.push(c);}return a;}
+function cubeSVG(n,size,spec){
+  const mix=spec==='mix';const [t,l,r]=mix?['w','g','r']:spec.split('');
+  const s=100,h=s*0.5;let seed=n*7+3;
+  const top=face(n,t,mix,seed),left=face(n,l,mix,seed+11),right=face(n,r,mix,seed+29);
+  const P=(x,y)=>x.toFixed(2)+','+y.toFixed(2);
+  let out='';const gap=0.08;
+  // top face: origin (100,0); u-axis (s,h)/n, v-axis (-s,h)/n
+  function quad(ox,oy,ux,uy,vx,vy,cols){
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+      const a=i+gap,b=j+gap,c=i+1-gap,d=j+1-gap;
+      const pts=[[a,b],[c,b],[c,d],[a,d]].map(([p,q])=>P(ox+ux*p/n+vx*q/n,oy+uy*p/n+vy*q/n)).join(' ');
+      out+=`<polygon points="${pts}" fill="${COLORS[cols[j*n+i]]}" stroke="#0b0f17" stroke-width="1.2" stroke-linejoin="round"/>`;
+    }
+  }
+  out+=`<polygon points="${P(100,0)} ${P(200,50)} ${P(200,165)} ${P(100,215)} ${P(0,165)} ${P(0,50)}" fill="#0b0f17"/>`;
+  quad(100,0, s,h, -s,h, top);
+  quad(0,50, s,h, 0,115, left);
+  quad(100,100, s,-h, 0,115, right);
+  return `<svg viewBox="-6 -6 212 228" width="${size}" height="${size*228/212}" aria-hidden="true"><g>${out}</g><polygon points="${P(100,0)} ${P(200,50)} ${P(100,100)} ${P(0,50)}" fill="url(#sh)" opacity=".0"/></svg>`;
+}
+document.querySelectorAll('.cube').forEach(el=>{el.innerHTML=cubeSVG(+el.dataset.n,+el.dataset.s,el.dataset.c);el.style.display='inline-flex';el.style.filter='drop-shadow(0 10px 14px rgba(0,0,0,.35))';});
+document.querySelectorAll('.pyra').forEach(el=>{el.innerHTML=`<svg viewBox="0 0 120 100" width="96" height="80"><polygon points="60,4 116,96 4,96" fill="#0b0f17"/>${[[60,10,82,48,38,48,'#16b84a'],[38,52,60,52,49,70,'#1565ff'],[60,52,82,52,71,70,'#16b84a'],[16,90,38,52,60,90,'#e8222e'],[60,90,82,52,104,90,'#ffd500'],[38,56,49,72,27,72,'#16b84a']].map(p=>`<polygon points="${p[0]},${p[1]} ${p[2]},${p[3]} ${p[4]},${p[5]}" fill="${p[6]}" stroke="#0b0f17" stroke-width="2"/>`).join('')}</svg>`;});
+
+function setTheme(t){document.documentElement.dataset.theme=t;var b=document.getElementById('themeBtn');if(b)b.textContent=t==='dark'?'🌙':'☀️';}
+function toggleTheme(){setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');}
+function setState(s){document.body.dataset.state=s;document.querySelectorAll('[data-only]').forEach(function(el){el.hidden=el.dataset.only.split(' ').indexOf(s)<0;});document.querySelectorAll('[data-except]').forEach(function(el){el.hidden=el.dataset.except.split(' ').indexOf(s)>=0;});document.querySelectorAll('.mock-bar [data-s]').forEach(function(b){b.classList.toggle('on',b.dataset.s===s);});}
+document.querySelectorAll('.cube').forEach(function(el){el.innerHTML=cubeSVG(+el.dataset.n,+el.dataset.s,el.dataset.c);});
+if(typeof extraInit==='function')extraInit();
+var q=new URLSearchParams(location.search);setTheme(q.get('theme')||'dark');setState(q.get('state')||'default');if(q.get('shot'))document.body.classList.add('shot');
+
+</script>
+</body>
+</html>

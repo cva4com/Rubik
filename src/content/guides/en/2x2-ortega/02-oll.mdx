@@ -1,0 +1,29 @@
+---
+title: 'Orient the top (OLL)'
+description: 'Seven algorithms that turn the top face yellow in one go.'
+puzzle: 2x2
+level: intermediate
+order: 2
+updatedDate: 2026-12-12
+---
+
+
+Each top pattern has its own algorithm. They keep the bottom face untouched.
+
+### Sune and Anti-Sune (one yellow on top)
+
+<AlgPlayer alg="R U R' U R U2 R'" size={2} expect="f2l" title="Sune" />
+<AlgPlayer alg="R U2 R' U' R U' R'" size={2} expect="f2l" title="Anti-Sune" />
+
+### H and Pi (no yellow on top)
+
+<AlgPlayer alg="R2 U2 R U2 R2" size={2} expect="f2l" title="H" />
+<AlgPlayer alg="F R U R' U' R U R' U' F'" size={2} expect="f2l" title="Pi" />
+
+### U, T and L (two yellows on top)
+
+<AlgPlayer alg="F R U R' U' F'" size={2} expect="f2l" title="U" />
+<AlgPlayer alg="R U R' U' R' F R F'" size={2} expect="f2l" title="T" />
+<AlgPlayer alg="F R' F' R U R U' R'" size={2} expect="f2l" title="L" />
+
+> Tip: learn Sune and Anti-Sune first. With them alone you can already solve every case in two steps.

@@ -20,11 +20,12 @@ test.describe('chuyển hướng ngôn ngữ ở trang gốc (AC-7)', () => {
 
   test('nhớ ngôn ngữ người xem đã chọn', async ({ page }) => {
     await page.goto('en/');
+    await page.locator('.lang summary').click();
     await page.getByRole('link', { name: 'Tiếng Việt' }).click();
     await expect(page).toHaveURL(/\/Rubik\/vi\/$/);
     await page.goto('./');
     await expect(page).toHaveURL(/\/Rubik\/vi\/$/);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Rubik A4 sắp ra mắt');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Xoay. Giải.');
   });
 });
 

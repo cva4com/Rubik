@@ -1,0 +1,22 @@
+{
+  "site.name": "Rubik A4",
+  "site.tagline": "Apprendre · Jouer · Explorer",
+  "site.description": "Apprenez à résoudre le Rubik's Cube étape par étape, jouez avec un cube 3D dans votre navigateur, chronométrez vos résolutions et explorez le monde du speedcubing. Gratuit, sans inscription.",
+  "nav.home": "Accueil",
+  "nav.guides": "Apprendre à résoudre",
+  "nav.play": "Jouer en 3D",
+  "nav.timer": "Chrono",
+  "nav.explore": "Explorer",
+  "nav.shop": "Boutique",
+  "lang.label": "Langue",
+  "lang.choose": "Choisissez votre langue",
+  "theme.toggle": "Basculer entre thème clair et sombre",
+  "content.untranslated": "Cette page n'a pas encore été traduite dans votre langue. Vous lisez la version anglaise.",
+  "content.machineTranslated": "Cette page a été traduite par une IA et peut contenir des erreurs.",
+  "content.outdated": "La page d'origine a été mise à jour ; cette traduction n'est peut-être plus à jour.",
+  "placeholder.title": "Rubik A4 arrive bientôt",
+  "placeholder.body": "Des tutoriels pas à pas, un cube 3D dans votre navigateur et un chrono façon WCA sont en préparation.",
+  "notFound.title": "Page introuvable",
+  "notFound.body": "La page que vous cherchez n'existe pas ou a été déplacée.",
+  "notFound.back": "Retour à l'accueil"
+}

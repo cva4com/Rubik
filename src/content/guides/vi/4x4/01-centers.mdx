@@ -1,0 +1,36 @@
+---
+title: Tâm
+description: Xếp sáu tâm 2×2 — bước đầu của phương pháp reduction.
+puzzle: 4x4
+method: reduction
+level: intermediate
+order: 1
+courseTitle: 4×4 (reduction)
+courseSummary: 'Biến 4×4 thành 3×3: tâm, ghép cạnh, rồi giải như 3×3 và sửa parity.'
+minutes: 60
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: cfb6db12bbd63930
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-12'
+  model: claude-opus-5-5
+---
+
+
+Phương pháp **reduction** biến 4×4 thành một khối 3×3 lớn: xếp tâm, ghép cạnh, rồi giải như 3×3.
+
+Ở 4×4 các tâm có thể di chuyển, nên không có cách xếp màu cố định. Hãy nhớ: trắng đối diện vàng, lục đối diện lam,
+đỏ đối diện cam, và khi trắng ở trên, lục ở trước thì đỏ ở **bên phải**.
+
+## Xếp các tâm
+
+1. Làm tâm trắng (khối 2×2) ở một mặt.
+2. Làm tâm vàng ở mặt đối diện.
+3. Xếp bốn tâm ở mặt bên. Chuyển mảnh giữa các mặt bằng nước xoay rộng, rồi trả mặt về chỗ cũ:
+
+<AlgPlayer alg="Rw U Rw'" size={4} title="Đưa một mảnh tâm lên" />
+<AlgPlayer alg="Rw U2 Rw'" size={4} title="Đưa một mảnh tâm sang mặt đối diện" />
+
+> Mẹo: xếp mỗi tâm thành hai thanh 1×2, rồi ghép hai thanh lại.

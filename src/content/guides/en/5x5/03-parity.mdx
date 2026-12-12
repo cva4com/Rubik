@@ -1,0 +1,16 @@
+---
+title: 'Solve as 3×3 and fix parity'
+description: 'Finish the reduced 5×5 like a 3×3 and fix edge parity.'
+puzzle: 5x5
+level: intermediate
+order: 3
+updatedDate: 2026-12-12
+---
+
+
+Solve the cube with outer moves like a 3×3. Because the centres are fixed, the 5×5 has no PLL parity, but the
+**last edge** can end up with its two wings swapped (edge parity). Hold that edge at the front-left and use:
+
+<AlgPlayer alg="Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'" size={5} title="Edge parity" />
+
+Then pair the edge again and finish as a 3×3.

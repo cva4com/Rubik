@@ -1,0 +1,22 @@
+{
+  "site.name": "Rubik A4",
+  "site.tagline": "Belajar · Main · Jelajahi",
+  "site.description": "Belajar menyelesaikan kubus Rubik langkah demi langkah, main kubus 3D di browser, catat waktu penyelesaianmu, dan jelajahi dunia speedcubing. Gratis, tanpa daftar.",
+  "nav.home": "Beranda",
+  "nav.guides": "Belajar menyelesaikan",
+  "nav.play": "Main 3D",
+  "nav.timer": "Timer",
+  "nav.explore": "Jelajahi",
+  "nav.shop": "Toko",
+  "lang.label": "Bahasa",
+  "lang.choose": "Pilih bahasamu",
+  "theme.toggle": "Ganti tema terang / gelap",
+  "content.untranslated": "Halaman ini belum diterjemahkan ke bahasamu. Kamu sedang membaca versi bahasa Inggris.",
+  "content.machineTranslated": "Halaman ini diterjemahkan oleh AI dan mungkin mengandung kesalahan.",
+  "content.outdated": "Halaman aslinya sudah diperbarui; terjemahan ini mungkin sudah usang.",
+  "placeholder.title": "Rubik A4 segera hadir",
+  "placeholder.body": "Panduan langkah demi langkah, kubus 3D di browser, dan timer gaya WCA sedang disiapkan.",
+  "notFound.title": "Halaman tidak ditemukan",
+  "notFound.body": "Halaman yang kamu cari tidak ada atau sudah dipindahkan.",
+  "notFound.back": "Kembali ke beranda"
+}

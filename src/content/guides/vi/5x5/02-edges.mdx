@@ -1,0 +1,24 @@
+---
+title: Ghép bộ ba cạnh
+description: Gom ba mảnh của mỗi cạnh lại với nhau.
+puzzle: 5x5
+level: intermediate
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 792ed134eade445a
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-12'
+  model: claude-opus-5-5
+---
+
+
+Mỗi cạnh 3×3 gồm ba mảnh trên 5×5: một mảnh giữa và hai "cánh". Ghép hai cánh với mảnh giữa trước,
+rồi cất cạnh đã xong ở tầng trên hoặc tầng dưới.
+
+<AlgPlayer alg="Uw' R U R' F R' F' R Uw" size={5} title="Ghép và thay" />
+
+Làm tám cạnh theo cách này, rồi bốn cạnh cuối ở các mặt bên. Nếu cuối cùng có hai cánh bị đổi chỗ, đó là
+**edge parity** — xem bước tiếp theo.

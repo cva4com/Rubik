@@ -1,0 +1,96 @@
+---
+import { localizePath, t, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const l = (p: string) => localizePath(locale, p);
+const content = [
+  ['footer.about', 'about/'],
+  ['footer.articles', 'articles/'],
+  ['footer.blog', 'blog/'],
+  ['footer.gallery', 'gallery/'],
+  ['footer.videos', 'videos/'],
+] as const;
+const legal = [
+  ['footer.privacy', 'legal/privacy/'],
+  ['footer.terms', 'legal/terms/'],
+  ['footer.affiliate', 'legal/affiliate/'],
+  ['footer.contact', 'contact/'],
+] as const;
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <p class="brand">
+        Rubik <b>A4</b>
+      </p>
+      <p class="muted">{t(locale, 'footer.tagline')}</p>
+      <p class="muted small">{t(locale, 'footer.trademark')}</p>
+    </div>
+    <nav aria-label="Rubik A4">
+      {content.map(([k, p]) => (
+        <a href={l(p)}>{t(locale, k)}</a>
+      ))}
+    </nav>
+    <nav aria-label="Legal">
+      {legal.map(([k, p]) => (
+        <a href={l(p)}>{t(locale, k)}</a>
+      ))}
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-16);
+    border-top: var(--border);
+  }
+  .site-footer__inner {
+    max-width: var(--container);
+    margin-inline: auto;
+    padding: var(--space-8) var(--space-5);
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: var(--space-8);
+  }
+  .brand {
+    font-weight: 900;
+    font-size: var(--text-xl);
+  }
+  .brand b {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    padding: 0 8px;
+    border-radius: 8px;
+  }
+  .muted {
+    color: var(--color-text-muted);
+    margin-top: var(--space-2);
+  }
+  .small {
+    font-size: var(--text-xs);
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: var(--space-2) var(--space-4);
+  }
+  nav a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  nav a:hover {
+    color: var(--color-text);
+    text-decoration: underline;
+  }
+  @media (max-width: 860px) {
+    .site-footer__inner {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

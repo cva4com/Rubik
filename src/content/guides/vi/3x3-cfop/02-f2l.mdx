@@ -1,0 +1,28 @@
+---
+title: F2L
+description: Ghép một góc với cạnh của nó và đưa cả cặp vào một khe.
+puzzle: 3x3
+level: advanced
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 8c58d05a2dbbd6ec
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-12'
+  model: claude-opus-5-5
+---
+
+
+F2L thay cho bước 2 và 3 của cách cho người mới: bạn đưa **góc và cạnh cùng lúc** thành một cặp.
+Có 41 trường hợp, nhưng phần lớn giải bằng trực giác với ba cách đưa vào cơ bản.
+
+## Ba cách đưa vào cơ bản
+
+<AlgPlayer alg="R U R'" setup="R U' R'" expect="solved" title="Cặp đã sẵn, cạnh ở phía sau" />
+<AlgPlayer alg="U R U' R'" setup="R U R' U'" expect="solved" title="Cặp tách rời, góc ở trên" />
+<AlgPlayer alg="F' U' F" setup="F' U F" expect="solved" title="Đưa vào đối xứng ở phía trước" />
+
+Mọi trường hợp khác đều là **tạo cặp** (góc và cạnh nằm cạnh nhau, màu khớp nhau), rồi dùng một trong các cách
+đưa vào trên. Khi đã sẵn sàng, xem đủ [41 trường hợp F2L](../../../algorithms/f2l/) trong thư viện.

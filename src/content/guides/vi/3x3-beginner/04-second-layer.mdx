@@ -1,0 +1,31 @@
+---
+title: Tầng 2
+description: Đưa bốn cạnh tầng giữa vào bằng hai công thức đối xứng.
+puzzle: 3x3
+level: beginner
+order: 4
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 9de6861493c2f53d
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-12'
+  model: claude-opus-5-5
+---
+
+
+Mặt trắng vẫn ở dưới. Tìm một cạnh ở tầng trên **không có màu vàng**.
+
+Xoay mặt trên cho tới khi màu phía trước của cạnh khớp với tâm mặt trước. Nhìn màu ở trên của cạnh:
+
+## Cạnh cần đi sang phải
+
+<AlgPlayer alg="U R U' R' U' F' U F" setup="F' U' F U R U R' U'" expect="solved" />
+
+## Cạnh cần đi sang trái
+
+<AlgPlayer alg="U' L' U L U F U' F'" setup="F U F' U' L' U' L U" expect="solved" />
+
+Nếu một cạnh kẹt ở tầng giữa sai chỗ hoặc bị lật, đưa một cạnh bất kỳ ở tầng trên vào chỗ đó để đẩy nó ra,
+rồi đưa nó vào lại cho đúng.

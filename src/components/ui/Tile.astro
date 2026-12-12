@@ -1,0 +1,100 @@
+---
+/**
+ * Ô bento (T6). Đặt trong <BentoGrid> hoặc phần tử có class `bento`.
+ * - tone: default (nền thẻ), neon (gradient tím → hồng, chữ trắng), accent (xanh chanh, chữ đen)
+ * - span: số cột chiếm (1 | 2 | 4); rows: số hàng (1 | 2)
+ * - href: cả ô là một link, có mũi tên ↗ ở góc
+ */
+interface Props {
+  tone?: 'default' | 'neon' | 'accent';
+  span?: 1 | 2 | 4;
+  rows?: 1 | 2;
+  href?: string;
+  label?: string;
+  title?: string;
+  class?: string;
+}
+
+const { tone = 'default', span = 1, rows = 1, href, label, title, class: className } = Astro.props;
+const Tag = href ? 'a' : 'section';
+---
+
+<Tag class:list={['tile', `tile--${tone}`, className]} href={href} data-span={span} data-rows={rows}>
+  {href && (
+    <span class="tile__go" aria-hidden="true">
+      ↗
+    </span>
+  )}
+  {label && <span class="tile__label">{label}</span>}
+  {title && <h3 class="tile__title">{title}</h3>}
+  <slot />
+</Tag>
+
+<style>
+  .tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-hard);
+    overflow: hidden;
+    text-decoration: none;
+  }
+  a.tile:hover {
+    transform: translate(-2px, -2px);
+    box-shadow:
+      6px 6px 0 light-dark(#111, transparent),
+      0 0 0 1px light-dark(transparent, var(--color-accent));
+  }
+  .tile--neon {
+    background: var(--gradient-neon);
+    color: var(--color-on-neon);
+    border-color: light-dark(var(--color-border), transparent);
+  }
+  .tile--accent {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    border-color: light-dark(var(--color-border), var(--color-accent));
+  }
+  .tile__label {
+    font-size: var(--text-xs);
+    font-weight: 800;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+  .tile--neon .tile__label,
+  .tile--accent .tile__label {
+    color: inherit;
+    opacity: 0.85;
+  }
+  .tile__title {
+    font-size: var(--text-xl);
+  }
+  .tile__go {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--color-text);
+    color: var(--color-bg);
+    font-weight: 900;
+  }
+  .tile--accent .tile__go {
+    background: var(--color-on-accent);
+    color: var(--color-accent);
+  }
+  .tile--neon .tile__go {
+    background: #fff;
+    color: #111;
+  }
+</style>

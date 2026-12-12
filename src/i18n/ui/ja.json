@@ -1,0 +1,22 @@
+{
+  "site.name": "Rubik A4",
+  "site.tagline": "学ぶ · 遊ぶ · 探検する",
+  "site.description": "ルービックキューブの解き方をステップごとに学び、ブラウザで 3D キューブを回し、タイムを計って、スピードキュービングの世界を探検しよう。無料・登録不要。",
+  "nav.home": "ホーム",
+  "nav.guides": "解き方",
+  "nav.play": "3D で遊ぶ",
+  "nav.timer": "タイマー",
+  "nav.explore": "探検",
+  "nav.shop": "ショップ",
+  "lang.label": "言語",
+  "lang.choose": "言語を選んでください",
+  "theme.toggle": "ライト / ダークテーマを切り替え",
+  "content.untranslated": "このページはまだあなたの言語に翻訳されていません。英語版を表示しています。",
+  "content.machineTranslated": "このページは AI が翻訳したもので、誤りが含まれる可能性があります。",
+  "content.outdated": "元のページが更新されました。この翻訳は最新でない可能性があります。",
+  "placeholder.title": "Rubik A4 まもなく公開",
+  "placeholder.body": "ステップごとの解説、ブラウザで遊べる 3D キューブ、WCA 方式のタイマーを準備中です。",
+  "notFound.title": "ページが見つかりません",
+  "notFound.body": "お探しのページは存在しないか、移動しました。",
+  "notFound.back": "ホームに戻る"
+}

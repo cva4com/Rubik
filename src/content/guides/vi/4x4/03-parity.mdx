@@ -1,0 +1,33 @@
+---
+title: Giải như 3×3 và sửa parity
+description: Giải khối đã thu gọn bằng nước xoay 3×3 và sửa hai loại parity của 4×4.
+puzzle: 4x4
+level: intermediate
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 1ca5dbd88b1b427d
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-12'
+  model: claude-opus-5-5
+---
+
+
+Giờ chỉ dùng nước xoay mặt ngoài (`R U F L D B`) và giải cube như 3×3. Có hai tình huống không thể xảy ra trên 3×3 —
+đó là **parity**.
+
+## OLL parity: một cạnh bị lật
+
+Khi làm dấu cộng vàng, bạn có thể thấy số cạnh bị lật là số lẻ. Cầm cặp cạnh bị lật ở phía trước và làm:
+
+<AlgPlayer alg="Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'" size={4} expect="f2l" title="OLL parity" />
+
+## PLL parity: hai cạnh bị đổi chỗ
+
+Cuối cùng, hai cạnh đối diện có thể bị đổi chỗ. Cầm chúng ở phía trước và phía sau rồi làm:
+
+<AlgPlayer alg="2R2 U2 2R2 Uw2 2R2 Uw2" size={4} title="PLL parity" />
+
+Sau đó hoàn thành cube như 3×3.

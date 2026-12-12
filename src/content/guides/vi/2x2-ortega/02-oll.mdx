@@ -1,0 +1,36 @@
+---
+title: Định hướng mặt trên (OLL)
+description: Bảy công thức làm mặt trên vàng chỉ trong một lần.
+puzzle: 2x2
+level: intermediate
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 7e42eb56f2791b0e
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-12'
+  model: claude-opus-5-5
+---
+
+
+Mỗi hình mặt trên có một công thức riêng. Các công thức giữ nguyên mặt dưới.
+
+### Sune và Anti-Sune (một ô vàng ở trên)
+
+<AlgPlayer alg="R U R' U R U2 R'" size={2} expect="f2l" title="Sune" />
+<AlgPlayer alg="R U2 R' U' R U' R'" size={2} expect="f2l" title="Anti-Sune" />
+
+### H và Pi (không có ô vàng ở trên)
+
+<AlgPlayer alg="R2 U2 R U2 R2" size={2} expect="f2l" title="H" />
+<AlgPlayer alg="F R U R' U' R U R' U' F'" size={2} expect="f2l" title="Pi" />
+
+### U, T và L (hai ô vàng ở trên)
+
+<AlgPlayer alg="F R U R' U' F'" size={2} expect="f2l" title="U" />
+<AlgPlayer alg="R U R' U' R' F R F'" size={2} expect="f2l" title="T" />
+<AlgPlayer alg="F R' F' R U R U' R'" size={2} expect="f2l" title="L" />
+
+> Mẹo: học Sune và Anti-Sune trước. Chỉ với hai công thức này bạn đã giải được mọi trường hợp trong hai lần.

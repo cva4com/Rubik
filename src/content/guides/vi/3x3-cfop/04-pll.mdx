@@ -1,0 +1,32 @@
+---
+title: PLL (hai bước)
+description: 'Đưa tầng cuối về đúng chỗ: góc trước, rồi cạnh.'
+puzzle: 3x3
+level: advanced
+order: 4
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 087335c6170fb01e
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-12'
+  model: claude-opus-5-5
+---
+
+
+PLL đầy đủ có 21 công thức. PLL hai bước chỉ cần 6: góc trước, rồi cạnh.
+
+## 1. Các góc
+
+<AlgPlayer alg="R' F R' B2 R F' R' B2 R2" expect="top-oriented" title="Đèn pha ở phía sau (A perm)" />
+<AlgPlayer alg="F R U' R' U' R U R' F' R U R' U' R' F R F'" expect="top-oriented" title="Không có đèn pha (Y perm)" />
+
+## 2. Các cạnh
+
+<AlgPlayer alg="R U' R U R U R U' R' U' R2" expect="top-oriented" title="Ua" />
+<AlgPlayer alg="R2 U R U R' U' R' U' R' U R'" expect="top-oriented" title="Ub" />
+<AlgPlayer alg="M2 U M2 U2 M2 U M2" expect="top-oriented" title="H" />
+<AlgPlayer alg="M' U M2 U M2 U M' U2 M2" expect="top-oriented" title="Z" />
+
+Đủ 21 công thức có trong [thư viện PLL](../../../algorithms/pll/). Với OLL và PLL đầy đủ, người chơi giỏi trung bình dưới 12 giây.

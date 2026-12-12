@@ -1,0 +1,25 @@
+---
+title: 'PLL (two-look)'
+description: 'Put the last layer in place: corners first, then edges.'
+puzzle: 3x3
+level: advanced
+order: 4
+updatedDate: 2026-12-12
+---
+
+
+Full PLL has 21 algorithms. Two-look PLL needs only 6: corners first, then edges.
+
+## 1. Corners
+
+<AlgPlayer alg="R' F R' B2 R F' R' B2 R2" expect="top-oriented" title="Headlights at the back (A perm)" />
+<AlgPlayer alg="F R U' R' U' R U R' F' R U R' U' R' F R F'" expect="top-oriented" title="No headlights (Y perm)" />
+
+## 2. Edges
+
+<AlgPlayer alg="R U' R U R U R U' R' U' R2" expect="top-oriented" title="Ua" />
+<AlgPlayer alg="R2 U R U R' U' R' U' R' U R'" expect="top-oriented" title="Ub" />
+<AlgPlayer alg="M2 U M2 U2 M2 U M2" expect="top-oriented" title="H" />
+<AlgPlayer alg="M' U M2 U M2 U M' U2 M2" expect="top-oriented" title="Z" />
+
+All 21 are in the [PLL library](../../../algorithms/pll/). With full OLL and PLL, good cubers average under 12 seconds.

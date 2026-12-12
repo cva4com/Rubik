@@ -1,0 +1,22 @@
+{
+  "site.name": "Rubik A4",
+  "site.tagline": "Ucz się · Graj · Odkrywaj",
+  "site.description": "Naucz się układać kostkę Rubika krok po kroku, graj kostką 3D w przeglądarce, mierz czas ułożeń i odkrywaj świat speedcubingu. Za darmo, bez rejestracji.",
+  "nav.home": "Strona główna",
+  "nav.guides": "Nauka układania",
+  "nav.play": "Graj w 3D",
+  "nav.timer": "Stoper",
+  "nav.explore": "Odkrywaj",
+  "nav.shop": "Sklep",
+  "lang.label": "Język",
+  "lang.choose": "Wybierz swój język",
+  "theme.toggle": "Przełącz motyw jasny / ciemny",
+  "content.untranslated": "Ta strona nie została jeszcze przetłumaczona na twój język. Czytasz wersję angielską.",
+  "content.machineTranslated": "Tę stronę przetłumaczyła AI i może zawierać błędy.",
+  "content.outdated": "Oryginalna strona została zaktualizowana; to tłumaczenie może być nieaktualne.",
+  "placeholder.title": "Rubik A4 już wkrótce",
+  "placeholder.body": "Poradniki krok po kroku, kostka 3D w przeglądarce i stoper w stylu WCA są w przygotowaniu.",
+  "notFound.title": "Nie znaleziono strony",
+  "notFound.body": "Strona, której szukasz, nie istnieje lub została przeniesiona.",
+  "notFound.back": "Wróć na stronę główną"
+}

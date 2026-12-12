@@ -1,0 +1,43 @@
+---
+title: Tầng đầu tiên
+description: 'Xếp xong một tầng: bốn góc trắng, các màu ở mặt bên cũng khớp nhau.'
+puzzle: 2x2
+method: beginner
+level: beginner
+order: 1
+courseTitle: 2×2 cho người mới
+courseSummary: 'Ba bước ngắn, chỉ hai công thức. Câu đố đầu tiên lý tưởng.'
+minutes: 20
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 59b9aedc61c87491
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-12'
+  model: claude-opus-5-5
+---
+
+
+Rubik 2×2 chỉ có các góc, nên đây là khối dễ nhất để bắt đầu. Ta giải trong ba bước:
+tầng đầu tiên, rồi mặt trên, rồi các góc cuối cùng.
+
+## Chọn một màu
+
+Chọn màu trắng. Cầm cube sao cho một góc trắng nằm ở mặt dưới, và giữ nguyên góc đó.
+Mục tiêu: đưa cả bốn góc trắng xuống mặt dưới, và màu ở mặt bên của chúng khớp với nhau.
+
+## Đưa một góc từ trên xuống
+
+Tìm một góc có màu trắng ở tầng trên. Xoay mặt trên (`U`) cho tới khi góc nằm **ngay trên chỗ của nó**,
+ở vị trí trước-phải. Rồi lặp lại chuỗi ngắn này cho tới khi góc rơi vào đúng chỗ, mặt trắng quay xuống dưới:
+
+<AlgPlayer alg="R U R' U'" setup="U R U' R'" size={2} expect="solved" />
+
+Đôi khi bạn phải lặp lại ba hoặc năm lần. Chuyện đó bình thường — cứ làm tiếp cho tới khi góc vào đúng chỗ.
+Các góc đã xếp sẽ không bị hỏng, miễn là bạn chỉ đưa góc vào ở vị trí trước-phải.
+
+<AlgPlayer alg="R U R' U' R U R' U' R U R' U'" setup="U R U' R' U R U' R' U R U' R'" size={2} expect="solved" />
+
+> Mẹo: góc trắng bị kẹt ở tầng dưới nhưng sai chỗ? Đưa nó về vị trí trước-phải rồi làm `R U R' U'`
+> một lần. Góc sẽ lên tầng trên, và bạn đưa nó vào như bình thường.

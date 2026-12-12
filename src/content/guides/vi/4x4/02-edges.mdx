@@ -1,0 +1,28 @@
+---
+title: Ghép cạnh
+description: Ghép 24 mảnh cạnh thành 12 cặp cạnh.
+puzzle: 4x4
+level: intermediate
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 89b2f978e756a847
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-12'
+  model: claude-opus-5-5
+---
+
+
+Mỗi cạnh của 3×3 giờ là hai mảnh trên 4×4. Ghép chúng thành cặp mà vẫn giữ các tâm.
+
+Ý tưởng: đặt hai mảnh cạnh khớp nhau ở bên trái và bên phải của tầng trước, ghép chúng bằng một nước xoay rộng (`Uw`),
+thay cặp vừa ghép bằng một cạnh chưa ghép, rồi xoay ngược nước xoay rộng.
+
+<AlgPlayer alg="Uw' R U R' F R' F' R Uw" size={4} title="Ghép và thay (kiểu 3-2-3)" />
+
+Khi chỉ còn hai cạnh chưa ghép, cầm chúng ở vị trí trước-trái và trước-phải rồi dùng cùng ý tưởng.
+Nếu cuối cùng có một cặp bị **lật**, dùng công thức lật:
+
+<AlgPlayer alg="Dw R F' U R' F Dw'" size={4} title="Hai cạnh cuối cùng" />

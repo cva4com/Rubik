@@ -45,6 +45,11 @@ const guides = defineCollection({
     method: z.string().optional(),
     level: z.enum(['beginner', 'intermediate', 'advanced']),
     order: z.number().int(),
+    /** Tên và tóm tắt khoá học (chỉ cần ở bước đầu tiên của khoá). */
+    courseTitle: z.string().optional(),
+    courseSummary: z.string().optional(),
+    /** Thời gian học ước tính của cả khoá, phút (bước đầu tiên). */
+    minutes: z.number().int().positive().optional(),
     updatedDate: z.coerce.date(),
     draft: z.boolean().default(false),
     i18n: i18nMeta,
@@ -83,11 +88,13 @@ const videos = defineCollection({
     youtubeId: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
     /** Video thay thế cho người xem ở Trung Quốc đại lục (không vào được YouTube). */
     bilibiliId: z.string().optional(),
-    durationSec: z.number().int().positive(),
+    durationSec: z.number().int().positive().optional(),
     topic: z.enum(['tutorial', 'speedsolve', 'record', 'review', 'history', 'other']),
     channel: z.string(),
-    channelUrl: z.url(),
-    publishedAt: z.coerce.date(),
+    channelUrl: z.url().optional(),
+    publishedAt: z.coerce.date().optional(),
+    /** Thứ tự hiển thị */
+    order: z.number().int().default(0),
     i18n: i18nMeta,
   }),
 });
@@ -152,17 +159,30 @@ const productData = defineCollection({
   }),
 });
 
-/** Thư viện thuật toán (T17); mọi thuật toán được kiểm chứng tự động (T19). */
+/**
+ * Thư viện thuật toán (T17): mỗi file JSON là một bộ (OLL, PLL, F2L, CLL…) gồm nhiều case.
+ * Mọi thuật toán được kiểm chứng tự động trong tests/unit/algorithms.test.ts (T19).
+ */
+export const VERIFY_KINDS = ['oll', 'pll', 'f2l', 'cll'] as const;
 const algorithms = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/data/algorithms' }),
   schema: z.object({
     puzzle: z.enum(PUZZLES),
     set: z.string(),
-    group: z.string().optional(),
-    caseName: z.string(),
-    algs: z.array(z.object({ alg: z.string(), note: z.string().optional() })).min(1),
-    /** Kiểu trạng thái kỳ vọng sau khi áp thuật toán lên trạng thái của case (T19 định nghĩa chi tiết). */
-    verify: z.enum(['solved', 'oll', 'pll', 'f2l', 'custom']).default('solved'),
+    verify: z.enum(VERIFY_KINDS),
+    /** Thứ tự hiển thị trong thư viện. */
+    order: z.number().int(),
+    source: z.string(),
+    cases: z
+      .array(
+        z.object({
+          id: z.string(),
+          name: z.string(),
+          group: z.string(),
+          algs: z.array(z.object({ alg: z.string(), note: z.string().optional() })).min(1),
+        }),
+      )
+      .min(1),
   }),
 });
 
@@ -174,8 +194,12 @@ const records = defineCollection({
     type: z.enum(['single', 'average']),
     result: z.string(),
     holder: z.string(),
-    country: z.string(),
-    date: z.coerce.date(),
+    /** Mã quốc gia ISO 3166-1 alpha-2 */
+    country: z.string().length(2),
+    competition: z.string().optional(),
+    year: z.number().int(),
+    /** Ngày đạt kỷ lục, khi nguồn ghi rõ */
+    date: z.coerce.date().optional(),
     source: z.url(),
     checkedAt: z.coerce.date(),
   }),

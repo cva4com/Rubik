@@ -1,0 +1,32 @@
+---
+title: Góc trắng
+description: Đưa bốn góc trắng vào để hoàn thành tầng đầu tiên.
+puzzle: 3x3
+level: beginner
+order: 3
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 0780566d27fa2f40
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-12'
+  model: claude-opus-5-5
+---
+
+
+Giữ dấu cộng trắng ở mặt dưới. Tìm một góc có màu trắng ở tầng trên.
+
+Xoay mặt trên cho tới khi góc nằm **ngay trên chỗ của nó** — chỗ nằm giữa hai tâm trùng với hai màu còn lại của góc —
+và cầm chỗ đó ở vị trí **trước-phải**. Rồi lặp lại `R U R' U'` cho tới khi góc vào đúng chỗ:
+
+<AlgPlayer alg="R U R' U'" setup="U R U' R'" expect="solved" />
+
+Có thể bạn phải lặp lại 3 hoặc 5 lần:
+
+<AlgPlayer alg="R U R' U' R U R' U' R U R' U'" setup="U R U' R' U R U' R' U R U' R'" expect="solved" />
+
+Nếu một góc trắng nằm ở tầng dưới nhưng sai chỗ hoặc bị xoay lệch, đưa nó về vị trí trước-phải và làm
+`R U R' U'` một lần để đưa góc lên tầng trên.
+
+Khi cả bốn góc đã vào, cả tầng trắng hoàn thành — kèm một hàng màu khớp nhau ở mỗi mặt bên.

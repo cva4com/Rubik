@@ -1,0 +1,429 @@
+{
+  "puzzle": "2x2",
+  "set": "CLL",
+  "verify": "cll",
+  "order": 4,
+  "source": "scripts/gen-algs.ts (optimal <R,U,F> search)",
+  "cases": [
+    {
+      "id": "sune-1",
+      "name": "Sune 1",
+      "group": "Sune",
+      "algs": [
+        {
+          "alg": "R U R' U R U2 R'"
+        }
+      ]
+    },
+    {
+      "id": "sune-2",
+      "name": "Sune 2",
+      "group": "Sune",
+      "algs": [
+        {
+          "alg": "R U' R' F R' F' R"
+        }
+      ]
+    },
+    {
+      "id": "sune-3",
+      "name": "Sune 3",
+      "group": "Sune",
+      "algs": [
+        {
+          "alg": "F R' F' R U2 R U2 R'"
+        }
+      ]
+    },
+    {
+      "id": "sune-4",
+      "name": "Sune 4",
+      "group": "Sune",
+      "algs": [
+        {
+          "alg": "F' R2 F R2 F R' U' R"
+        }
+      ]
+    },
+    {
+      "id": "sune-5",
+      "name": "Sune 5",
+      "group": "Sune",
+      "algs": [
+        {
+          "alg": "F2 R U F2 R F2 U' R' F2"
+        }
+      ]
+    },
+    {
+      "id": "sune-6",
+      "name": "Sune 6",
+      "group": "Sune",
+      "algs": [
+        {
+          "alg": "R' U R2 U' F R2 F' U' R2"
+        }
+      ]
+    },
+    {
+      "id": "anti-sune-1",
+      "name": "Anti-Sune 1",
+      "group": "Anti-Sune",
+      "algs": [
+        {
+          "alg": "R U2 R' U' R U' R'"
+        }
+      ]
+    },
+    {
+      "id": "anti-sune-2",
+      "name": "Anti-Sune 2",
+      "group": "Anti-Sune",
+      "algs": [
+        {
+          "alg": "R' F R F' R U R'"
+        }
+      ]
+    },
+    {
+      "id": "anti-sune-3",
+      "name": "Anti-Sune 3",
+      "group": "Anti-Sune",
+      "algs": [
+        {
+          "alg": "F R2 F' U2 F' U F R'"
+        }
+      ]
+    },
+    {
+      "id": "anti-sune-4",
+      "name": "Anti-Sune 4",
+      "group": "Anti-Sune",
+      "algs": [
+        {
+          "alg": "R' U R F' R2 F' R2 F"
+        }
+      ]
+    },
+    {
+      "id": "anti-sune-5",
+      "name": "Anti-Sune 5",
+      "group": "Anti-Sune",
+      "algs": [
+        {
+          "alg": "F U' F2 U R' F2 R U F2"
+        }
+      ]
+    },
+    {
+      "id": "anti-sune-6",
+      "name": "Anti-Sune 6",
+      "group": "Anti-Sune",
+      "algs": [
+        {
+          "alg": "F2 R U F2 R' F2 U' R' F2"
+        }
+      ]
+    },
+    {
+      "id": "h-1",
+      "name": "H 1",
+      "group": "H",
+      "algs": [
+        {
+          "alg": "R2 U2 R' U2 R2"
+        }
+      ]
+    },
+    {
+      "id": "h-2",
+      "name": "H 2",
+      "group": "H",
+      "algs": [
+        {
+          "alg": "F2 R' U2 R2 F2 R' F2"
+        }
+      ]
+    },
+    {
+      "id": "h-3",
+      "name": "H 3",
+      "group": "H",
+      "algs": [
+        {
+          "alg": "R U2 F' R2 F' R2 F U2 R'"
+        }
+      ]
+    },
+    {
+      "id": "h-4",
+      "name": "H 4",
+      "group": "H",
+      "algs": [
+        {
+          "alg": "R U2 F2 R2 F' R' F' U R' F"
+        }
+      ]
+    },
+    {
+      "id": "pi-1",
+      "name": "Pi 1",
+      "group": "Pi",
+      "algs": [
+        {
+          "alg": "F2 U R2 F' R2 F R2 U' F2"
+        }
+      ]
+    },
+    {
+      "id": "pi-2",
+      "name": "Pi 2",
+      "group": "Pi",
+      "algs": [
+        {
+          "alg": "R F' U2 F U2 F R2 F' R"
+        }
+      ]
+    },
+    {
+      "id": "pi-3",
+      "name": "Pi 3",
+      "group": "Pi",
+      "algs": [
+        {
+          "alg": "R U2 F2 U R2 U' F2 U' R'"
+        }
+      ]
+    },
+    {
+      "id": "pi-4",
+      "name": "Pi 4",
+      "group": "Pi",
+      "algs": [
+        {
+          "alg": "R F' R' F2 R U' R2 F U2 F'"
+        }
+      ]
+    },
+    {
+      "id": "pi-5",
+      "name": "Pi 5",
+      "group": "Pi",
+      "algs": [
+        {
+          "alg": "R U R' F2 U2 F U F2 U F2"
+        }
+      ]
+    },
+    {
+      "id": "pi-6",
+      "name": "Pi 6",
+      "group": "Pi",
+      "algs": [
+        {
+          "alg": "R' U F R2 F' U R2 F' U2 F"
+        }
+      ]
+    },
+    {
+      "id": "u-1",
+      "name": "U 1",
+      "group": "U",
+      "algs": [
+        {
+          "alg": "F U R U' R' F'"
+        }
+      ]
+    },
+    {
+      "id": "u-2",
+      "name": "U 2",
+      "group": "U",
+      "algs": [
+        {
+          "alg": "F U' R F' R' U F' U' R"
+        }
+      ]
+    },
+    {
+      "id": "u-3",
+      "name": "U 3",
+      "group": "U",
+      "algs": [
+        {
+          "alg": "F U' R F' U F R2 U2 F'"
+        }
+      ]
+    },
+    {
+      "id": "u-4",
+      "name": "U 4",
+      "group": "U",
+      "algs": [
+        {
+          "alg": "R2 U R' U' R2 U' F' U2 F"
+        }
+      ]
+    },
+    {
+      "id": "u-5",
+      "name": "U 5",
+      "group": "U",
+      "algs": [
+        {
+          "alg": "R2 U' R U R2 U F R2 F'"
+        }
+      ]
+    },
+    {
+      "id": "u-6",
+      "name": "U 6",
+      "group": "U",
+      "algs": [
+        {
+          "alg": "R U' R' F R' F2 U' F U R"
+        }
+      ]
+    },
+    {
+      "id": "t-1",
+      "name": "T 1",
+      "group": "T",
+      "algs": [
+        {
+          "alg": "R F2 U R U' F2 R'"
+        }
+      ]
+    },
+    {
+      "id": "t-2",
+      "name": "T 2",
+      "group": "T",
+      "algs": [
+        {
+          "alg": "R' U' R U F R F'"
+        }
+      ]
+    },
+    {
+      "id": "t-3",
+      "name": "T 3",
+      "group": "T",
+      "algs": [
+        {
+          "alg": "R F U' F U2 F' R U F2"
+        }
+      ]
+    },
+    {
+      "id": "t-4",
+      "name": "T 4",
+      "group": "T",
+      "algs": [
+        {
+          "alg": "R F' U F' U R' U' F2 R2"
+        }
+      ]
+    },
+    {
+      "id": "t-5",
+      "name": "T 5",
+      "group": "T",
+      "algs": [
+        {
+          "alg": "R U' F' R F' R' F R' F"
+        }
+      ]
+    },
+    {
+      "id": "t-6",
+      "name": "T 6",
+      "group": "T",
+      "algs": [
+        {
+          "alg": "R U' F R2 F' U2 F' U F R2"
+        }
+      ]
+    },
+    {
+      "id": "l-1",
+      "name": "L 1",
+      "group": "L",
+      "algs": [
+        {
+          "alg": "R F2 U R' U' F2 R'"
+        }
+      ]
+    },
+    {
+      "id": "l-2",
+      "name": "L 2",
+      "group": "L",
+      "algs": [
+        {
+          "alg": "R' U2 F' U F U2 R"
+        }
+      ]
+    },
+    {
+      "id": "l-3",
+      "name": "L 3",
+      "group": "L",
+      "algs": [
+        {
+          "alg": "R U2 R' F R' F' R2 U2 R'"
+        }
+      ]
+    },
+    {
+      "id": "l-4",
+      "name": "L 4",
+      "group": "L",
+      "algs": [
+        {
+          "alg": "R U2 R' U' F2 U' F' U F2"
+        }
+      ]
+    },
+    {
+      "id": "l-5",
+      "name": "L 5",
+      "group": "L",
+      "algs": [
+        {
+          "alg": "R' F2 R U F2 U F U' F2"
+        }
+      ]
+    },
+    {
+      "id": "l-6",
+      "name": "L 6",
+      "group": "L",
+      "algs": [
+        {
+          "alg": "R2 U R' U2 R U2 R' U R2"
+        }
+      ]
+    },
+    {
+      "id": "pbl-1",
+      "name": "PBL 1",
+      "group": "PBL",
+      "algs": [
+        {
+          "alg": "R2 F2 R F R' F2 R U' R"
+        }
+      ]
+    },
+    {
+      "id": "pbl-2",
+      "name": "PBL 2",
+      "group": "PBL",
+      "algs": [
+        {
+          "alg": "R U' R' U' F2 U' R U R' U F2"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+---
+/** Danh sách các bộ thuật toán (T17). */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { LOCALES, localizePath, t, type Locale, type UiKey } from '../../../i18n';
+import { diagramFor, getSets, slugOf } from '../../../lib/algorithms';
+
+export function getStaticPaths() {
+  return LOCALES.map((l) => ({ params: { lang: l.code } }));
+}
+const locale = Astro.params.lang as Locale;
+const sets = await getSets();
+---
+
+<BaseLayout locale={locale} title={t(locale, 'algs.title')} path="algorithms/">
+  <main class="container page">
+    <h1>{t(locale, 'algs.title')}</h1>
+    <p class="lead">{t(locale, 'algs.lead')}</p>
+    <div class="grid">
+      {sets.map((s) => (
+        <a class="card" href={localizePath(locale, `algorithms/${slugOf(s.set)}/`)}>
+          <div class="pic" set:html={diagramFor(s.verify, s.puzzle, s.cases[0].algs[0].alg)} />
+          <h2>{t(locale, `algs.set.${s.set}` as UiKey)}</h2>
+          <p class="muted">
+            {s.cases.length} {t(locale, 'algs.cases')}
+          </p>
+        </a>
+      ))}
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--space-8);
+  }
+  h1 {
+    font-size: var(--text-display);
+  }
+  .lead {
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+    max-width: 60ch;
+    margin-block: var(--space-4) var(--space-8);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--space-4);
+  }
+  .card {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    border: var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-hard);
+    background: var(--color-surface);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .card:hover {
+    transform: translate(-2px, -2px);
+  }
+  .pic {
+    width: 110px;
+  }
+  h2 {
+    font-size: var(--text-xl);
+  }
+  .muted {
+    color: var(--color-text-muted);
+  }
+</style>

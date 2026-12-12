@@ -1,0 +1,150 @@
+---
+/** Trang thử engine cube (T11, T12). Không lập chỉ mục, không vào sitemap. Trang Chơi thật theo M4 làm ở T13. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout locale="en" title="Cube engine" noindex chrome={false}>
+  <main class="wrap">
+    <h1>Cube engine · dev</h1>
+    <div class="bar">
+      <label>
+        Size
+        <select id="size">
+          {[2, 3, 4, 5, 6, 7].map((n) => (
+            <option value={n} selected={n === 3}>
+              {n}×{n}
+            </option>
+          ))}
+        </select>
+      </label>
+      <button id="scramble" type="button">
+        Scramble
+      </button>
+      <button id="reset" type="button">
+        Reset
+      </button>
+      <button id="undo" type="button">
+        Undo
+      </button>
+      <button id="redo" type="button">
+        Redo
+      </button>
+      <button id="share" type="button">
+        State → URL
+      </button>
+      <label>
+        <input id="kb" type="checkbox" checked /> Keyboard (cstimer)
+      </label>
+    </div>
+    <form id="alg" class="bar">
+      <input id="algText" placeholder="R U R' U'" aria-label="Moves" />
+      <button type="submit">Run</button>
+      <span id="error" role="alert"></span>
+    </form>
+    <canvas id="cube" aria-label="3D cube"></canvas>
+    <p id="nogl" hidden>
+      WebGL is not available in this browser.
+    </p>
+    <p>
+      Moves: <code id="log"></code>
+    </p>
+    <p>
+      Status: <b id="status">solved</b> · State: <code id="state"></code>
+    </p>
+  </main>
+</BaseLayout>
+
+<script>
+  import { CubeView, isWebGLAvailable } from '../../cube/view';
+  import { randomMoves } from '../../cube/notation';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const canvas = $<HTMLCanvasElement>('cube');
+  if (!isWebGLAvailable()) {
+    canvas.hidden = true;
+    $('nogl').hidden = false;
+  } else {
+    const view = new CubeView(canvas, { size: 3 });
+    (window as unknown as { __cube: CubeView }).__cube = view;
+    const log: string[] = [];
+    const refresh = () => {
+      $('log').textContent = log.slice(-30).join(' ');
+      $('status').textContent = view.model.isSolved() ? 'solved' : 'scrambled';
+      $('state').textContent = view.busy ? '…' : view.getState();
+    };
+    view.on((e) => {
+      log.push(e.notation);
+      refresh();
+    });
+    const params = new URLSearchParams(location.search);
+    const fromUrl = params.get('state');
+    if (fromUrl) {
+      try {
+        view.setState(fromUrl);
+        $<HTMLSelectElement>('size').value = String(view.size);
+      } catch (err) {
+        $('error').textContent = String(err);
+      }
+    }
+    $('size').addEventListener('change', (e) => {
+      view.setSize(Number((e.target as HTMLSelectElement).value));
+      log.length = 0;
+      refresh();
+    });
+    $('scramble').addEventListener('click', () => {
+      view.applyInstant(randomMoves(view.size, view.size < 4 ? 25 : 20 * view.size - 40));
+      refresh();
+    });
+    $('reset').addEventListener('click', () => {
+      view.reset();
+      log.length = 0;
+      refresh();
+    });
+    $('undo').addEventListener('click', () => view.undo());
+    $('redo').addEventListener('click', () => view.redo());
+    $('share').addEventListener('click', () => {
+      history.replaceState(null, '', `?state=${view.getState()}`);
+    });
+    $<HTMLInputElement>('kb').addEventListener('change', (e) => {
+      view.keyboard = (e.target as HTMLInputElement).checked;
+    });
+    $('alg').addEventListener('submit', (e) => {
+      e.preventDefault();
+      $('error').textContent = '';
+      try {
+        view.move($<HTMLInputElement>('algText').value, 'user');
+      } catch (err) {
+        $('error').textContent = (err as Error).message;
+      }
+    });
+    refresh();
+  }
+</script>
+
+<style>
+  .wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-block: 10px;
+  }
+  canvas {
+    width: 100%;
+    height: min(70vh, 560px);
+    border: var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+  #error {
+    color: var(--color-danger);
+  }
+  code {
+    word-break: break-all;
+  }
+</style>

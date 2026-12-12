@@ -1,0 +1,24 @@
+---
+title: 'Finish the last corners'
+description: 'Move the top corners to their places with one algorithm and finish the 2×2.'
+puzzle: 2x2
+level: beginner
+order: 3
+updatedDate: 2026-12-12
+---
+
+
+The top is yellow, but the corners may be in the wrong places. Look at the sides of the top layer.
+
+## Two corners match on one side
+
+If one side has two matching colours ("headlights"), hold that side at the **back**, then do:
+
+<AlgPlayer alg="R U2 R' U' R U2 L' U R' U' L" size={2} expect="top-oriented" />
+
+## No side matches
+
+Do the algorithm above once from any side. Now one side matches — do the case above.
+Finally turn the top (`U`) until the cube is solved. Congratulations, you solved the 2×2!
+
+> Next: try the [Ortega method](../../2x2-ortega/) to get much faster.

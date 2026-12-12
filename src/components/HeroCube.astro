@@ -1,0 +1,35 @@
+---
+/** Hình khối Rubik 3×3 tĩnh (SVG isometric) cho hero; cube 3D tương tác làm ở T11–T13. */
+const S = 34;
+const cx = 150;
+const cy = 150;
+const P = (x: number, y: number, z: number) =>
+  `${(cx + (x - y) * 0.866 * S).toFixed(1)},${(cy + (x + y) * 0.5 * S - z * S).toFixed(1)}`;
+const colors = ['white', 'yellow', 'red', 'orange', 'blue', 'green'];
+const pick = (n: number) => `var(--cube-${colors[(n * 7 + (n >> 2)) % 6]})`;
+type Cell = { pts: string; fill: string };
+const cells: Cell[] = [];
+let n = 3;
+for (let i = 0; i < 3; i++)
+  for (let j = 0; j < 3; j++) {
+    cells.push({ pts: [P(i, j, 3), P(i + 1, j, 3), P(i + 1, j + 1, 3), P(i, j + 1, 3)].join(' '), fill: pick(n++) });
+    cells.push({ pts: [P(3, i, j), P(3, i + 1, j), P(3, i + 1, j + 1), P(3, i, j + 1)].join(' '), fill: pick(n++) });
+    cells.push({ pts: [P(i, 3, j), P(i + 1, 3, j), P(i + 1, 3, j + 1), P(i, 3, j + 1)].join(' '), fill: pick(n++) });
+  }
+---
+
+<svg viewBox="0 0 300 300" role="img" aria-label="Rubik's Cube" class="hero-cube">
+  <polygon points={[P(0, 0, 3), P(3, 0, 3), P(3, 3, 3), P(0, 3, 3)].join(' ')} fill="var(--cube-core)"></polygon>
+  {cells.map((c) => (
+    <polygon points={c.pts} fill={c.fill} stroke="var(--cube-core)" stroke-width="3" stroke-linejoin="round" />
+  ))}
+</svg>
+
+<style>
+  .hero-cube {
+    width: min(100%, 320px);
+    height: auto;
+    margin-inline: auto;
+    filter: drop-shadow(0 18px 24px rgb(0 0 0 / 0.25));
+  }
+</style>

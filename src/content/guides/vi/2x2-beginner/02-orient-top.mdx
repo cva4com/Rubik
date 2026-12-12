@@ -1,0 +1,30 @@
+---
+title: Làm mặt trên
+description: 'Làm mặt trên cùng một màu với một công thức duy nhất: Sune.'
+puzzle: 2x2
+level: beginner
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: e5676a5c3e24aa17
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-12'
+  model: claude-opus-5-5
+---
+
+
+Lật cube để tầng trắng đã xong nằm ở dưới. Giờ làm cho mặt trên toàn màu vàng.
+
+## Công thức Sune
+
+Đếm số ô vàng ở mặt trên:
+
+- **Một ô vàng ở trên:** cầm cube sao cho góc đó ở vị trí trước-trái, rồi làm Sune.
+- **Không có hoặc có hai ô:** cầm sao cho một ô vàng nằm ở **mặt bên trái** của góc trước-trái, rồi làm Sune.
+
+<AlgPlayer alg="R U R' U R U2 R'" size={2} expect="f2l" />
+
+Sau mỗi lần Sune, nhìn lại mặt trên và lặp lại. Tối đa ba lần Sune là cả mặt trên vàng,
+và tầng dưới vẫn còn nguyên.

@@ -19,7 +19,11 @@ export default defineConfig({
       use: {
         ...devices['Desktop Chrome'],
         // Cho phép dùng Chromium có sẵn trên máy (không tải được trình duyệt của Playwright).
-        launchOptions: process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {},
+        launchOptions: {
+          ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}),
+          // WebGL bằng phần mềm (SwiftShader) cho máy CI không có GPU — cần cho test cube 3D.
+          args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+        },
       },
     },
   ],

@@ -1,0 +1,107 @@
+{
+  "source": "en",
+  "keys": {
+    "site.name": {
+      "hash": "4aea977ebeeec3b2",
+      "machine": true,
+      "reviewed": false
+    },
+    "site.tagline": {
+      "hash": "2f7f0c57c990a2e4",
+      "machine": true,
+      "reviewed": false
+    },
+    "site.description": {
+      "hash": "64c01967c11a3cd9",
+      "machine": true,
+      "reviewed": false
+    },
+    "nav.home": {
+      "hash": "23ce42b5dfb02f0b",
+      "machine": true,
+      "reviewed": false
+    },
+    "nav.guides": {
+      "hash": "f20b27efb1886c68",
+      "machine": true,
+      "reviewed": false
+    },
+    "nav.play": {
+      "hash": "645ee7a2fd5c19d9",
+      "machine": true,
+      "reviewed": false
+    },
+    "nav.timer": {
+      "hash": "bb79d390b3a17219",
+      "machine": true,
+      "reviewed": false
+    },
+    "nav.explore": {
+      "hash": "71c2a4e591de4fb8",
+      "machine": true,
+      "reviewed": false
+    },
+    "nav.shop": {
+      "hash": "8ea1f6e6f68ca05d",
+      "machine": true,
+      "reviewed": false
+    },
+    "lang.label": {
+      "hash": "0f0a086e88b02209",
+      "machine": true,
+      "reviewed": false
+    },
+    "lang.choose": {
+      "hash": "b0e6125cf3d1e858",
+      "machine": true,
+      "reviewed": false
+    },
+    "theme.toggle": {
+      "hash": "ad753b25dc2d8601",
+      "machine": true,
+      "reviewed": false
+    },
+    "content.untranslated": {
+      "hash": "8280a7a32252432c",
+      "machine": true,
+      "reviewed": false
+    },
+    "content.machineTranslated": {
+      "hash": "5514ce67c69988c7",
+      "machine": true,
+      "reviewed": false
+    },
+    "content.outdated": {
+      "hash": "27c4787e116e2f75",
+      "machine": true,
+      "reviewed": false
+    },
+    "placeholder.title": {
+      "hash": "141cf62ed193e2f4",
+      "machine": true,
+      "reviewed": false
+    },
+    "placeholder.body": {
+      "hash": "a9c5071787302f3d",
+      "machine": true,
+      "reviewed": false
+    },
+    "notFound.title": {
+      "hash": "c2e6be85911d7110",
+      "machine": true,
+      "reviewed": false
+    },
+    "notFound.body": {
+      "hash": "ff5a93f1785386b7",
+      "machine": true,
+      "reviewed": false
+    },
+    "notFound.back": {
+      "hash": "498d2d94c259c03a",
+      "machine": true,
+      "reviewed": false
+    }
+  },
+  "model": "claude-opus-5-5",
+  "translatedAt": "2026-12-12"
+}

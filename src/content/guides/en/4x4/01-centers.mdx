@@ -1,0 +1,29 @@
+---
+title: 'Centres'
+description: 'Build the six 2×2 centres — the first step of the reduction method.'
+puzzle: 4x4
+method: reduction
+level: intermediate
+order: 1
+courseTitle: '4×4 (reduction)'
+courseSummary: 'Reduce the 4×4 to a 3×3: centres, edge pairs, then solve it like a 3×3 and fix parity.'
+minutes: 60
+updatedDate: 2026-12-12
+---
+
+
+The **reduction** method turns the 4×4 into a big 3×3: build the centres, pair the edges, then solve it as a 3×3.
+
+On a 4×4 the centres can move, so there is no fixed colour scheme. Remember: white opposite yellow, green opposite blue,
+red opposite orange, and with white on top and green in front, red is on the **right**.
+
+## Build the centres
+
+1. Make the white centre (2×2 block) on one face.
+2. Make the yellow centre on the opposite face.
+3. Build the four side centres. Move pieces between faces with wide moves, then fix the face back:
+
+<AlgPlayer alg="Rw U Rw'" size={4} title="Bring a centre piece up" />
+<AlgPlayer alg="Rw U2 Rw'" size={4} title="Bring a centre piece across" />
+
+> Tip: build each centre as two 1×2 bars, then join the bars.

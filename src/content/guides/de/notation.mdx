@@ -1,0 +1,45 @@
+---
+title: 'Würfelnotation — R, U, F und Co.'
+description: >-
+  Lerne die Buchstaben, mit denen Cuber Züge aufschreiben, damit du jeder
+  Anleitung und jedem Algorithmus folgen kannst.
+puzzle: notation
+level: beginner
+order: 1
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: 81a1a1b351258314
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-12'
+  model: claude-opus-5-5
+---
+
+Bevor du eine Methode lernst, musst du die Züge lesen können. Alle Anleitungen auf Rubik A4 verwenden
+die Standardnotation der World Cube Association (WCA).
+
+## Die sechs Seiten
+
+Halte den Würfel so, dass eine Seite zu dir zeigt. Jede Seite hat einen Buchstaben:
+
+| Buchstabe | Seite  |
+| ------ | ----- |
+| `R`    | Rechts |
+| `L`    | Links  |
+| `U`    | Oben    |
+| `D`    | Unten  |
+| `F`    | Vorne |
+| `B`    | Hinten  |
+
+## So wird gedreht
+
+- Ein Buchstabe allein bedeutet: Drehe diese Seite um **90° im Uhrzeigersinn**, als würdest du direkt auf sie schauen.
+- Ein Buchstabe mit Apostroph, wie `R'`, bedeutet: Drehe sie **gegen den Uhrzeigersinn**.
+- Ein Buchstabe mit einer 2, wie `U2`, bedeutet: Drehe sie **zweimal** (180°).
+
+`R U R' U'` bedeutet also: rechte Seite im Uhrzeigersinn, obere Seite im Uhrzeigersinn, rechte Seite gegen den Uhrzeigersinn,
+obere Seite gegen den Uhrzeigersinn. Probiere es sechsmal an einem gelösten Würfel — er ist danach wieder gelöst!
+
+> Tipp: Halte den Würfel während eines Algorithmus in derselben Position. Wenn sich die vordere Seite
+> mittendrin ändert, passen die Buchstaben nicht mehr.

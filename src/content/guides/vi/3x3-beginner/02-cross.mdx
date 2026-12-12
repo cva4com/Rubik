@@ -1,0 +1,38 @@
+---
+title: Dấu cộng trắng
+description: 'Đặt bốn cạnh trắng quanh tâm trắng, khớp với tâm ở các mặt bên.'
+puzzle: 3x3
+level: beginner
+order: 2
+updatedDate: 2026-12-12T00:00:00.000Z
+i18n:
+  source: en
+  sourceHash: bbac9f2ad16ff102
+  machine: true
+  reviewed: false
+  translatedAt: '2026-12-12'
+  model: claude-opus-5-5
+---
+
+
+Mục tiêu: dấu cộng trắng ở mặt **dưới**, và màu còn lại của mỗi cạnh trắng khớp với tâm bên cạnh.
+Cầm cube với **mặt vàng ở trên**, mặt trắng ở dưới.
+
+## Trường hợp: cạnh trắng nằm ở tầng trên
+
+Xoay mặt trên (`U`) cho tới khi màu ở mặt bên của cạnh nằm ngay trên tâm cùng màu.
+Rồi xoay mặt đó hai lần:
+
+<AlgPlayer alg="F2" setup="F2" expect="solved" />
+
+## Trường hợp: cạnh trắng nằm ở tầng giữa
+
+Xoay mặt bên một lần để đưa cạnh lên tầng trên (không làm hỏng các cạnh đã xếp), rồi làm như trường hợp trên.
+
+<AlgPlayer alg="F'" setup="F" expect="solved" />
+
+## Trường hợp: cạnh trắng ở mặt dưới nhưng sai
+
+Xoay mặt đó hai lần (`F2`) để đưa cạnh lên, rồi làm như trường hợp đầu tiên.
+
+> Mẹo: đừng cố nhớ bước này. Hãy nhìn cạnh trắng di chuyển. Sau vài lần bạn sẽ tự làm được mà không cần công thức.

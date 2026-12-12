@@ -12,18 +12,19 @@
 | U-1 | Engine cube: chuỗi nước đi + chuỗi đảo → về trạng thái giải, cho 2x2–7x7 | Vitest | AC-19, AC-21 |
 | U-2 | Parser ký hiệu WCA: R, U', 2R, Rw, x, y, z, M, E, S, chuỗi sai → báo lỗi | Vitest | AC-19 |
 | U-3 | Xuất / nhập trạng thái dạng chuỗi (URL) giữ nguyên trạng thái | Vitest | AC-22 |
-| U-4 | Kiểm chứng mọi thuật toán trong `content/` (T19) | Vitest | AC-17 |
-| U-5 | Timer: ao5 / ao12 / ao100 với +2, DNF, 2 DNF trong ao5 | Vitest | AC-24 |
-| U-6 | Solver: 100 trạng thái ngẫu nhiên đều giải đúng; trạng thái sai bị từ chối đúng lý do | Vitest | AC-26 |
+| U-4 | Kiểm chứng mọi thuật toán: `src/data/algorithms/*.json` và `<AlgPlayer>` trong MDX (`tests/unit/algorithms.test.ts`) | Vitest | AC-17 |
+| U-5 | Timer: ao5 / ao12 / ao100 với +2, DNF, 2 DNF trong ao5; máy trạng thái inspection; xuất / nhập (`tests/unit/timer.test.ts`) | Vitest | AC-24 |
+| U-6 | Solver: 100 trạng thái ngẫu nhiên đều giải đúng; trạng thái sai bị từ chối đúng lý do (`tests/unit/solver.test.ts`) | Vitest | AC-26 |
 | U-7 | `pickLinks(locale)` cho 18 ngôn ngữ | Vitest | AC-33 |
 | U-8 | Fallback ngôn ngữ: thiếu bản dịch → bản `en` + cờ "chưa dịch" | Vitest | AC-9 |
 | U-9 | `check-translations`: sửa file gốc → báo bản dịch lỗi thời | Vitest | AC-12 |
+| U-10 | Tương phản màu trong `tokens.css`: 17 cặp chữ / nền × 2 theme ≥ 4.5:1 (đã viết ở T6) | Vitest | AC-4 |
 | E-1 | Trang gốc chuyển hướng theo ngôn ngữ trình duyệt (`ja` → `/ja/`, `sv` → `/en/`) | Playwright | AC-7 |
 | E-2 | Đổi ngôn ngữ giữ đúng trang | Playwright | AC-8 |
 | E-3 | Mỗi trang có `lang`, `hreflang` đủ 18 bản | Playwright | AC-10 |
 | E-4 | Chụp ảnh trang chủ 2 theme × 2 khổ, so với ảnh chuẩn | Playwright | AC-3, AC-5, AC-13 |
-| E-5 | Kéo trên 6 mặt ở 3 góc nhìn → đúng nước đi | Playwright | AC-19 |
-| E-6 | Trang Video không tải iframe trước khi bấm | Playwright | AC-30 |
+| E-5 | Kéo trên 6 mặt ở 3 góc nhìn → đúng nước đi (logic kiểm ở `tests/unit/cube-drag.test.ts`; E2E kéo chuột thật, phím tắt, undo/redo, link trạng thái ở `tests/e2e/cube.spec.ts`) | Vitest + Playwright | AC-19, AC-23 |
+| E-6 | Trang Video không tải iframe trước khi bấm; ảnh lightbox; bài báo / RSS; đánh dấu đã học; AlgPlayer; Trainer; kỷ lục (`tests/e2e/content.spec.ts`) + Solver (`tests/e2e/solver.spec.ts`) | Playwright | AC-16, AC-18, AC-26–AC-31 |
 | E-7 | Link affiliate có `rel="sponsored nofollow noopener"` và `target="_blank"` | Playwright | AC-34 |
 | E-8 | Không tồn tại chữ / route Login, Sign in, Đăng nhập (trừ bình luận giscus) | Playwright | AC-2 |
 | L-1 | Lighthouse mobile ≥ 90 × 4 mục cho trang chủ và 1 bài viết | Lighthouse CI | AC-39 |
@@ -54,6 +55,22 @@ Lần test gần nhất: chưa test
 | FE-3 | Chọn theme sáng, tải lại trang → vẫn sáng, không nháy tối (AC-3) | ⬜ Chưa test | | |
 | FE-4 | Kiểm tương phản chữ thường, chữ phụ, nút ở 2 theme bằng công cụ kiểm tra → đạt AA (AC-4) | ⬜ Chưa test | | |
 | FE-5 | Xem trang chủ, Hướng dẫn, Chơi online, Mua sắm ở khổ 360px → không tràn ngang, bấm được mọi nút (AC-5) | ⬜ Chưa test | | |
+| FE-7 | Mở `/Rubik/dev/ui/`: mọi component hiện đúng ở cả 2 theme; 9 dòng chữ (Việt, Trung giản / phồn, Nhật, Hàn, Nga, Hindi, Tamil, Thái) không có ô vuông (AC-4, AC-11) | ⬜ Chưa test | | |
+| FE-8 | Mở `/Rubik/dev/cube/` trên máy thật: xoay bằng chuột, bằng ngón tay (điện thoại), phím I/K/J/F; cảm giác mượt, không giật (AC-19) | ⬜ Chưa test | | |
+| FE-9 | Trên máy tầm trung, `/dev/cube/` 3x3 xoay liên tục đạt ≥ 50 fps (DevTools → Performance hoặc Rendering → FPS meter) (AC-21) | ⬜ Chưa test | | Máy ảo không GPU đo được ~37 fps |
+| FE-10 | `/Rubik/play/` ở 2 theme, desktop + mobile, khớp M4: Scramble → xoay vài nước → giải → hộp "Đã giải!" hiện thời gian, số bước, TPS (AC-20, AC-21) | ⬜ Chưa test | | |
+| FE-11 | Chia sẻ: bấm Chia sẻ → dán link sang tab ẩn danh → đúng trạng thái; trình duyệt tắt WebGL → hiện thông báo, nút mở Timer chạy (AC-22, AC-23) | ⬜ Chưa test | | |
+| FE-12 | `/Rubik/tools/scramble/`: đủ 10 loại puzzle; Pyraminx, Megaminx, Skewb, Square-1 có hình 2D hiển thị đúng; 4×4 lần đầu có thể chậm vài giây (AC-25) | ⬜ Chưa test | | |
+| FE-13 | `/Rubik/timer/` khớp M5: inspection 15s (âm báo 8s, 12s), +2 sau 15s, DNF sau 17s, +2 / DNF / xoá từng lượt, ao5 / ao12 / ao100, nhiều phiên, xuất / nhập JSON và CSV, tải lại vẫn còn dữ liệu; thử trên điện thoại (chạm giữ, thả, chạm dừng) (AC-24) | ⬜ Chưa test | | |
+| FE-14 | `/Rubik/tools/solver/`: tô màu theo cube thật → Giải → phát lời giải về đúng trạng thái giải; lật 1 cạnh / xoay 1 góc / đổi 2 mảnh → báo đúng lỗi (AC-26) | ⬜ Chưa test | | |
+| FE-15 | `/Rubik/algorithms/oll/` (và pll, f2l, cll) khớp M7: hình case đúng, lọc nhóm, chỉ hiện chưa thuộc, Trainer (Space bấm giờ, xem công thức) (AC-27) | ⬜ Chưa test | | |
+| FE-16 | `/Rubik/guides/` khớp M2; một bước hướng dẫn khớp M3: mục lục, AlgPlayer phát / dừng / tua, đánh dấu đã học còn sau khi tải lại (AC-14, AC-16, AC-18) | ⬜ Chưa test | | |
+| FE-17 | Trang có nhiều AlgPlayer (ví dụ `/Rubik/guides/3x3-cfop/03-oll/`, 10 player) cuộn lên xuống vẫn mượt, không mất cube (AC-16) | ⬜ Chưa test | | |
+| FE-18 | `/Rubik/about/` khớp M8; số liệu kỷ lục khớp trang WCA (AC-28) | ⬜ Chưa test | | Lấy từ ruwix / Wikipedia |
+| FE-19 | Bài báo, Blog: danh sách, thẻ, phân trang, chi tiết, bài liên quan; mở RSS bằng trình đọc RSS (AC-29) | ⬜ Chưa test | | |
+| FE-20 | `/Rubik/videos/`: bấm phát từng video — cả 19 video đều phát được trong trang (không báo "không cho phép nhúng") (AC-30, AC-32) | ⬜ Chưa test | | Máy ảo không kiểm được |
+| FE-21 | `/Rubik/gallery/`: lightbox, phím ← →, ảnh tải dạng AVIF / WebP (DevTools → Network) (AC-31) | ⬜ Chưa test | | |
+| ND-9 | Đọc thử bản tiếng Việt của hướng dẫn (29 trang), 20 bài báo / blog; sửa câu chữ rồi chạy `npm run translate -- --lang vi --content --mark-reviewed` (AC-15, AC-32) | ⬜ Chưa test | | |
 | FE-6 | Trang chủ khớp mockup M1b (Giới trẻ) ở 2 theme, desktop và mobile, đủ các khối liệt kê trong AC-13 (AC-13) | ⬜ Chưa test | | Cần test lại (CR-2) |
 
 ### FE / UI — Đa ngôn ngữ
