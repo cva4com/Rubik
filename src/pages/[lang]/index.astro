@@ -1,0 +1,69 @@
+---
+/** Trang chủ tạm cho từng ngôn ngữ (T2). Trang chủ thật theo mockup M1b làm ở T10. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LOCALES, localizePath, t, type Locale } from '../../i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((l) => ({ params: { lang: l.code } }));
+}
+
+const locale = Astro.params.lang as Locale;
+---
+
+<BaseLayout locale={locale}>
+  <main class="placeholder">
+    <h1>{t(locale, 'placeholder.title')}</h1>
+    <p>{t(locale, 'placeholder.body')}</p>
+    <nav aria-label={t(locale, 'lang.choose')}>
+      <h2>{t(locale, 'lang.label')}</h2>
+      <ul>
+        {LOCALES.map((l) => (
+          <li>
+            <a
+              href={localizePath(l.code)}
+              hreflang={l.htmlLang}
+              lang={l.htmlLang}
+              data-locale-link={l.code}
+              aria-current={l.code === locale ? 'page' : undefined}
+            >
+              {l.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </main>
+</BaseLayout>
+
+<script>
+  import { LOCALE_STORAGE_KEY } from '../../i18n/locales';
+
+  // Ghi nhớ ngôn ngữ người xem chủ động chọn (AC-7).
+  document.querySelectorAll<HTMLAnchorElement>('[data-locale-link]').forEach((a) => {
+    a.addEventListener('click', () => {
+      try {
+        localStorage.setItem(LOCALE_STORAGE_KEY, a.dataset.localeLink ?? '');
+      } catch {
+        // bỏ qua khi localStorage bị chặn
+      }
+    });
+  });
+</script>
+
+<style>
+  .placeholder {
+    max-width: 720px;
+    margin: 10vh auto;
+    padding: 0 20px;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding: 0;
+    list-style: none;
+  }
+  a[aria-current='page'] {
+    font-weight: 700;
+  }
+</style>

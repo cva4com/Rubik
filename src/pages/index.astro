@@ -1,0 +1,53 @@
+---
+/**
+ * Trang gốc `/Rubik/`: chuyển tới ngôn ngữ đã chọn trước đó, hoặc ngôn ngữ của trình duyệt,
+ * hoặc tiếng Anh (AC-7). Không có JavaScript thì tự chuyển sang `/en/`.
+ */
+import { LOCALES, localizePath } from '../i18n';
+
+const enUrl = localizePath('en');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Rubik A4</title>
+    <noscript>
+      <meta http-equiv="refresh" content={`0; url=${enUrl}`} />
+    </noscript>
+    {LOCALES.map((l) => (
+      <link rel="alternate" hreflang={l.htmlLang} href={localizePath(l.code)} />
+    ))}
+  </head>
+  <body data-base={import.meta.env.BASE_URL}>
+    <main>
+      <h1>Rubik A4</h1>
+      <ul>
+        {LOCALES.map((l) => (
+          <li>
+            <a href={localizePath(l.code)} hreflang={l.htmlLang} lang={l.htmlLang} data-locale-link={l.code}>
+              {l.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </main>
+    <script>
+      import { LOCALE_STORAGE_KEY, isLocale } from '../i18n/locales';
+      import { matchBrowserLanguage } from '../i18n/detect';
+
+      let saved: string | null = null;
+      try {
+        saved = localStorage.getItem(LOCALE_STORAGE_KEY);
+      } catch {
+        // localStorage có thể bị chặn (chế độ riêng tư); bỏ qua.
+      }
+      const target = isLocale(saved) ? saved : matchBrowserLanguage(navigator.languages ?? [navigator.language]);
+      const base = document.body.dataset.base ?? '/';
+      location.replace(`${base.endsWith('/') ? base : `${base}/`}${target}/`);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+---
+import { alternates, getLocaleInfo, localizePath, t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+  /** Đường dẫn trang không có base và mã ngôn ngữ, ví dụ `guides/3x3/`. */
+  path?: string;
+}
+
+const { locale, title, description, path = '' } = Astro.props;
+const site = Astro.site ?? new URL(Astro.url.origin);
+const fullTitle = title
+  ? `${title} · ${t(locale, 'site.name')}`
+  : `${t(locale, 'site.name')} — ${t(locale, 'site.tagline')}`;
+const metaDescription = description ?? t(locale, 'site.description');
+const links = alternates(path, site);
+const canonical = new URL(localizePath(locale, path), site).href;
+const xDefault = new URL(import.meta.env.BASE_URL, site).href;
+---
+
+<!doctype html>
+<html lang={getLocaleInfo(locale).htmlLang} dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={metaDescription} />
+    <link rel="canonical" href={canonical} />
+    {links.map((l) => (
+      <link rel="alternate" hreflang={l.hreflang} href={l.href} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={xDefault} />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: dark light;
+    font-family: system-ui, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  }
+  body {
+    margin: 0;
+  }
+</style>

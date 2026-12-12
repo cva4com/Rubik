@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup M1 — Trang chủ Rubik A4</title>
+<style>
+:root{--r:14px;--maxw:1200px}
+[data-theme="dark"]{
+  --bg:#0b1220;--bg2:#111a2e;--card:#151f36;--card2:#1b2742;--line:#26334f;
+  --text:#e8edf7;--muted:#9aa8c3;--brand:#ff7a1a;--brand2:#22c3e6;--onbrand:#fff;
+  --hero:radial-gradient(1200px 400px at 80% 30%,#1d3a66 0%,transparent 60%),radial-gradient(700px 300px at 0% 80%,#5a2a0e 0%,transparent 60%),#0d1628;
+  --chip:#1f2b47;--shadow:0 8px 24px rgba(0,0,0,.35);
+  --sec-guide:#ff7a1a;--sec-play:#22c3e6;--sec-about:#a78bfa;--sec-news:#fb923c;--sec-video:#2dd4bf;--sec-blog:#4ade80;--sec-tools:#c084fc;--sec-rec:#f43f5e;--sec-shop:#facc15;
+  --head-bg:transparent;--head-fg:var(--text);
+}
+[data-theme="light"]{
+  --bg:#f3f7fd;--bg2:#ffffff;--card:#ffffff;--card2:#f5f8fe;--line:#dbe4f3;
+  --text:#14213d;--muted:#5b6b88;--brand:#ff6a00;--brand2:#1565ff;--onbrand:#fff;
+  --hero:radial-gradient(900px 380px at 75% 40%,#fff6c9 0%,transparent 60%),linear-gradient(120deg,#dcecff 0%,#eef6ff 45%,#e3f0ff 100%);
+  --chip:#eef3fb;--shadow:0 6px 18px rgba(20,33,61,.08);
+  --sec-guide:#1565ff;--sec-play:#16a34a;--sec-about:#7c3aed;--sec-news:#f97316;--sec-video:#0d9488;--sec-blog:#22a33a;--sec-tools:#7c3aed;--sec-rec:#e11d48;--sec-shop:#d97706;
+  --head-fg:#fff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans",sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}
+/* header */
+.top{background:var(--bg2);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.3px}
+.logo small{display:block;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:1.5px}
+.logo b{color:var(--brand)}
+.search{flex:1;max-width:380px;margin-left:24px;display:flex;align-items:center;gap:8px;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--muted)}
+.spacer{flex:1}
+.online{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:5px 10px}
+.online i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.2)}
+.tag-new{font-size:10px;font-weight:700;color:#fff;background:#8b5cf6;border-radius:4px;padding:1px 4px}
+.iconbtn{display:flex;align-items:center;gap:6px;background:var(--chip);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:7px 10px}
+.nav{border-top:1px solid var(--line)}
+.nav .wrap{display:flex;gap:4px;height:46px;align-items:center;overflow-x:auto}
+.nav a{padding:12px 12px;font-size:14px;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent}
+.nav a.on{color:var(--brand);border-bottom-color:var(--brand)}
+.burger{display:none}
+/* hero */
+.hero{background:var(--hero);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:24px;padding-top:48px;padding-bottom:48px}
+.hero h1{font-size:46px;line-height:1.1;margin:0 0 14px;font-weight:800;letter-spacing:-.5px}
+.hero h1 span{color:var(--brand)}
+.hero p{font-size:17px;color:var(--muted);margin:0 0 24px;max-width:520px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:12px 18px;font-weight:700}
+.btn.p{background:var(--brand);color:var(--onbrand)}
+.btn.s{background:var(--brand2);color:#fff}
+.btn.g{background:transparent;color:var(--text);border:1px solid var(--line)}
+.hero-art{position:relative;height:300px;display:flex;align-items:center;justify-content:center}
+.float{position:absolute;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:10px;padding:6px 10px;font-size:13px;display:flex;gap:6px;align-items:center}
+.stats{display:flex;gap:28px;margin-top:28px;color:var(--muted);font-size:13px}
+.stats b{display:block;color:var(--text);font-size:20px}
+/* sections */
+main .wrap{padding-top:28px;padding-bottom:40px}
+.grid{display:grid;gap:20px}
+.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:2fr 1fr}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--head-bg);color:var(--head-fg)}
+[data-theme="light"] .ph{background:var(--c)}
+[data-theme="dark"] .ph{border-bottom:1px solid var(--line)}
+[data-theme="dark"] .ph .ic{color:var(--c)}
+.ph h2{font-size:17px;margin:0;font-weight:700;flex:1}
+.ph small{display:block;font-size:12px;font-weight:400;opacity:.75}
+.more{font-size:12px;border:1px solid currentColor;border-radius:999px;padding:3px 10px;opacity:.9}
+.pb{padding:16px;flex:1}
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gcard{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.gcard .art{height:92px;display:flex;align-items:center;justify-content:center}
+.gcard b{font-size:14px}.gcard span{font-size:12px;color:var(--muted)}
+.lvl{font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px;align-self:flex-start}
+.lvl.e{background:rgba(34,197,94,.15);color:#16a34a}.lvl.m{background:rgba(234,179,8,.18);color:#b45309}.lvl.h{background:rgba(244,63,94,.15);color:#e11d48}
+.bar{height:5px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#f97316,#facc15)}
+.play{display:grid;grid-template-columns:44px 1fr 90px;gap:10px;align-items:center}
+.ctrl{display:flex;flex-direction:column;gap:8px}
+.ctrl span{width:38px;height:38px;border-radius:50%;background:var(--chip);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:16px}
+.sizes label{display:flex;gap:6px;align-items:center;font-size:14px;margin:4px 0}
+.sizes i{width:14px;height:14px;border-radius:50%;border:2px solid var(--muted)}
+.sizes i.on{border-color:var(--brand2);background:radial-gradient(var(--brand2) 45%,transparent 50%)}
+.note{margin-top:12px;background:var(--chip);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.list{margin:0;padding:0;list-style:none}.list li{padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px;display:flex;gap:8px}.list li:last-child{border:0}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--c);margin-top:8px;flex:none}
+.post{display:flex;gap:12px}
+.thumb{width:132px;height:96px;border-radius:10px;flex:none;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.thumb .play-i{position:absolute;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;display:flex;align-items:center;justify-content:center}
+.thumb .dur{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.75);color:#fff;font-size:11px;padding:1px 5px;border-radius:4px}
+.post b{display:block;font-size:15px;line-height:1.3}.post time,.post em{font-size:12px;color:var(--muted);font-style:normal}
+.post p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.tools{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.tool{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 6px;text-align:center;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.tool .t{font-size:24px}
+.timer{font:700 34px/1 ui-monospace,Consolas,monospace;text-align:center;padding:10px;background:var(--card2);border-radius:10px;border:1px solid var(--line)}
+.scr{font:13px ui-monospace,Consolas,monospace;color:var(--muted);text-align:center;margin:8px 0}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.kpis div{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center;font-size:11px;color:var(--muted)}
+.kpis b{display:block;font-size:16px;color:var(--text)}
+.rec{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rec div{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px}
+.rec b{font-size:22px;color:var(--sec-rec)}.rec span{display:block;font-size:12px;color:var(--muted)}
+.shop{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.prod{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.prod .art{height:84px;display:flex;align-items:center;justify-content:center}
+.prod b{font-size:14px}.prod span{font-size:12px;color:var(--muted)}
+.stores{display:flex;gap:4px;flex-wrap:wrap}
+.store{font-size:11px;border-radius:6px;padding:2px 6px;background:var(--chip);border:1px solid var(--line)}
+.store.first{background:var(--brand);color:#fff;border-color:transparent}
+.disc{font-size:12px;color:var(--muted);margin-top:10px}
+.mark{outline:2px dashed #8b5cf6;outline-offset:3px;border-radius:8px;position:relative}
+.mark::after{content:attr(data-mark);position:absolute;top:-10px;right:-6px;background:#8b5cf6;color:#fff;font-size:10px;font-weight:700;padding:1px 5px;border-radius:4px}
+/* footer */
+footer{background:var(--bg2);border-top:1px solid var(--line);margin-top:10px}
+footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:20px;padding-top:28px;padding-bottom:20px;font-size:13px;color:var(--muted)}
+footer h4{color:var(--text);margin:0 0 8px;font-size:14px}
+footer a{display:block;padding:3px 0}
+.copy{border-top:1px solid var(--line);font-size:12px;color:var(--muted);padding:12px 20px;text-align:center}
+/* mobile */
+@media (max-width:820px){
+  .search,.online .lbl,.nav,.langtxt{display:none}
+  .burger{display:flex}
+  .top .wrap{gap:8px;padding:0 12px}
+  .logo{font-size:17px;white-space:nowrap;gap:6px}.logo small{display:none}
+  .online{padding:4px 8px;white-space:nowrap}
+  .online.mark::after{content:"CHỜ";top:-12px}
+  .iconbtn{padding:6px 8px;white-space:nowrap}
+  .hero-art svg{max-height:200px;width:auto}
+  .hero-art .cube+.cube{display:none!important}
+  .hero-art .float:nth-of-type(1){display:none}
+  .hero .wrap{grid-template-columns:1fr;padding-top:28px;padding-bottom:28px}
+  .hero h1{font-size:32px}.hero-art{height:220px;order:-1}
+  .g3,.g2{grid-template-columns:1fr}
+  .cards4,.shop{grid-template-columns:repeat(2,1fr)}
+  .tools{grid-template-columns:repeat(3,1fr)}
+  footer .wrap{grid-template-columns:1fr 1fr}
+  .stats{gap:18px}
+  .drawer{display:none;position:fixed;inset:64px 0 0 0;background:var(--bg2);z-index:9;padding:16px 20px;overflow:auto}
+  .drawer.open{display:block}
+  .drawer a{display:block;padding:12px 4px;border-bottom:1px solid var(--line)}
+}
+@media (min-width:821px){.drawer{display:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <button class="iconbtn burger" aria-label="Menu" onclick="document.querySelector('.drawer').classList.toggle('open')">☰</button>
+    <a class="logo" href="#"><span class="cube" data-n="3" data-s="34" data-c="wbr"></span><div>Rubik <b>A4</b><small>HỌC · CHƠI · KHÁM PHÁ</small></div></a>
+    <div class="search">🔍 Tìm hướng dẫn, bài viết, video…</div>
+    <div class="spacer"></div>
+    <div class="online mark" data-mark="CHỜ CHỐT" title="Bộ đếm online — phương án chưa chốt (T36)"><i></i>128 <span class="lbl">đang online</span></div>
+    <button class="iconbtn" title="Ngôn ngữ">🌐 <span class="langtxt">Tiếng Việt</span> ▾</button>
+    <button class="iconbtn" id="themeBtn" title="Đổi theme" onclick="toggleTheme()">🌙</button>
+  </div>
+  <nav class="nav"><div class="wrap">
+    <a class="on" href="#">Trang chủ</a><a href="#">Hướng dẫn giải ▾</a><a href="#">Chơi online 3D</a><a href="#">Công cụ ▾</a><a href="#">Giới thiệu Rubik</a><a href="#">Bài báo</a><a href="#">Video</a><a href="#">Ảnh</a><a href="#">Blog</a><a href="#">Mua sắm</a><a href="#">Cộng đồng</a>
+  </div></nav>
+</header>
+<div class="drawer">
+  <a href="#">🏠 Trang chủ</a><a href="#">🎓 Hướng dẫn giải</a><a href="#">🎮 Chơi online 3D</a><a href="#">⏱ Công cụ</a><a href="#">ℹ️ Giới thiệu Rubik</a><a href="#">📰 Bài báo</a><a href="#">▶️ Video</a><a href="#">🖼 Ảnh</a><a href="#">✏️ Blog</a><a href="#">🛒 Mua sắm</a><a href="#">💬 Cộng đồng</a><a href="#">🔍 Tìm kiếm</a>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Học cách giải &amp;<br>chơi <span>Rubik online</span></h1>
+      <p>Hướng dẫn từng bước từ 2x2 đến Megaminx, chơi Rubik 3D ngay trên trình duyệt, bấm giờ, giải bằng Solver và khám phá thế giới speedcubing — miễn phí, không cần đăng nhập.</p>
+      <div class="cta">
+        <a class="btn p" href="#">🎓 Học giải ngay (2x2, 3x3…)</a>
+        <a class="btn s" href="#">🧊 Chơi Rubik 3D</a>
+      </div>
+      <div class="stats"><div><b>9</b>loại cube</div><div><b>200+</b>thuật toán</div><div><b>18</b>ngôn ngữ</div></div>
+    </div>
+    <div class="hero-art">
+      <span class="cube" data-n="3" data-s="230" data-c="ybr"></span>
+      <span class="cube" data-n="2" data-s="110" data-c="wgo" style="position:absolute;right:4%;top:6%"></span>
+      <div class="float" style="left:6%;top:10%">⏱ 00:12.48</div>
+      <div class="float" style="left:2%;bottom:18%">🎓 Học giải ngay</div>
+      <div class="float" style="right:2%;bottom:14%">🏆 Kỷ lục thế giới</div>
+    </div>
+  </div>
+</section>
+
+<main><div class="wrap grid" style="gap:22px">
+
+  <div class="grid g2">
+    <section class="panel" style="--c:var(--sec-guide)">
+      <div class="ph"><span class="ic">🎓</span><h2>Hướng dẫn giải Rubik<small>Từng bước, dễ làm theo</small></h2><a class="more" href="#">Xem tất cả →</a></div>
+      <div class="pb">
+        <div class="cards4">
+          <a class="gcard" href="#"><div class="art"><span class="cube" data-n="2" data-s="78" data-c="wgo"></span></div><b>Rubik 2x2</b><span>Cơ bản · Ortega</span><em class="lvl e">Dễ</em><div class="bar"><i style="width:60%"></i></div></a>
+          <a class="gcard" href="#"><div class="art"><span class="cube" data-n="3" data-s="78" data-c="ybr"></span></div><b>Rubik 3x3</b><span>LBL · CFOP</span><em class="lvl e">Dễ → Khó</em><div class="bar"><i style="width:35%"></i></div></a>
+          <a class="gcard" href="#"><div class="art"><span class="cube" data-n="5" data-s="78" data-c="bwr"></span></div><b>4x4 · 5x5</b><span>Reduction · Parity</span><em class="lvl m">Trung bình</em><div class="bar"><i style="width:0%"></i></div></a>
+          <a class="gcard" href="#"><div class="art"><span class="pyra"></span></div><b>Pyraminx · Megaminx · Skewb · Square-1</b><span>Các loại khác</span><em class="lvl h">Nâng cao</em><div class="bar"><i style="width:0%"></i></div></a>
+        </div>
+        <div class="note">💡 Mới bắt đầu? Đọc <b>&nbsp;Ký hiệu (R, U, F…)&nbsp;</b> trước, rồi tới <b>&nbsp;3x3 cho người mới</b>. Tiến độ học được lưu trên máy bạn.</div>
+      </div>
+    </section>
+
+    <section class="panel" style="--c:var(--sec-play)">
+      <div class="ph"><span class="ic">🎮</span><h2>Chơi Rubik online 3D<small>Xoay bằng chuột, cảm ứng, bàn phím</small></h2><a class="more" href="#">Chơi →</a></div>
+      <div class="pb">
+        <div class="play">
+          <div class="ctrl"><span title="Xáo trộn">🔀</span><span title="Hoàn tác">↶</span><span title="Toàn màn hình">⛶</span></div>
+          <div style="display:flex;justify-content:center"><span class="cube" data-n="3" data-s="150" data-c="mix"></span></div>
+          <div class="sizes"><label><i></i>2x2</label><label><i class="on"></i>3x3</label><label><i></i>4x4</label><label><i></i>5x5</label><label><i></i>6x6</label><label><i></i>7x7</label></div>
+        </div>
+        <div class="note">🏆 Giải xong cube trong trình duyệt và chia sẻ trạng thái bằng một đường link!</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="grid g3">
+    <section class="panel" style="--c:var(--sec-tools)">
+      <div class="ph"><span class="ic">⏱</span><h2>Bộ đếm giờ<small>Speedcubing Timer</small></h2><a class="more" href="#">Mở →</a></div>
+      <div class="pb">
+        <div class="scr">R U2 R' U' F2 L D' B2 U L2 F' R2 …</div>
+        <div class="timer">0:12.48</div>
+        <div class="kpis"><div><b>13.92</b>ao5</div><div><b>14.31</b>ao12</div><div><b>11.07</b>tốt nhất</div></div>
+        <div class="note">💾 Thành tích lưu trên máy bạn, xuất được ra file.</div>
+      </div>
+    </section>
+    <section class="panel" style="--c:var(--sec-tools)">
+      <div class="ph"><span class="ic">🧰</span><h2>Công cụ hữu ích</h2><a class="more" href="#">Xem →</a></div>
+      <div class="pb">
+        <div class="tools" style="grid-template-columns:repeat(3,1fr)">
+          <a class="tool" href="#"><span class="t">🧩</span>Solver 3x3</a>
+          <a class="tool" href="#"><span class="t">🔀</span>Scramble</a>
+          <a class="tool" href="#"><span class="t">📚</span>Thuật toán</a>
+          <a class="tool" href="#"><span class="t">🎯</span>Trainer OLL/PLL</a>
+          <a class="tool" href="#"><span class="t">🎨</span>Hình đẹp (Pattern)</a>
+          <a class="tool" href="#"><span class="t">📖</span>Ký hiệu</a>
+        </div>
+      </div>
+    </section>
+    <section class="panel" style="--c:var(--sec-about)">
+      <div class="ph"><span class="ic">ℹ️</span><h2>Giới thiệu về Rubik</h2><a class="more" href="#">Xem thêm →</a></div>
+      <div class="pb">
+        <ul class="list">
+          <li><span class="dot"></span>Lịch sử &amp; tác giả Ernő Rubik (1974)</li>
+          <li><span class="dot"></span>Các loại cube: NxN, Pyraminx, Megaminx…</li>
+          <li><span class="dot"></span>Speedcubing là gì?</li>
+          <li><span class="dot"></span>Giải đấu WCA gần bạn</li>
+          <li><span class="dot"></span>Sự thật thú vị: 43 tỷ tỷ trạng thái</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <div class="grid g3">
+    <section class="panel" style="--c:var(--sec-news)">
+      <div class="ph"><span class="ic">📰</span><h2>Bài báo mới</h2><a class="more" href="#">Xem tất cả →</a></div>
+      <div class="pb"><div class="post">
+        <div class="thumb" style="background:linear-gradient(135deg,#3b2f1c,#8a6a3a)"><span class="cube" data-n="3" data-s="70" data-c="ybr"></span></div>
+        <div><b>Lịch sử Rubik: từ món đồ chơi dạy học đến hiện tượng toàn cầu</b><time>📅 10/12/2026 · 6 phút đọc</time><p>Ernő Rubik tạo khối lập phương đầu tiên năm 1974 để dạy sinh viên về không gian ba chiều…</p></div>
+      </div></div>
+    </section>
+    <section class="panel" style="--c:var(--sec-video)">
+      <div class="ph"><span class="ic">▶️</span><h2>Video nổi bật</h2><a class="more" href="#">Xem tất cả →</a></div>
+      <div class="pb"><div class="post">
+        <div class="thumb" style="background:linear-gradient(135deg,#1f3b4d,#3e7a8c)"><span class="cube" data-n="3" data-s="70" data-c="mix"></span><span class="play-i">▶</span><span class="dur">12:34</span></div>
+        <div><b>5 kỹ thuật F2L giúp giảm thời gian giải 3x3</b><em>👁 Nhúng từ YouTube · chỉ tải khi bấm</em></div>
+      </div></div>
+    </section>
+    <section class="panel" style="--c:var(--sec-blog)">
+      <div class="ph"><span class="ic">✏️</span><h2>Từ Blog</h2><a class="more" href="#">Xem tất cả →</a></div>
+      <div class="pb"><div class="post">
+        <div class="thumb" style="background:linear-gradient(135deg,#3a3122,#7d6a49)"><span class="cube" data-n="4" data-s="64" data-c="wgo"></span></div>
+        <div><b>Cách bảo dưỡng và bôi trơn cube cho người mới</b><time>📅 08/12/2026 · 4 phút đọc</time><p>Dầu silicon loại nào, bôi bao nhiêu, bao lâu một lần…</p></div>
+      </div></div>
+    </section>
+  </div>
+
+  <div class="grid g2">
+    <section class="panel" style="--c:var(--sec-shop)">
+      <div class="ph"><span class="ic">🛒</span><h2>Mua sắm<small>Link tới cửa hàng bên thứ 3, ưu tiên khu vực của bạn</small></h2><a class="more" href="#">Xem tất cả →</a></div>
+      <div class="pb">
+        <div class="shop">
+          <div class="prod"><div class="art"><span class="cube" data-n="3" data-s="70" data-c="ybr"></span></div><b>Cube 3x3 nam châm</b><span>Cho người mới · Speedcube</span><div class="stores"><span class="store first">Shopee</span><span class="store">Lazada</span><span class="store">Tiki</span><span class="store">+3</span></div></div>
+          <div class="prod"><div class="art"><span class="cube" data-n="2" data-s="62" data-c="wgo"></span></div><b>Cube 2x2 nam châm</b><span>Nhỏ gọn</span><div class="stores"><span class="store first">Shopee</span><span class="store">AliExpress</span><span class="store">+2</span></div></div>
+          <div class="prod"><div class="art"><span class="cube" data-n="4" data-s="70" data-c="bwr"></span></div><b>Cube 4x4</b><span>Luyện parity</span><div class="stores"><span class="store first">Lazada</span><span class="store">Temu</span><span class="store">+2</span></div></div>
+          <div class="prod"><div class="art" style="font-size:44px">⏲️</div><b>Bộ bấm giờ &amp; thảm</b><span>Phụ kiện thi đấu</span><div class="stores"><span class="store first">Tiki</span><span class="store">Shop chuyên Rubik</span></div></div>
+        </div>
+        <div class="disc">ℹ️ Một số link là link tiếp thị liên kết (affiliate): Rubik A4 có thể nhận hoa hồng khi bạn mua, giá của bạn không đổi. Rubik A4 không bán hàng trực tiếp.</div>
+      </div>
+    </section>
+    <section class="panel" style="--c:var(--sec-rec)">
+      <div class="ph"><span class="ic">🏆</span><h2>Kỷ lục thế giới<small>Nguồn: WCA · cập nhật 01/12/2026</small></h2><a class="more" href="#">Xem →</a></div>
+      <div class="pb">
+        <div class="rec" style="grid-template-columns:1fr 1fr">
+          <div><b>3,05s</b><span>3x3 đơn</span></div>
+          <div><b>0,39s</b><span>2x2 đơn</span></div>
+          <div><b>15,71s</b><span>4x4 đơn</span></div>
+          <div><b>0,73s</b><span>Pyraminx</span></div>
+        </div>
+        <div class="note" style="font-size:12px">⚠️ Số liệu mẫu cho mockup — giá trị thật lấy từ WCA ở T23.</div>
+      </div>
+    </section>
+  </div>
+
+</div></main>
+
+<footer>
+  <div class="wrap">
+    <div><a class="logo" href="#"><span class="cube" data-n="3" data-s="30" data-c="wbr"></span><div>Rubik <b>A4</b><small>HỌC · CHƠI · KHÁM PHÁ</small></div></a><p>Trang web học và chơi Rubik miễn phí, mã nguồn trên GitHub. Không cần đăng nhập.</p><p>🌐 18 ngôn ngữ · ☀️/🌙 2 theme</p></div>
+    <div><h4>Học &amp; chơi</h4><a href="#">Hướng dẫn giải</a><a href="#">Chơi online 3D</a><a href="#">Bộ đếm giờ</a><a href="#">Solver 3x3</a><a href="#">Thuật toán</a></div>
+    <div><h4>Khám phá</h4><a href="#">Giới thiệu Rubik</a><a href="#">Bài báo</a><a href="#">Video</a><a href="#">Ảnh</a><a href="#">Blog</a><a href="#">Cộng đồng (GitHub Discussions)</a></div>
+    <div><h4>Thông tin</h4><a href="#">Chính sách riêng tư</a><a href="#">Điều khoản</a><a href="#">Công bố affiliate</a><a href="#">Liên hệ</a><a href="#">Sơ đồ trang</a></div>
+  </div>
+  <div class="copy">© 2026 Rubik A4 · "Rubik's Cube" là nhãn hiệu của chủ sở hữu tương ứng; Rubik A4 không liên kết với chủ sở hữu nhãn hiệu.</div>
+</footer>
+
+<script>
+const COLORS={w:'#f5f7fa',y:'#ffd500',r:'#e8222e',o:'#ff7f11',b:'#1565ff',g:'#16b84a'};
+function face(n,c,mix,seed){const a=[];for(let i=0;i<n*n;i++){if(mix){seed=(seed*9301+49297)%233280;a.push('wyrobg'[seed%6]);}else a.push(c);}return a;}
+function cubeSVG(n,size,spec){
+  const mix=spec==='mix';const [t,l,r]=mix?['w','g','r']:spec.split('');
+  const s=100,h=s*0.5;let seed=n*7+3;
+  const top=face(n,t,mix,seed),left=face(n,l,mix,seed+11),right=face(n,r,mix,seed+29);
+  const P=(x,y)=>x.toFixed(2)+','+y.toFixed(2);
+  let out='';const gap=0.08;
+  // top face: origin (100,0); u-axis (s,h)/n, v-axis (-s,h)/n
+  function quad(ox,oy,ux,uy,vx,vy,cols){
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+      const a=i+gap,b=j+gap,c=i+1-gap,d=j+1-gap;
+      const pts=[[a,b],[c,b],[c,d],[a,d]].map(([p,q])=>P(ox+ux*p/n+vx*q/n,oy+uy*p/n+vy*q/n)).join(' ');
+      out+=`<polygon points="${pts}" fill="${COLORS[cols[j*n+i]]}" stroke="#0b0f17" stroke-width="1.2" stroke-linejoin="round"/>`;
+    }
+  }
+  out+=`<polygon points="${P(100,0)} ${P(200,50)} ${P(200,165)} ${P(100,215)} ${P(0,165)} ${P(0,50)}" fill="#0b0f17"/>`;
+  quad(100,0, s,h, -s,h, top);
+  quad(0,50, s,h, 0,115, left);
+  quad(100,100, s,-h, 0,115, right);
+  return `<svg viewBox="-6 -6 212 228" width="${size}" height="${size*228/212}" aria-hidden="true"><g>${out}</g><polygon points="${P(100,0)} ${P(200,50)} ${P(100,100)} ${P(0,50)}" fill="url(#sh)" opacity=".0"/></svg>`;
+}
+document.querySelectorAll('.cube').forEach(el=>{el.innerHTML=cubeSVG(+el.dataset.n,+el.dataset.s,el.dataset.c);el.style.display='inline-flex';el.style.filter='drop-shadow(0 10px 14px rgba(0,0,0,.35))';});
+document.querySelectorAll('.pyra').forEach(el=>{el.innerHTML=`<svg viewBox="0 0 120 100" width="96" height="80"><polygon points="60,4 116,96 4,96" fill="#0b0f17"/>${[[60,10,82,48,38,48,'#16b84a'],[38,52,60,52,49,70,'#1565ff'],[60,52,82,52,71,70,'#16b84a'],[16,90,38,52,60,90,'#e8222e'],[60,90,82,52,104,90,'#ffd500'],[38,56,49,72,27,72,'#16b84a']].map(p=>`<polygon points="${p[0]},${p[1]} ${p[2]},${p[3]} ${p[4]},${p[5]}" fill="${p[6]}" stroke="#0b0f17" stroke-width="2"/>`).join('')}</svg>`;});
+function toggleTheme(){const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';document.getElementById('themeBtn').textContent=r.dataset.theme==='dark'?'🌙':'☀️';}
+const q=new URLSearchParams(location.search).get('theme');if(q){document.documentElement.dataset.theme=q;document.getElementById('themeBtn').textContent=q==='dark'?'🌙':'☀️';}
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "site.name": "Rubik A4",
+  "site.tagline": "Học · Chơi · Khám phá",
+  "site.description": "Học giải Rubik từng bước, chơi Rubik 3D ngay trên trình duyệt, bấm giờ và khám phá thế giới speedcubing. Miễn phí, không cần đăng nhập.",
+  "nav.home": "Trang chủ",
+  "nav.guides": "Học giải",
+  "nav.play": "Chơi 3D",
+  "nav.timer": "Bấm giờ",
+  "nav.explore": "Khám phá",
+  "nav.shop": "Mua sắm",
+  "lang.label": "Ngôn ngữ",
+  "lang.choose": "Chọn ngôn ngữ của bạn",
+  "theme.toggle": "Chuyển theme sáng / tối",
+  "content.untranslated": "Trang này chưa được dịch sang ngôn ngữ của bạn. Bạn đang đọc bản tiếng Anh.",
+  "content.machineTranslated": "Trang này do AI dịch và có thể có lỗi.",
+  "content.outdated": "Bản gốc đã được cập nhật; bản dịch này có thể chưa mới nhất.",
+  "placeholder.title": "Rubik A4 sắp ra mắt",
+  "placeholder.body": "Hướng dẫn từng bước, Rubik 3D trên trình duyệt và bộ bấm giờ chuẩn WCA đang được xây dựng.",
+  "notFound.title": "Không tìm thấy trang",
+  "notFound.body": "Trang bạn tìm không tồn tại hoặc đã được chuyển đi.",
+  "notFound.back": "Về trang chủ"
+}

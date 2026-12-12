@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup M1c — Trang chủ Rubik A4 (Trẻ em)</title>
+<style>
+[data-theme="light"]{--bg:#fff8ec;--bg2:#ffffff;--card:#ffffff;--line:#f1e3c8;--text:#2b2540;--muted:#6f6787;--sky:linear-gradient(180deg,#bde7ff 0%,#e3f5ff 55%,#fff8ec 100%);--c1:#ff5d5d;--c2:#ffb020;--c3:#3cc46a;--c4:#3b8bff;--c5:#a35cff;--c6:#ff7ac6;--btnink:#fff;--sh:0 6px 0 rgba(43,37,64,.12)}
+[data-theme="dark"]{--bg:#1b1840;--bg2:#221f52;--card:#2a2662;--line:#3b367d;--text:#fdf7ff;--muted:#c9c2ea;--sky:radial-gradient(2px 2px at 10% 20%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 30% 60%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 70% 25%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 85% 55%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 50% 15%,#fff 50%,transparent 51%),linear-gradient(180deg,#120f33 0%,#2a2470 70%,#1b1840 100%);--c1:#ff7676;--c2:#ffc24d;--c3:#4fdc80;--c4:#6aa8ff;--c5:#bb86ff;--c6:#ff94d4;--btnink:#1b1840;--sh:0 6px 0 rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 "Nunito","Baloo 2","Trebuchet MS","Segoe UI Rounded","Segoe UI",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.top{background:var(--bg2);border-bottom:4px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:76px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:26px}
+.logo .a4{display:inline-block;background:var(--c2);color:#2b2540;border-radius:12px;padding:0 8px;transform:rotate(-6deg)}
+.sp{flex:1}
+.pill{display:flex;align-items:center;gap:6px;border-radius:999px;padding:10px 16px;font-weight:800;background:var(--card);border:3px solid var(--line);font-size:15px;white-space:nowrap}
+.mark{outline:3px dashed var(--c5);outline-offset:3px;position:relative}
+.mark::after{content:attr(data-mark);position:absolute;top:-12px;right:-6px;background:var(--c5);color:#fff;font-size:10px;font-weight:800;padding:1px 5px;border-radius:5px}
+.navk{display:flex;gap:12px;justify-content:center;padding:14px 0;flex-wrap:wrap}
+.navk a{display:flex;flex-direction:column;align-items:center;gap:4px;width:96px;padding:10px 6px;border-radius:20px;background:var(--card);border:3px solid var(--line);font-weight:800;font-size:14px;box-shadow:var(--sh)}
+.navk a span{font-size:30px;line-height:1}
+.navk a.on{background:var(--c4);color:#fff;border-color:transparent}
+/* hero */
+.hero{background:var(--sky);padding:34px 0 40px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.bubble{display:inline-block;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:8px 16px;font-weight:800;color:var(--c4);position:relative;margin-bottom:12px}
+h1{font-size:54px;line-height:1.08;margin:0 0 14px;font-weight:900}
+h1 .r{color:var(--c1)}h1 .o{color:var(--c2)}h1 .g{color:var(--c3)}h1 .b{color:var(--c4)}
+.lead{font-size:20px;color:var(--muted);margin:0 0 22px}
+.bigbtns{display:flex;gap:14px;flex-wrap:wrap}
+.kbtn{display:inline-flex;align-items:center;gap:10px;border-radius:24px;padding:16px 24px;font-weight:900;font-size:20px;color:#20193d;box-shadow:0 7px 0 rgba(0,0,0,.18)}
+.kbtn.g{background:var(--c3)}.kbtn.b{background:var(--c4)}
+.mascot{display:flex;justify-content:center;position:relative}
+.say{z-index:2;position:absolute;top:0;right:4%;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:10px 14px;font-weight:800;font-size:16px;max-width:200px}
+.cloud{position:absolute;background:#fff;border-radius:999px;opacity:.8}
+[data-theme="dark"] .cloud{display:none}
+[data-theme="dark"] .mascot svg{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 14px rgba(255,255,255,.35))}
+/* path */
+section.blk{padding:30px 0 6px}
+.h2{display:flex;align-items:center;gap:10px;font-size:30px;font-weight:900;margin:0 0 16px}
+.h2 small{font-size:16px;color:var(--muted);font-weight:700}
+.path{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative}
+.step{background:var(--card);border:3px solid var(--line);border-radius:26px;padding:16px 12px;text-align:center;box-shadow:var(--sh);position:relative}
+.step .n{position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:36px;height:36px;border-radius:50%;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;border:3px solid var(--bg)}
+.step .art{height:90px;display:flex;align-items:center;justify-content:center;margin-top:8px}
+.step b{display:block;font-size:17px}.step small{color:var(--muted);font-weight:700}
+.stars{color:var(--c2);font-size:18px;letter-spacing:2px}
+.lock{opacity:.55}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.kc{border-radius:28px;padding:20px;color:#20193d;position:relative;overflow:hidden;box-shadow:0 7px 0 rgba(0,0,0,.15);min-height:220px;display:flex;flex-direction:column;gap:8px}
+.kc h3{margin:0;font-size:24px;font-weight:900}
+.kc p{margin:0;font-weight:700;opacity:.95}
+.kc .art{margin-top:auto;display:flex;justify-content:flex-end;align-items:flex-end;gap:8px}
+.kc .go{align-self:flex-start;background:#fff;color:#2b2540;border-radius:999px;padding:8px 14px;font-weight:900;font-size:15px}
+.timer{font:900 42px/1 ui-monospace,Consolas,monospace}
+.read{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rc{background:var(--card);border:3px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--sh)}
+.rc .th{height:130px;display:flex;align-items:center;justify-content:center;position:relative}
+.rc .th .pl{position:absolute;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.95);color:#ff4d4d;font-size:24px;display:flex;align-items:center;justify-content:center}
+.rc .bd{padding:12px 16px}
+.rc b{font-size:18px;display:block;line-height:1.3}.rc small{color:var(--muted);font-weight:700}
+.badge{display:inline-block;font-size:12px;font-weight:900;border-radius:999px;padding:2px 10px;color:#fff;margin-bottom:6px}
+.fun{background:var(--card);border:3px dashed var(--c2);border-radius:26px;padding:18px 22px;display:flex;gap:16px;align-items:center;font-weight:800;font-size:18px}
+.fun .big{font-size:44px}
+.parents{background:var(--card);border:3px solid var(--line);border-radius:26px;padding:18px 22px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center}
+.parents b{font-size:20px}.parents p{margin:4px 0 0;color:var(--muted);font-weight:700;font-size:15px}
+.stores{display:flex;gap:6px;flex-wrap:wrap}.stores span{font-size:13px;font-weight:800;border-radius:999px;padding:4px 10px;background:var(--bg);border:2px solid var(--line)}
+footer{margin-top:34px;background:var(--bg2);border-top:4px solid var(--line);padding:24px 0;font-weight:700;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{margin-right:14px}
+@media (max-width:860px){
+  .hide-m{display:none}
+  .top .wrap{height:64px;padding:0 12px;gap:8px}.logo{font-size:21px}.pill{padding:8px 10px}
+  .navk{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding:12px 12px}
+  .navk a{flex:none;width:84px}
+  .hero .wrap{grid-template-columns:1fr}
+  h1{font-size:38px}.lead{font-size:18px}
+  .mascot{order:-1}.mascot svg{width:220px;height:auto}.say{font-size:14px;max-width:150px}
+  .path{grid-template-columns:repeat(2,1fr);row-gap:26px}
+  .h2{font-size:24px;flex-wrap:wrap;gap:4px 8px}.h2 small{font-size:14px}
+  .mascot{justify-content:flex-start}.say{right:0;top:10px}
+  .cards,.read{grid-template-columns:1fr}
+  .parents{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#"><span class="cube" data-n="3" data-s="38" data-c="wbr"></span>Rubik <span class="a4">A4</span></a>
+  <div class="sp"></div>
+  <div class="pill mark" data-mark="CHỜ CHỐT">🟢 128<span class="hide-m">&nbsp;bạn đang chơi</span></div>
+  <div class="pill hide-m">🔍 Tìm</div>
+  <div class="pill">🌐<span class="hide-m">&nbsp;Tiếng Việt</span></div>
+  <button class="pill" id="themeBtn" onclick="toggleTheme()">☀️</button>
+</div></header>
+<nav class="wrap navk">
+  <a class="on" href="#"><span>🏠</span>Trang chủ</a><a href="#"><span>🎓</span>Học giải</a><a href="#"><span>🎮</span>Chơi 3D</a><a href="#"><span>⏱️</span>Bấm giờ</a><a href="#"><span>📺</span>Video</a><a href="#"><span>📖</span>Truyện &amp; bài</a><a href="#"><span>🖼️</span>Ảnh</a><a href="#"><span>🛍️</span>Mua cube</a>
+</nav>
+
+<section class="hero">
+  <div class="cloud" style="width:140px;height:44px;left:6%;top:30px"></div>
+  <div class="cloud" style="width:100px;height:34px;left:46%;top:70px"></div>
+  <div class="wrap">
+    <div>
+      <div class="bubble">👋 Chào bạn nhỏ!</div>
+      <h1>Cùng <span class="r">học</span>, <span class="o">chơi</span> và <span class="g">giải</span> <span class="b">Rubik</span> nào!</h1>
+      <p class="lead">Từng bước thật dễ, có hình động minh họa. Giải xong được nhận ⭐ — không cần đăng nhập!</p>
+      <div class="bigbtns"><a class="kbtn g" href="#">🎓 Bắt đầu học</a><a class="kbtn b" href="#">🎮 Chơi ngay</a></div>
+    </div>
+    <div class="mascot">
+      <div class="say">Tớ là <b>Bé Cu</b>! Mình giải cube cùng nhau nhé 🎉</div>
+      <svg viewBox="0 0 300 300" width="320" height="320" aria-label="Linh vật Bé Cu">
+        <ellipse cx="150" cy="282" rx="90" ry="12" fill="rgba(0,0,0,.12)"/>
+        <path d="M70 170 q-40 -10 -46 -50" stroke="#2b2540" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <circle cx="24" cy="116" r="14" fill="#fff" stroke="#2b2540" stroke-width="6"/>
+        <path d="M230 170 q40 10 42 50" stroke="#2b2540" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <circle cx="272" cy="224" r="14" fill="#fff" stroke="#2b2540" stroke-width="6"/>
+        <path d="M120 250 v24 M180 250 v24" stroke="#2b2540" stroke-width="10" stroke-linecap="round"/>
+        <rect x="60" y="60" width="180" height="195" rx="36" fill="#2b2540"/>
+        <g>
+          <rect x="74" y="74" width="48" height="52" rx="12" fill="#ffd500"/><rect x="126" y="74" width="48" height="52" rx="12" fill="#ffd500"/><rect x="178" y="74" width="48" height="52" rx="12" fill="#ff7f11"/>
+          <rect x="74" y="130" width="48" height="52" rx="12" fill="#ffd500"/><rect x="126" y="130" width="48" height="52" rx="12" fill="#ffd500"/><rect x="178" y="130" width="48" height="52" rx="12" fill="#ffd500"/>
+          <rect x="74" y="186" width="48" height="56" rx="12" fill="#16b84a"/><rect x="126" y="186" width="48" height="56" rx="12" fill="#ffd500"/><rect x="178" y="186" width="48" height="56" rx="12" fill="#1565ff"/>
+        </g>
+        <ellipse cx="118" cy="148" rx="16" ry="20" fill="#fff"/><ellipse cx="182" cy="148" rx="16" ry="20" fill="#fff"/>
+        <circle cx="122" cy="152" r="9" fill="#2b2540"/><circle cx="186" cy="152" r="9" fill="#2b2540"/>
+        <circle cx="125" cy="148" r="3" fill="#fff"/><circle cx="189" cy="148" r="3" fill="#fff"/>
+        <path d="M128 196 q22 22 44 0" stroke="#2b2540" stroke-width="8" fill="#ff5d7a" stroke-linecap="round"/>
+        <circle cx="96" cy="182" r="9" fill="#ff9db0" opacity=".8"/><circle cx="204" cy="182" r="9" fill="#ff9db0" opacity=".8"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="blk">
+    <h2 class="h2">🗺️ Hành trình giải 3x3 <small>· 5 chặng, mỗi chặng khoảng 10 phút</small></h2>
+    <div class="path">
+      <a class="step" href="#"><span class="n" style="background:var(--c1)">1</span><div class="art"><span class="cube" data-n="3" data-s="70" data-c="wgo"></span></div><b>Làm quen ký hiệu</b><small>R, U, F là gì?</small><div class="stars">⭐⭐⭐</div></a>
+      <a class="step" href="#"><span class="n" style="background:var(--c2)">2</span><div class="art"><span class="cube" data-n="3" data-s="70" data-c="wbr"></span></div><b>Dấu cộng trắng</b><small>Bước đầu tiên</small><div class="stars">⭐⭐☆</div></a>
+      <a class="step" href="#"><span class="n" style="background:var(--c3)">3</span><div class="art"><span class="cube" data-n="3" data-s="70" data-c="mix"></span></div><b>Tầng 1 &amp; tầng 2</b><small>Đang học</small><div class="stars">☆☆☆</div></a>
+      <a class="step lock" href="#"><span class="n" style="background:var(--c4)">4</span><div class="art"><span class="cube" data-n="3" data-s="70" data-c="ybr"></span></div><b>Mặt vàng</b><small>🔒 Mở sau chặng 3</small><div class="stars">☆☆☆</div></a>
+      <a class="step lock" href="#"><span class="n" style="background:var(--c5)">5</span><div class="art" style="font-size:56px">🏆</div><b>Giải xong!</b><small>🔒 Nhận cúp</small><div class="stars">☆☆☆</div></a>
+    </div>
+  </section>
+
+  <section class="blk">
+    <h2 class="h2">🎈 Chơi gì hôm nay?</h2>
+    <div class="cards">
+      <a class="kc" href="#" style="background:var(--c4)"><h3>🎮 Xoay Rubik 3D</h3><p>Kéo bằng tay hoặc chuột để xoay. Chọn cube 2x2 cho dễ nhé!</p><span class="go">Chơi ngay →</span><div class="art"><span class="cube" data-n="2" data-s="80" data-c="wgo"></span><span class="cube" data-n="3" data-s="110" data-c="mix"></span></div></a>
+      <a class="kc" href="#" style="background:var(--c3)"><h3>⏱️ Thử thách bấm giờ</h3><p>Bạn giải nhanh cỡ nào? Kết quả lưu trên máy của bạn.</p><div class="timer">0:45.20</div><span class="go">Bấm giờ →</span></a>
+      <a class="kc" href="#" style="background:var(--c6)"><h3>🎨 Xếp hình đẹp</h3><p>Làm bàn cờ, bông hoa, chữ thập trên mặt cube!</p><span class="go">Xem hình →</span><div class="art"><span class="cube" data-n="3" data-s="100" data-c="mix"></span></div></a>
+    </div>
+  </section>
+
+  <section class="blk">
+    <h2 class="h2">📚 Xem &amp; đọc</h2>
+    <div class="read">
+      <a class="rc" href="#"><div class="th" style="background:linear-gradient(135deg,#ffe08a,#ffb020)"><span class="cube" data-n="3" data-s="90" data-c="ybr"></span><span class="pl">▶</span></div><div class="bd"><span class="badge" style="background:var(--c1)">VIDEO</span><b>Giải Rubik 3x3 cho bé — phần 1</b><small>8 phút · có phụ đề</small></div></a>
+      <a class="rc" href="#"><div class="th" style="background:linear-gradient(135deg,#c9b4ff,#7c5cff)"><span class="cube" data-n="3" data-s="90" data-c="wbr"></span></div><div class="bd"><span class="badge" style="background:var(--c5)">CÂU CHUYỆN</span><b>Chú Ernő và khối lập phương kỳ diệu</b><small>3 phút đọc</small></div></a>
+      <a class="rc" href="#"><div class="th" style="background:linear-gradient(135deg,#a8f0c0,#3cc46a)"><span class="cube" data-n="2" data-s="80" data-c="wgo"></span></div><div class="bd"><span class="badge" style="background:var(--c3)">MẸO</span><b>5 mẹo giữ cube luôn trơn và bền</b><small>Blog · 2 phút đọc</small></div></a>
+    </div>
+  </section>
+
+  <section class="blk">
+    <div class="fun"><span class="big">🤯</span><div>Bạn có biết? Một khối Rubik 3x3 có hơn <b style="color:var(--c1)">43 tỷ tỷ</b> cách xáo trộn khác nhau, nhưng luôn giải được trong <b style="color:var(--c4)">20 bước</b> hoặc ít hơn!</div></div>
+  </section>
+
+  <section class="blk">
+    <div class="parents">
+      <span style="font-size:44px">👨‍👩‍👧</span>
+      <div><b>Góc ba mẹ — Mua cube cho bé</b><p>Link tới cửa hàng bên thứ 3 (có link affiliate, giá không đổi). Gợi ý cube nhẹ, xoay êm, hợp tay trẻ nhỏ.</p><div class="stores" style="margin-top:8px"><span>Shopee ↗</span><span>Lazada ↗</span><span>Tiki ↗</span><span>Shop chuyên Rubik ↗</span></div></div>
+      <a class="kbtn b" href="#" style="font-size:16px;padding:12px 18px">Xem gợi ý →</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <div><span class="logo" style="font-size:20px">Rubik <span class="a4">A4</span></span><div>Học vui · Chơi vui · Không cần đăng nhập</div></div>
+  <div><a href="#">Giới thiệu</a><a href="#">Riêng tư</a><a href="#">Affiliate</a><a href="#">Liên hệ</a></div>
+</div></footer>
+<script>
+
+const COLORS={w:'#f5f7fa',y:'#ffd500',r:'#e8222e',o:'#ff7f11',b:'#1565ff',g:'#16b84a'};
+function face(n,c,mix,seed){const a=[];for(let i=0;i<n*n;i++){if(mix){seed=(seed*9301+49297)%233280;a.push('wyrobg'[seed%6]);}else a.push(c);}return a;}
+function cubeSVG(n,size,spec){
+  const mix=spec==='mix';const [t,l,r]=mix?['w','g','r']:spec.split('');
+  const s=100,h=s*0.5;let seed=n*7+3;
+  const top=face(n,t,mix,seed),left=face(n,l,mix,seed+11),right=face(n,r,mix,seed+29);
+  const P=(x,y)=>x.toFixed(2)+','+y.toFixed(2);
+  let out='';const gap=0.08;
+  // top face: origin (100,0); u-axis (s,h)/n, v-axis (-s,h)/n
+  function quad(ox,oy,ux,uy,vx,vy,cols){
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+      const a=i+gap,b=j+gap,c=i+1-gap,d=j+1-gap;
+      const pts=[[a,b],[c,b],[c,d],[a,d]].map(([p,q])=>P(ox+ux*p/n+vx*q/n,oy+uy*p/n+vy*q/n)).join(' ');
+      out+=`<polygon points="${pts}" fill="${COLORS[cols[j*n+i]]}" stroke="#0b0f17" stroke-width="1.2" stroke-linejoin="round"/>`;
+    }
+  }
+  out+=`<polygon points="${P(100,0)} ${P(200,50)} ${P(200,165)} ${P(100,215)} ${P(0,165)} ${P(0,50)}" fill="#0b0f17"/>`;
+  quad(100,0, s,h, -s,h, top);
+  quad(0,50, s,h, 0,115, left);
+  quad(100,100, s,-h, 0,115, right);
+  return `<svg viewBox="-6 -6 212 228" width="${size}" height="${size*228/212}" aria-hidden="true"><g>${out}</g><polygon points="${P(100,0)} ${P(200,50)} ${P(100,100)} ${P(0,50)}" fill="url(#sh)" opacity=".0"/></svg>`;
+}
+document.querySelectorAll('.cube').forEach(el=>{el.innerHTML=cubeSVG(+el.dataset.n,+el.dataset.s,el.dataset.c);el.style.display='inline-flex';el.style.filter='drop-shadow(0 10px 14px rgba(0,0,0,.35))';});
+document.querySelectorAll('.pyra').forEach(el=>{el.innerHTML=`<svg viewBox="0 0 120 100" width="96" height="80"><polygon points="60,4 116,96 4,96" fill="#0b0f17"/>${[[60,10,82,48,38,48,'#16b84a'],[38,52,60,52,49,70,'#1565ff'],[60,52,82,52,71,70,'#16b84a'],[16,90,38,52,60,90,'#e8222e'],[60,90,82,52,104,90,'#ffd500'],[38,56,49,72,27,72,'#16b84a']].map(p=>`<polygon points="${p[0]},${p[1]} ${p[2]},${p[3]} ${p[4]},${p[5]}" fill="${p[6]}" stroke="#0b0f17" stroke-width="2"/>`).join('')}</svg>`;});
+
+function toggleTheme(){const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';document.getElementById('themeBtn').textContent=r.dataset.theme==='dark'?'🌙':'☀️';}
+const q=new URLSearchParams(location.search).get('theme');if(q){document.documentElement.dataset.theme=q;document.getElementById('themeBtn').textContent=q==='dark'?'🌙':'☀️';}
+</script>
+</body></html>

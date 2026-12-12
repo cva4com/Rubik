@@ -1,0 +1,15 @@
+---
+/** Trang 404 tạm (T2). Trang 404 đa ngôn ngữ đầy đủ làm ở T33. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localizePath, t } from '../i18n';
+---
+
+<BaseLayout locale="en" title={t('en', 'notFound.title')}>
+  <main style="max-width:720px;margin:10vh auto;padding:0 20px">
+    <h1>{t('en', 'notFound.title')}</h1>
+    <p>{t('en', 'notFound.body')}</p>
+    <p>
+      <a href={localizePath('en')}>{t('en', 'notFound.back')}</a>
+    </p>
+  </main>
+</BaseLayout>
